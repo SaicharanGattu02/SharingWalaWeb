@@ -1,0 +1,61 @@
+export const SITE_CONFIG = {
+  name: 'SharingWala',
+  legalName: 'SharingWala Technologies Private Limited',
+  appDisplayName: 'SharingWala (Share2Go)',
+  domain: 'sharingwala.com',
+  apiUrl: 'https://api.sharingwala.com/api/v1',
+  supportEmail: 'support@sharingwala.com',
+  safetyHelpline: '+91-1800-SHARE2GO',
+  tagline: 'Smarter Workplace Carpooling & Bikepooling',
+  description:
+    'SharingWala connects verified daily commuters for affordable, safe carpooling and bikepooling. Cut fuel expenses, eliminate traffic stress, and travel safely with trusted professionals.',
+  primaryColor: '#FFC107',
+  accentColor: '#059669',
+  downloadUrls: {
+    android: 'https://play.google.com/store/apps/details?id=com.sharingwala.share2go',
+    ios: 'https://apps.apple.com/app/sharingwala-carpool/id6470000000',
+  },
+  socials: {
+    twitter: 'https://twitter.com/sharingwala',
+    linkedin: 'https://linkedin.com/company/sharingwala',
+    instagram: 'https://instagram.com/sharingwala',
+    github: 'https://github.com/sharingwala',
+  },
+};
+
+export const NAV_LINKS = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about' },
+  { name: 'Features', href: '/features' },
+  { name: 'How It Works', href: '/how-it-works' },
+  { name: 'Explore & Meetups', href: '/explore' },
+  { name: 'Blog', href: '/blog' },
+  { name: 'Contact', href: '/contact' },
+];
+
+export const FOOTER_NAV = {
+  product: [
+    { name: 'Home', href: '/' },
+    { name: 'About Us', href: '/about' },
+    { name: 'Features & Safety', href: '/features' },
+    { name: 'How It Works', href: '/how-it-works' },
+    { name: 'Explore Trips & Meetups', href: '/explore' },
+    { name: 'Download Application', href: '/download' },
+  ],
+  support: [
+    { name: 'Help & Support Center', href: '/support' },
+    { name: 'Frequently Asked Questions', href: '/faq' },
+    { name: 'Community Guidelines', href: '/community-guidelines' },
+    { name: 'Contact Support Team', href: '/contact' },
+    { name: 'Resources & Tech Blog', href: '/blog' },
+  ],
+  legal: [
+    { name: 'Privacy Policy', href: '/privacy' },
+    { name: 'Terms & Conditions', href: '/terms' },
+    { name: 'Cookie Policy', href: '/cookies' },
+    { name: 'Carpooling Disclaimer', href: '/disclaimer' },
+    { name: 'Editorial Standards', href: '/editorial-policy' },
+    { name: 'Request Account Deletion', href: '/account-deletion' },
+  ],
+};
+

@@ -12,7 +12,8 @@ import { Calendar, Clock, ArrowLeft, ArrowRight, Smartphone } from 'lucide-react
 import { SITE_CONFIG } from '@/lib/constants';
 
 interface Props {
-  params: { slug: string };
+  // Next.js 15+: route params are async.
+  params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
@@ -22,7 +23,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const post = BLOG_POSTS.find((p) => p.slug === params.slug);
+  const { slug } = await params;
+  const post = BLOG_POSTS.find((p) => p.slug === slug);
   if (!post) return { title: 'Post Not Found' };
 
   return {
@@ -95,8 +97,9 @@ function ArticleParagraph({ text, first }: { text: string; first: boolean }) {
   return <p className={first ? 'text-lg text-slate-200 sm:text-xl' : undefined}>{text}</p>;
 }
 
-export default function BlogPostDetailPage({ params }: Props) {
-  const post = BLOG_POSTS.find((p) => p.slug === params.slug);
+export default async function BlogPostDetailPage({ params }: Props) {
+  const { slug } = await params;
+  const post = BLOG_POSTS.find((p) => p.slug === slug);
 
   if (!post) {
     notFound();

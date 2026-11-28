@@ -1,9 +1,5 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { PageHeader } from '@/components/layout/PageHeader';
-import { Card } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
 import {
   Car,
   Bike,
@@ -11,28 +7,32 @@ import {
   CheckCircle2,
   PhoneCall,
   Activity,
-  Calendar,
   Compass,
-  Users,
-  Lock,
-  MapPin,
-  Clock,
-  Sparkles,
   Smartphone,
   ArrowRight,
   Coffee,
   Laptop,
   Dumbbell,
-  Music,
   Dice5,
   Utensils,
   Building2,
-  ShieldAlert,
-  Check,
+  MessageSquare,
+  UserRoundCheck,
+  Scale,
+  Ban,
+  BadgeCheck,
+  Siren,
 } from 'lucide-react';
 
+import { PageHeader } from '@/components/layout/PageHeader';
+import { Button } from '@/components/ui/Button';
+import { SpotlightCard } from '@/components/motion/SpotlightCard';
+import { Reveal, StaggerGroup, StaggerItem } from '@/components/motion/Reveal';
+import { SectionHeading } from '@/components/sections/fh-SectionHeading';
+import { CtaBand } from '@/components/sections/fh-CtaBand';
 import { SITE_CONFIG } from '@/lib/constants';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Features & Safety | Advanced Carpool & Bikepool Capabilities',
@@ -71,321 +71,365 @@ const breadcrumbsData = [
   { name: 'Features & Safety', url: '/features' },
 ];
 
+function Check({ children, className }: { children: React.ReactNode; className?: string }) {
+  return (
+    <li className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-300">
+      <CheckCircle2 className={cn('mt-0.5 h-4 w-4 flex-shrink-0', className)} aria-hidden="true" />
+      <span>{children}</span>
+    </li>
+  );
+}
+
+function TileIcon({ icon: Icon, tone }: { icon: React.ElementType; tone: 'gold' | 'emerald' | 'sapphire' | 'red' | 'violet' }) {
+  const tones = {
+    gold: 'border-brand-gold-500/30 bg-brand-gold-500/10 text-brand-gold-400',
+    emerald: 'border-brand-carpool/30 bg-brand-carpool/10 text-brand-carpool-emerald',
+    sapphire: 'border-brand-bikepool/30 bg-brand-bikepool/10 text-brand-bikepool-sapphire',
+    red: 'border-red-500/30 bg-red-500/10 text-red-400',
+    violet: 'border-violet-500/30 bg-violet-500/10 text-violet-300',
+  };
+  return (
+    <span className={cn('grid h-12 w-12 flex-shrink-0 place-items-center rounded-xl border', tones[tone])}>
+      <Icon className="h-6 w-6" aria-hidden="true" />
+    </span>
+  );
+}
+
+const meetupCategories = [
+  {
+    icon: Coffee,
+    label: 'Coffee & cafés',
+    title: 'Café hangouts & casual chats',
+    desc: 'Meet fellow professionals at local specialty cafés for relaxed weekend-morning conversations.',
+    tone: 'text-amber-400',
+  },
+  {
+    icon: Laptop,
+    label: 'Tech & startup',
+    title: 'Founder & developer circles',
+    desc: 'Connect with engineers, designers and founders near T-Hub and Knowledge City to demo ideas and swap insights.',
+    tone: 'text-sky-400',
+  },
+  {
+    icon: Dumbbell,
+    label: 'Sports & fitness',
+    title: 'Turf cricket & badminton',
+    desc: 'Find players for weekend badminton doubles, morning cycling groups or box cricket, with court costs split equally.',
+    tone: 'text-emerald-400',
+  },
+  {
+    icon: Dice5,
+    label: 'Board games',
+    title: 'Board game evenings',
+    desc: 'Gather a table of strategy and party-game fans in your neighbourhood after work.',
+    tone: 'text-violet-300',
+  },
+  {
+    icon: Utensils,
+    label: 'Food walks',
+    title: 'Night food walks',
+    desc: 'Explore the city’s late-night food streets with a small, verified group.',
+    tone: 'text-orange-400',
+  },
+];
+
+const governance = [
+  { icon: BadgeCheck, title: 'Manual licence & RC checks', desc: 'Host documents are reviewed by our compliance team before approval.' },
+  { icon: Scale, title: 'Capped fuel splitting per km', desc: 'Per-kilometre price ceilings keep every ride cost-sharing only.' },
+  { icon: Siren, title: 'SOS incident monitoring', desc: 'Emergency alerts raised in the app reach our admin incident desk.' },
+  { icon: Ban, title: 'Zero tolerance for bad actors', desc: 'Accounts that break the community guidelines are removed permanently.' },
+];
+
 export default function FeaturesPage() {
   return (
     <div>
       <JsonLd type="Breadcrumbs" data={breadcrumbsData} />
       <PageHeader
-        badge="Platform Capabilities"
-        title="Engineered for Safety, Savings & Trust"
-        description="Every feature in the SharingWala mobile app is purpose-built to solve real daily commuter challenges—from privacy protection to hardware emergency triggers."
+        badge="Platform capabilities"
+        title="Engineered for safety, savings & trust"
+        description="Every feature in the SharingWala mobile app is purpose-built to solve real daily commuter challenges — from privacy protection to hardware emergency triggers."
         breadcrumbs={[{ label: 'Features' }]}
-      />
+      >
+        <Button href="/download" leftIcon={<Smartphone className="h-4 w-4" />}>
+          Get the app
+        </Button>
+        <Button href="#safety" variant="secondary" rightIcon={<ArrowRight className="h-4 w-4" />}>
+          Safety features
+        </Button>
+      </PageHeader>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-24">
-        {/* Feature 1: Dual Commute Modes */}
-        <section id="modes" className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 space-y-5">
-            <Badge variant="emerald">Commute Modes</Badge>
-            <h2 className="text-3xl font-black text-white tracking-tight">
-              Carpool & Bikepool in One App
-            </h2>
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Whether you travel in an air-conditioned carpool or choose the
-              agility of a two-wheeler bikepool to beat narrow street gridlock,
-              SharingWala gives you total flexibility.
-            </p>
-            <ul className="space-y-3 text-sm text-slate-400">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-brand-carpool-emerald" />
-                <span>
-                  <strong>Carpooling:</strong> 3-4 seats, AC comfort, luggage
-                  room, vehicle model display.
-                </span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-brand-bikepool-sapphire" />
-                <span>
-                  <strong>Bikepooling:</strong> 1 pillion seat, faster transit,
-                  budget-friendly ₹30–₹70 fares.
-                </span>
-              </li>
-            </ul>
-          </div>
-          <div className="lg:col-span-6">
-            <div className="bg-brand-dark-card border border-brand-dark-border p-6 rounded-2xl space-y-4">
-              <div className="flex justify-between items-center pb-3 border-b border-white/5">
-                <div className="flex items-center gap-2">
-                  <Car className="w-5 h-5 text-brand-carpool-emerald" />
-                  <span className="font-bold text-white text-sm">
-                    Vikranth&apos;s Carpool
-                  </span>
-                  <CheckCircle2 className="w-4 h-4 text-brand-gold-500" />
-                </div>
-                <span className="text-brand-carpool-emerald font-black text-base">
-                  ₹550 /seat
-                </span>
-              </div>
-              <div className="text-xs text-slate-400 space-y-1">
-                <div>Pickup: Vasavi Sky City ➔ Drop: Nizamabad</div>
-                <div>Vehicle: Maruti Eeco • 3/4 Seats Left</div>
-              </div>
-            </div>
-          </div>
-        </section>
+      {/* ------------------------------------------------------------------ */}
+      {/* Core bento                                                          */}
+      {/* ------------------------------------------------------------------ */}
+      <section aria-labelledby="core-heading" className="section">
+        <div className="container-x">
+          <SectionHeading
+            id="core-heading"
+            eyebrow="Everything in one app"
+            title={
+              <>
+                Built around your <span className="text-gradient-gold">daily commute</span>
+              </>
+            }
+            description="Two ways to ride, layered safety, and private communication — designed to work together on every trip."
+          />
 
-        {/* Feature 2: Shake SOS Safety Shield */}
-        <section id="safety" className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 lg:order-2 space-y-5">
-            <Badge variant="gold">Hardware Safety Sensor</Badge>
-            <h2 className="text-3xl font-black text-white tracking-tight">
-              Shake-to-SOS Emergency Trigger
-            </h2>
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Your safety is our foundational priority. The SharingWala mobile
-              application constantly monitors device accelerometer dynamics
-              via background sensors.
-            </p>
-            <ul className="space-y-3 text-sm text-slate-400">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-red-400" />
-                <span>
-                  Vigorous physical shake immediately triggers high-priority SOS.
-                </span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-red-400" />
-                <span>
-                  Sends emergency SMS with live GPS link to up to 5 trusted
-                  contacts.
-                </span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-red-400" />
-                <span>One-tap connection to local police and emergency helplines.</span>
-              </li>
-            </ul>
-          </div>
-          <div className="lg:col-span-6 lg:order-1">
-            <div className="bg-red-950/20 border border-red-500/30 p-8 rounded-2xl text-center space-y-4">
-              <div className="w-16 h-16 rounded-full bg-red-500/20 border border-red-500/40 flex items-center justify-center text-red-400 mx-auto animate-pulse">
-                <Activity className="w-8 h-8" />
-              </div>
-              <h3 className="text-xl font-black text-white">
-                Shake Detection Active
-              </h3>
-              <p className="text-xs text-slate-400 max-w-sm mx-auto">
-                Real-time accelerometer listener running securely during every
-                active trip.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Feature 3: In-App Calls & Communication Privacy */}
-        <section id="communication" className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 space-y-5">
-            <Badge variant="sapphire">Zero Number Exposure</Badge>
-            <h2 className="text-3xl font-black text-white tracking-tight">
-              In-App Chat & Calling
-            </h2>
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Never worry about sharing your personal phone number.
-              Coordinate pickups by calling or texting directly inside the app.
-            </p>
-            <ul className="space-y-3 text-sm text-slate-400">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-brand-bikepool-sapphire" />
-                <span>Free in-app calling directly to your ride host or co-riders.</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-brand-bikepool-sapphire" />
-                <span>Instant in-app chat for quick pickup coordination.</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-brand-bikepool-sapphire" />
-                <span>Your private phone number stays 100% confidential.</span>
-              </li>
-            </ul>
-          </div>
-          <div className="lg:col-span-6">
-            <div className="bg-brand-dark-card border border-brand-dark-border p-6 rounded-2xl space-y-3">
-              <div className="flex items-center justify-between pb-3 border-b border-white/5">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-brand-gold-500/20 text-brand-gold-400 flex items-center justify-center font-bold">
-                    V
-                  </div>
+          <StaggerGroup className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-12">
+            {/* Modes */}
+            <StaggerItem className="lg:col-span-7">
+              <SpotlightCard id="modes" className="flex h-full scroll-mt-28 flex-col p-6 sm:p-8">
+                <div className="flex items-start gap-4">
+                  <TileIcon icon={Car} tone="emerald" />
                   <div>
-                    <div className="text-sm font-bold text-white">Vikranth</div>
-                    <div className="text-xs text-emerald-400 font-semibold">
-                      Online • Trip Captain
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-carpool-emerald">Commute modes</p>
+                    <h3 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">Carpool &amp; bikepool in one app</h3>
+                  </div>
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-slate-400 sm:text-base">
+                  Travel in an air-conditioned carpool, or take the agility of a two-wheeler to beat narrow-street gridlock.
+                  SharingWala gives you total flexibility.
+                </p>
+                <div className="mt-6 grid flex-1 grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="rounded-xl border border-brand-carpool/25 bg-brand-carpool/[0.06] p-5">
+                    <div className="flex items-center gap-2 font-display text-lg font-bold text-white">
+                      <Car className="h-5 w-5 text-brand-carpool-emerald" aria-hidden="true" />
+                      Carpooling
+                    </div>
+                    <ul className="mt-3 space-y-2">
+                      <Check className="text-brand-carpool-emerald">3–4 seats with AC comfort</Check>
+                      <Check className="text-brand-carpool-emerald">Room for luggage</Check>
+                      <Check className="text-brand-carpool-emerald">Vehicle model shown upfront</Check>
+                    </ul>
+                  </div>
+                  <div className="rounded-xl border border-brand-bikepool/25 bg-brand-bikepool/[0.06] p-5">
+                    <div className="flex items-center gap-2 font-display text-lg font-bold text-white">
+                      <Bike className="h-5 w-5 text-brand-bikepool-sapphire" aria-hidden="true" />
+                      Bikepooling
+                    </div>
+                    <ul className="mt-3 space-y-2">
+                      <Check className="text-brand-bikepool-sapphire">One pillion seat</Check>
+                      <Check className="text-brand-bikepool-sapphire">Faster through traffic</Check>
+                      <Check className="text-brand-bikepool-sapphire">Budget-friendly cost sharing</Check>
+                    </ul>
+                  </div>
+                </div>
+              </SpotlightCard>
+            </StaggerItem>
+
+            {/* Shake SOS */}
+            <StaggerItem className="lg:col-span-5">
+              <SpotlightCard id="safety" className="relative flex h-full scroll-mt-28 flex-col overflow-hidden border-red-500/20 p-6 sm:p-8">
+                <div className="flex items-start gap-4">
+                  <TileIcon icon={Activity} tone="red" />
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-red-400">Hardware safety sensor</p>
+                    <h3 className="mt-1 font-display text-2xl font-bold text-white">Shake-to-SOS</h3>
+                  </div>
+                </div>
+                <div className="relative my-8 grid place-items-center" aria-hidden="true">
+                  <span className="absolute h-28 w-28 animate-ping rounded-full bg-red-500/10 [animation-duration:2.4s]" />
+                  <span className="absolute h-20 w-20 rounded-full border border-red-500/30" />
+                  <span className="relative grid h-14 w-14 place-items-center rounded-full border border-red-500/50 bg-red-500/20 text-red-300">
+                    <Activity className="h-7 w-7" />
+                  </span>
+                </div>
+                <ul className="mt-auto space-y-2.5">
+                  <Check className="text-red-400">A vigorous shake triggers a high-priority SOS.</Check>
+                  <Check className="text-red-400">Your live GPS link goes to your trusted contacts.</Check>
+                  <Check className="text-red-400">One-tap connection to local police and helplines.</Check>
+                </ul>
+              </SpotlightCard>
+            </StaggerItem>
+
+            {/* KYC */}
+            <StaggerItem className="lg:col-span-4">
+              <SpotlightCard className="flex h-full flex-col p-6 sm:p-7">
+                <TileIcon icon={ShieldCheck} tone="gold" />
+                <h3 className="mt-5 font-display text-xl font-bold text-white">Admin KYC verification</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                  Every ride host submits a government Driving License and vehicle RC. Our compliance team reviews them
+                  before the Gold Verified badge is awarded.
+                </p>
+              </SpotlightCard>
+            </StaggerItem>
+
+            {/* Women-only */}
+            <StaggerItem className="lg:col-span-4">
+              <SpotlightCard className="flex h-full flex-col p-6 sm:p-7">
+                <TileIcon icon={UserRoundCheck} tone="violet" />
+                <h3 className="mt-5 font-display text-xl font-bold text-white">Women-only commutes</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                  Turn on the Women-Only preference to match exclusively with verified women riders and hosts.
+                </p>
+              </SpotlightCard>
+            </StaggerItem>
+
+            {/* Chat & calls */}
+            <StaggerItem className="lg:col-span-4">
+              <SpotlightCard id="communication" className="flex h-full scroll-mt-28 flex-col p-6 sm:p-7">
+                <TileIcon icon={PhoneCall} tone="sapphire" />
+                <h3 className="mt-5 font-display text-xl font-bold text-white">In-app chat &amp; calling</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                  Coordinate pickups by calling or texting inside the app. Your phone number stays confidential.
+                </p>
+                <div className="mt-5 space-y-2" aria-hidden="true">
+                  <div className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-brand-gold-500/15 px-3.5 py-2 text-xs text-brand-gold-200">
+                    Reaching the metro pillar in 2 min
+                  </div>
+                  <div className="w-fit max-w-[85%] rounded-2xl rounded-bl-md bg-white/[0.06] px-3.5 py-2 text-xs text-slate-300">
+                    Great — white car near the bus stop
+                  </div>
+                </div>
+              </SpotlightCard>
+            </StaggerItem>
+          </StaggerGroup>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------------ */}
+      {/* Communication detail                                               */}
+      {/* ------------------------------------------------------------------ */}
+      <section aria-labelledby="privacy-heading" className="section border-t border-white/[0.06] bg-slate-950/40">
+        <div className="container-x grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <SectionHeading
+              id="privacy-heading"
+              eyebrow="Zero number exposure"
+              title="Talk freely. Stay private."
+              description="Never worry about sharing your personal phone number. Everything you need to coordinate a pickup happens inside SharingWala."
+            />
+            <Reveal delay={0.15}>
+              <ul className="mt-8 space-y-3">
+                <Check className="text-brand-bikepool-sapphire">Free in-app calling to your ride host or co-riders.</Check>
+                <Check className="text-brand-bikepool-sapphire">Instant chat for quick pickup coordination.</Check>
+                <Check className="text-brand-bikepool-sapphire">Your private phone number stays confidential.</Check>
+              </ul>
+            </Reveal>
+          </div>
+          <Reveal className="lg:col-span-6" delay={0.1}>
+            <div className="relative mx-auto max-w-md" aria-hidden="true">
+              <div className="absolute -inset-6 rounded-[2rem] bg-brand-bikepool/10 blur-3xl" />
+              <div className="relative rounded-3xl border border-white/10 bg-brand-dark-card/90 p-5 shadow-card">
+                <div className="flex items-center justify-between border-b border-white/[0.06] pb-4">
+                  <div className="flex items-center gap-3">
+                    <span className="grid h-10 w-10 place-items-center rounded-full bg-brand-gold-500/20 font-display font-bold text-brand-gold-400">
+                      R
+                    </span>
+                    <div>
+                      <div className="text-sm font-bold text-white">Your ride host</div>
+                      <div className="text-xs font-semibold text-emerald-400">Verified host</div>
                     </div>
                   </div>
+                  <span className="grid h-10 w-10 place-items-center rounded-full bg-brand-bikepool/20 text-brand-bikepool-sapphire">
+                    <PhoneCall className="h-4 w-4" />
+                  </span>
                 </div>
-                <div className="w-8 h-8 rounded-full bg-brand-bikepool/20 flex items-center justify-center text-brand-bikepool-sapphire">
-                  <PhoneCall className="w-4 h-4" />
+                <div className="space-y-2.5 pt-4 text-sm">
+                  <div className="w-fit max-w-[80%] rounded-2xl rounded-bl-md bg-white/[0.06] px-4 py-2.5 text-slate-300">
+                    I’m near Ameerpet pillar 1045, white Honda Activa.
+                  </div>
+                  <div className="ml-auto w-fit max-w-[80%] rounded-2xl rounded-br-md bg-brand-gold-500/15 px-4 py-2.5 text-brand-gold-100">
+                    Walking over now 👋
+                  </div>
+                  <div className="flex items-center gap-2 pt-2 text-xs text-slate-500">
+                    <MessageSquare className="h-3.5 w-3.5" />
+                    Numbers hidden on both sides
+                  </div>
                 </div>
               </div>
-              <div className="bg-brand-dark-surface p-3 rounded-lg text-xs text-slate-300">
-                &quot;I am near Ameerpet pillar 1045, white Honda Activa.&quot;
-              </div>
+              <p className="relative mt-3 text-center text-[11px] text-slate-500">Illustration of the in-app chat</p>
             </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------------ */}
+      {/* Stranger meetups & trips                                           */}
+      {/* ------------------------------------------------------------------ */}
+      <section aria-labelledby="meetups-heading" className="section border-t border-white/[0.06]">
+        <div className="container-x">
+          <SectionHeading
+            id="meetups-heading"
+            eyebrow="City hangouts & networking"
+            title="Stranger Meetups: beyond the daily commute"
+            description="SharingWala doesn’t stop when the workday ends. Verified members can organise or join local meetups in their neighbourhood — coffee conversations, badminton doubles, developer chats, board-game evenings and night food walks."
+          />
+
+          <StaggerGroup className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6">
+            {meetupCategories.map((m, i) => (
+              <StaggerItem key={m.title} className={cn(i < 3 ? 'lg:col-span-2' : 'lg:col-span-3')}>
+                <SpotlightCard className="h-full p-6">
+                  <div className={cn('flex items-center gap-2 text-sm font-bold', m.tone)}>
+                    <m.icon className="h-5 w-5" aria-hidden="true" />
+                    <span>{m.label}</span>
+                  </div>
+                  <h3 className="mt-3 font-display text-lg font-bold text-white">{m.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-400">{m.desc}</p>
+                </SpotlightCard>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+
+          <StaggerGroup className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+            <StaggerItem>
+              <SpotlightCard className="h-full p-6 sm:p-8">
+                <TileIcon icon={Compass} tone="violet" />
+                <h3 className="mt-5 font-display text-2xl font-bold text-white">Stranger Mode weekend trips</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-400 sm:text-base">
+                  Planning a weekend road trip to Srisailam, Ananthagiri Hills or Gandikota? Post your outstation trip,
+                  review traveller profiles, share fuel and toll costs, and travel with verified companions.
+                </p>
+                <Button href="/explore" variant="ghost" size="sm" className="-ml-3 mt-4" rightIcon={<ArrowRight className="h-4 w-4" />}>
+                  Explore trips &amp; meetups
+                </Button>
+              </SpotlightCard>
+            </StaggerItem>
+            <StaggerItem>
+              <SpotlightCard className="h-full p-6 sm:p-8">
+                <TileIcon icon={Building2} tone="gold" />
+                <h3 className="mt-5 font-display text-2xl font-bold text-white">Workplace &amp; campus communities</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-400 sm:text-base">
+                  Join community circles for your office building, tech park, apartment society or college, and find
+                  carpools and meetups with your neighbours and colleagues.
+                </p>
+              </SpotlightCard>
+            </StaggerItem>
+          </StaggerGroup>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------------ */}
+      {/* Governance                                                          */}
+      {/* ------------------------------------------------------------------ */}
+      <section aria-labelledby="governance-heading" className="section border-t border-white/[0.06] bg-slate-950/40">
+        <div className="container-x grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionHeading
+              id="governance-heading"
+              eyebrow="Administrative governance"
+              title="Strict verification & fair-price guardrails"
+              description="Behind every ride and meetup, the SharingWala admin team protects the community. Host documents are verified by people, and per-kilometre price ceilings prevent surge pricing and profiteering."
+            />
           </div>
-        </section>
+          <StaggerGroup className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+            {governance.map((g) => (
+              <StaggerItem key={g.title}>
+                <SpotlightCard className="h-full p-6">
+                  <g.icon className="h-6 w-6 text-brand-gold-400" aria-hidden="true" />
+                  <h3 className="mt-4 font-display text-lg font-bold text-white">{g.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-400">{g.desc}</p>
+                </SpotlightCard>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+        </div>
+      </section>
 
-        {/* Feature 4: Stranger Meetups & City Hangouts */}
-        <section className="space-y-8 pt-8 border-t border-white/5">
-          <div className="max-w-3xl space-y-3">
-            <Badge variant="gold">City Hangouts & Networking</Badge>
-            <h2 className="text-3xl font-black text-white tracking-tight">
-              Stranger Meetups: Connect Beyond the Daily Commute
-            </h2>
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              SharingWala doesn’t stop when the workday ends. Verified members can organize or join local meetups in their neighborhood: weekend coffee conversations, turf badminton doubles, AI developer chats, board game evenings, and night food walks.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Card hoverEffect className="space-y-3">
-              <div className="flex items-center gap-2 text-amber-400 font-bold text-sm">
-                <Coffee className="w-5 h-5" />
-                <span>Coffee & Cafes</span>
-              </div>
-              <h4 className="text-base font-bold text-white">Cafe Hangouts & Casual Chats</h4>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                Meet fellow professionals at local specialty cafes like Roastery, Third Wave, or Starbucks for weekend morning brews and relaxed conversations.
-              </p>
-            </Card>
-
-            <Card hoverEffect className="space-y-3">
-              <div className="flex items-center gap-2 text-sky-400 font-bold text-sm">
-                <Laptop className="w-5 h-5" />
-                <span>Tech & Startup</span>
-              </div>
-              <h4 className="text-base font-bold text-white">Founder & Developer Circles</h4>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                Connect with engineers, product designers, and founders near T-Hub and Knowledge City to demo MVPs and exchange industry insights.
-              </p>
-            </Card>
-
-            <Card hoverEffect className="space-y-3">
-              <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm">
-                <Dumbbell className="w-5 h-5" />
-                <span>Sports & Fitness</span>
-              </div>
-              <h4 className="text-base font-bold text-white">Turf Cricket & Badminton</h4>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                Find players for weekend badminton doubles, morning cycling groups along Outer Ring Road, or box cricket matches with court expenses split equally.
-              </p>
-            </Card>
-          </div>
-        </section>
-
-        {/* Feature 5: Admin Supervision, Verification & Fare Guardrails */}
-        <section className="bg-brand-dark-card border border-brand-dark-border rounded-3xl p-8 sm:p-12 space-y-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-4">
-              <Badge variant="verified">Administrative Governance</Badge>
-              <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                Backend Admin Portal: Strict Verification & Fare Guardrails
-              </h2>
-              <p className="text-slate-300 text-sm leading-relaxed">
-                Behind every ride and meetup, the SharingWala Admin Portal actively protects our community. Every host document is verified by human compliance staff, while strict per-kilometer price ceilings prevent commercial surge pricing and profiteering.
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs text-slate-300 font-semibold">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                  <span>Manual Driver License & RC Audits</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                  <span>Capped Fuel Splitting per Kilometer</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                  <span>24/7 SOS Incident Dispatch Center</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                  <span>Zero Commercial Surge Margins</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 bg-slate-950/80 p-6 rounded-2xl border border-brand-gold-500/20 space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-white/10 text-xs">
-                <span className="font-bold text-white flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-brand-gold-500" />
-                  Admin Compliance Desk
-                </span>
-                <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">
-                  Active 24/7
-                </span>
-              </div>
-
-              <div className="space-y-2.5 text-xs">
-                <div className="p-3 rounded-xl bg-white/5 flex items-center justify-between">
-                  <span className="text-slate-400">KYC Review Turnaround:</span>
-                  <span className="font-bold text-white">&lt; 2-4 Hours</span>
-                </div>
-                <div className="p-3 rounded-xl bg-white/5 flex items-center justify-between">
-                  <span className="text-slate-400">Fare Guardrail Formula:</span>
-                  <span className="font-bold text-brand-gold-400">Direct Fuel & Toll Only</span>
-                </div>
-                <div className="p-3 rounded-xl bg-white/5 flex items-center justify-between">
-                  <span className="text-slate-400">Bad Actor Policy:</span>
-                  <span className="font-bold text-red-400">Immediate Permanent Ban</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Feature 6: Campus & Corporate Communities */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <Card className="space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-brand-gold-500/15 text-brand-gold-500 flex items-center justify-center">
-              <Building2 className="w-6 h-6" />
-            </div>
-            <h3 className="text-2xl font-bold text-white">
-              Workplace & Campus Communities
-            </h3>
-            <p className="text-sm text-slate-400 leading-relaxed">
-              Join exclusive community circles for your office building, tech park, apartment society, or college. Find carpools and meetups filtered exclusively to your neighbors and colleagues.
-            </p>
-          </Card>
-
-          <Card className="space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center">
-              <Compass className="w-6 h-6" />
-            </div>
-            <h3 className="text-2xl font-bold text-white">
-              Stranger Mode Weekend Trips
-            </h3>
-            <p className="text-sm text-slate-400 leading-relaxed">
-              Planning a weekend road trip to Srisailam, Ananthagiri Hills, or Gandikota? Post your outstation trip, review traveler profiles, share fuel and highway toll expenses, and travel with verified companions.
-            </p>
-          </Card>
-        </section>
-
-        {/* Final CTA */}
-        <section className="bg-brand-dark-card border border-brand-dark-border rounded-2xl p-8 sm:p-12 text-center space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-black text-white">
-            Ready to Experience These Features Firsthand?
-          </h2>
-          <p className="text-sm sm:text-base text-slate-400 max-w-xl mx-auto">
-            Download the free SharingWala mobile app and connect with verified
-            commuters on your daily route and for weekend city meetups.
-          </p>
-          <div className="flex justify-center">
-            <Button href="/download" variant="primary" size="md" leftIcon={<Smartphone className="w-4 h-4" />}>
-              Download Mobile App
-            </Button>
-          </div>
-        </section>
-      </div>
+      <CtaBand
+        title="Ready to experience these features?"
+        description="Download the free SharingWala app and connect with verified commuters on your daily route — and for weekend city meetups."
+        secondary={{ label: 'How it works', href: '/how-it-works' }}
+      />
     </div>
   );
 }
-

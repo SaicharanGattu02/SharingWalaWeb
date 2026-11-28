@@ -12,7 +12,7 @@ export const SITE_CONFIG = {
   primaryColor: '#FFC107',
   accentColor: '#059669',
   downloadUrls: {
-    android: 'https://play.google.com/store/apps/details?id=com.sharingwala.share2go',
+    android: 'https://play.google.com/store/apps/details?id=com.sharingwala',
     ios: 'https://apps.apple.com/app/sharingwala-carpool/id6470000000',
   },
   socials: {
@@ -59,3 +59,22 @@ export const FOOTER_NAV = {
   ],
 };
 
+
+/** Contact form topics (sent to the support API as the ticket category). */
+export const CONTACT_CATEGORIES = [
+  'GENERAL',
+  'ACCOUNT',
+  'SAFETY',
+  'VERIFICATION',
+  'RIDE_ISSUE',
+  'PARTNERSHIP',
+] as const;
+
+export const CONTACT_CATEGORY_LABELS: Record<(typeof CONTACT_CATEGORIES)[number], string> = {
+  GENERAL: 'General question',
+  ACCOUNT: 'My account',
+  SAFETY: 'Safety concern',
+  VERIFICATION: 'Driver / KYC verification',
+  RIDE_ISSUE: 'Problem with a ride',
+  PARTNERSHIP: 'Partnership / business',
+};

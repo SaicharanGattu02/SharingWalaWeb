@@ -5,7 +5,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { SITE_CONFIG } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Contact Us | Customer Support & 24/7 Safety Helpline',
+  title: 'Contact Us | SharingWala Customer Support',
   description:
     'Contact the SharingWala support team. Reach our verified support desk for driver KYC verification, ride inquiries, app feedback, and emergency safety support.',
   alternates: {
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     'contact SharingWala',
     'SharingWala customer support',
     'carpool support helpline',
-    'SharingWala phone number',
+    'SharingWala support email',
     'Share2Go contact email',
     'driver KYC help',
   ],

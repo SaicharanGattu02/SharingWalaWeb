@@ -1,9 +1,15 @@
 import type { Metadata, Viewport } from 'next';
+import { Figtree, Bricolage_Grotesque } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SITE_CONFIG } from '@/lib/constants';
+
+// Self-hosted by Next.js: no layout shift, no external font requests.
+// Figtree = body (same as the mobile app); Bricolage Grotesque = headings.
+const fontSans = Figtree({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+const fontDisplay = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
 
 export const viewport: Viewport = {
   themeColor: '#FFC107',
@@ -113,14 +119,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en" className={`dark scroll-smooth ${fontSans.variable} ${fontDisplay.variable}`}>
       <body className="bg-brand-dark-bg text-slate-100 min-h-screen flex flex-col antialiased selection:bg-brand-gold-500 selection:text-slate-950">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-brand-gold-500 focus:px-4 focus:py-2 focus:font-bold focus:text-slate-950"
+        >
+          Skip to content
+        </a>
         <JsonLd type="WebSite" />
         <JsonLd type="Organization" />
         <JsonLd type="SoftwareApplication" />
         <JsonLd type="Service" />
         <Navbar />
-        <main className="flex-grow">{children}</main>
+        <main id="main" className="flex-grow">{children}</main>
         <Footer />
       </body>
     </html>

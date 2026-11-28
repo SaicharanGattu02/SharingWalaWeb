@@ -5,16 +5,13 @@
 :root {
   --background: #080C14;
   --foreground: #F8FAFC;
-  --font-sans: 'Figtree', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 body {
   color: var(--foreground);
   background-color: var(--background);
-  font-family: var(--font-sans);
+  font-family: var(--font-sans), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   overflow-x: hidden;
-  selection-background-color: #FFC107;
-  selection-color: #0F172A;
 }
 
 /* Custom Scrollbar */
@@ -140,4 +137,110 @@ input[type='range']::-webkit-slider-thumb:active {
   cursor: grabbing;
   transform: scale(1.15);
   box-shadow: 0 0 25px rgba(255, 193, 7, 0.9);
+}
+
+/* ==========================================================================
+   SharingWala design system additions
+   ========================================================================== */
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: #FFC107;
+  color: #0F172A;
+}
+
+/* Keyboard users always see where they are. */
+:focus-visible {
+  outline: 2px solid #FFC107;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* Section rhythm */
+.section {
+  @apply py-20 sm:py-24 lg:py-28;
+}
+.container-x {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* Small uppercase label above section titles */
+.eyebrow {
+  @apply inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-brand-gold-400;
+}
+.eyebrow::before {
+  content: '';
+  @apply inline-block w-6 h-px bg-brand-gold-500/70;
+}
+
+/* Soft moving brand light behind heroes and headers (GPU: transform only) */
+.aurora {
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 120%;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 35% at 25% 20%, rgba(255, 193, 7, 0.18), transparent 70%),
+    radial-gradient(35% 30% at 75% 10%, rgba(16, 185, 129, 0.10), transparent 70%),
+    radial-gradient(30% 30% at 60% 60%, rgba(217, 119, 6, 0.08), transparent 70%);
+  filter: blur(10px);
+  animation: aurora 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Fine film grain for depth (static, no animation) */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Card with a soft light that follows the pointer (set by SpotlightCard) */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255, 193, 7, 0.10), transparent 45%);
+  z-index: -1;
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Loading skeleton */
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.09) 37%, rgba(255,255,255,0.04) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 2.2s linear infinite;
+  @apply rounded-lg;
+}
+
+/* Hide scrollbars on horizontal chip rows (still scrollable / swipeable) */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* Respect users who prefer less motion: stop decorative animation. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .aurora { animation: none; }
 }

@@ -7,27 +7,20 @@ interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   hoverEffect?: boolean;
 }
 
-export function Card({
-  children,
-  variant = 'default',
-  hoverEffect = true,
-  className,
-  ...props
-}: CardProps) {
+export function Card({ children, variant = 'default', hoverEffect = true, className, ...props }: CardProps) {
   const variants = {
-    default: 'bg-brand-dark-card border-brand-dark-border text-slate-100',
+    default: 'border-white/[0.07] bg-brand-dark-card/70 text-slate-100',
     glass: 'glass-panel text-slate-100',
-    'gold-border': 'bg-brand-dark-card border-brand-gold-500/30 text-slate-100',
-    'emerald-border': 'bg-brand-dark-card border-brand-carpool/30 text-slate-100',
+    'gold-border': 'border-brand-gold-500/30 bg-gradient-to-b from-brand-gold-500/[0.06] to-brand-dark-card/80 text-slate-100',
+    'emerald-border': 'border-brand-carpool/30 bg-gradient-to-b from-brand-carpool/[0.06] to-brand-dark-card/80 text-slate-100',
   };
 
   return (
     <div
       className={cn(
-        'rounded-2xl border p-6 transition-all duration-300',
+        'rounded-2xl border p-6 shadow-card transition-[transform,box-shadow,border-color] duration-500 ease-brand',
         variants[variant],
-        hoverEffect &&
-          'hover:border-brand-gold-500/50 hover:shadow-xl hover:shadow-black/40 hover:-translate-y-1',
+        hoverEffect && 'hover:-translate-y-1 hover:border-brand-gold-500/30 hover:shadow-card-hover',
         className
       )}
       {...props}
@@ -36,4 +29,3 @@ export function Card({
     </div>
   );
 }
-

@@ -93,13 +93,6 @@ export function JsonLd({ type, data }: JsonLdProps) {
       },
       downloadUrl: SITE_CONFIG.downloadUrls.android,
       installUrl: SITE_CONFIG.downloadUrls.android,
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '4.8',
-        ratingCount: '1250',
-        bestRating: '5',
-        worstRating: '1',
-      },
       featureList: [
         'Verified Daily Workplace Carpooling',
         'Cost-effective Bikepooling',

@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { PageHeader } from '@/components/layout/PageHeader';
+import { LegalLayout } from '@/components/sections/lg-LegalLayout';
 import { SITE_CONFIG } from '@/lib/constants';
 import { JsonLd } from '@/components/seo/JsonLd';
 
@@ -43,7 +44,7 @@ export default function CookiePolicyPage() {
         breadcrumbs={[{ label: 'Cookie Policy' }]}
       />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-slate-300 text-sm leading-relaxed space-y-8">
+      <LegalLayout>
         <section className="space-y-3">
           <h2 className="text-xl font-bold text-white">1. What Are Cookies?</h2>
           <p>
@@ -79,7 +80,7 @@ export default function CookiePolicyPage() {
             Most modern browsers allow you to modify cookie permissions, block third-party cookies, or clear stored cookies at any time through your browser settings (Chrome, Firefox, Safari, Edge).
           </p>
         </section>
-      </div>
+      </LegalLayout>
     </div>
   );
 }

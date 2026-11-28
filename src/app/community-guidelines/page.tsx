@@ -1,7 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { PageHeader } from '@/components/layout/PageHeader';
-import { Card } from '@/components/ui/Card';
+import { SpotlightCard } from '@/components/motion/SpotlightCard';
+import { Reveal, StaggerGroup, StaggerItem } from '@/components/motion/Reveal';
 import { Badge } from '@/components/ui/Badge';
 import {
   Users,
@@ -92,22 +93,24 @@ export default function CommunityGuidelinesPage() {
         breadcrumbs={[{ label: 'Community Guidelines' }]}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="container-x section space-y-16">
+        <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {guidelines.map((g, i) => (
-            <Card key={i} hoverEffect className="space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-brand-dark-surface border border-white/5 flex items-center justify-center">
+            <StaggerItem key={i}>
+            <SpotlightCard className="h-full space-y-4 p-6 sm:p-7">
+              <div className="w-12 h-12 rounded-xl bg-brand-gold-500/10 border border-brand-gold-500/20 flex items-center justify-center">
                 {g.icon}
               </div>
-              <h3 className="text-xl font-bold text-white">{g.title}</h3>
+              <h3 className="font-display text-xl font-bold text-white">{g.title}</h3>
               <p className="text-sm text-slate-400 leading-relaxed">{g.desc}</p>
-            </Card>
+            </SpotlightCard>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
 
         {/* Reporting Process */}
-        <div className="bg-brand-dark-card border border-brand-dark-border p-8 rounded-2xl space-y-4">
-          <h3 className="text-xl font-bold text-white">How to Report an Incident</h3>
+        <Reveal className="rounded-2xl border border-brand-gold-500/25 bg-gradient-to-br from-brand-gold-500/[0.08] to-brand-dark-card p-6 sm:p-8 space-y-4">
+          <h3 className="font-display text-2xl font-bold text-white">How to Report an Incident</h3>
           <p className="text-sm text-slate-300 leading-relaxed">
             If a fellow commuter violates these community guidelines, report the
             incident immediately inside the app under <strong>My Rides ➔ Report Issue</strong>{' '}
@@ -117,7 +120,7 @@ export default function CommunityGuidelinesPage() {
             </a>
             . Our compliance team investigates all reports within 12 hours.
           </p>
-        </div>
+        </Reveal>
       </div>
     </div>
   );

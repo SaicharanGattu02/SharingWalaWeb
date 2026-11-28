@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { PageHeader } from '@/components/layout/PageHeader';
+import { LegalLayout } from '@/components/sections/lg-LegalLayout';
 import { SITE_CONFIG } from '@/lib/constants';
 import { JsonLd } from '@/components/seo/JsonLd';
 
@@ -50,7 +51,7 @@ export default function PrivacyPolicyPage() {
         breadcrumbs={[{ label: 'Privacy Policy' }]}
       />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-slate-300 text-sm leading-relaxed space-y-10">
+      <LegalLayout>
         <div className="p-4 rounded-xl bg-brand-dark-card border border-brand-dark-border text-xs text-slate-400">
           <strong>Effective Date:</strong> {lastUpdated} |{' '}
           <strong>Entity:</strong> {SITE_CONFIG.legalName}
@@ -143,7 +144,7 @@ export default function PrivacyPolicyPage() {
             <div><strong>Helpline:</strong> {SITE_CONFIG.safetyHelpline}</div>
           </div>
         </section>
-      </div>
+      </LegalLayout>
     </div>
   );
 }

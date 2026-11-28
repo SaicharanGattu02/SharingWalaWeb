@@ -1,7 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { ChevronRight, Home } from 'lucide-react';
-import { Badge } from '@/components/ui/Badge';
+import { Reveal } from '@/components/motion/Reveal';
+import { RouteLine } from '@/components/motion/RouteLine';
 
 interface BreadcrumbItem {
   label: string;
@@ -13,67 +14,73 @@ interface PageHeaderProps {
   title: string;
   description: string;
   breadcrumbs?: BreadcrumbItem[];
+  /** Optional actions (buttons) under the description. */
+  children?: React.ReactNode;
 }
 
-export function PageHeader({
-  badge,
-  title,
-  description,
-  breadcrumbs,
-}: PageHeaderProps) {
+/** Shared hero for every inner page — same identity on every page. */
+export function PageHeader({ badge, title, description, breadcrumbs, children }: PageHeaderProps) {
   return (
-    <div className="relative pt-32 pb-16 md:pt-40 md:pb-20 border-b border-brand-dark-border overflow-hidden">
-      {/* Background Ambience */}
-      <div className="absolute inset-0 bg-gradient-to-b from-brand-gold-500/5 via-transparent to-transparent pointer-events-none" />
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-brand-gold-500/10 rounded-full blur-[120px] pointer-events-none" />
+    <header className="grain relative overflow-hidden border-b border-white/[0.06] pb-16 pt-32 md:pb-20 md:pt-40">
+      <div className="aurora" aria-hidden="true" />
+      <div className="bg-grid-subtle absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" aria-hidden="true" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-        {/* Breadcrumbs */}
+      <div className="container-x relative z-10 text-center">
         {breadcrumbs && breadcrumbs.length > 0 && (
-          <nav
-            aria-label="Breadcrumbs"
-            className="flex items-center justify-center gap-2 text-xs text-slate-400 mb-6 font-medium"
-          >
-            <Link
-              href="/"
-              className="hover:text-brand-gold-400 transition-colors flex items-center gap-1"
-            >
-              <Home className="w-3.5 h-3.5" />
-              <span>Home</span>
-            </Link>
-            {breadcrumbs.map((crumb, idx) => (
-              <React.Fragment key={idx}>
-                <ChevronRight className="w-3 h-3 text-slate-600" />
-                {crumb.href ? (
-                  <Link
-                    href={crumb.href}
-                    className="hover:text-brand-gold-400 transition-colors"
-                  >
-                    {crumb.label}
+          <Reveal y={10}>
+            <nav aria-label="Breadcrumb" className="mb-7 flex items-center justify-center">
+              <ol className="flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-400 backdrop-blur">
+                <li>
+                  <Link href="/" className="flex items-center gap-1 transition-colors hover:text-brand-gold-400">
+                    <Home className="h-3.5 w-3.5" />
+                    <span>Home</span>
                   </Link>
-                ) : (
-                  <span className="text-brand-gold-400">{crumb.label}</span>
-                )}
-              </React.Fragment>
-            ))}
-          </nav>
+                </li>
+                {breadcrumbs.map((crumb, idx) => (
+                  <li key={idx} className="flex items-center gap-1.5">
+                    <ChevronRight className="h-3 w-3 text-slate-600" aria-hidden="true" />
+                    {crumb.href ? (
+                      <Link href={crumb.href} className="transition-colors hover:text-brand-gold-400">
+                        {crumb.label}
+                      </Link>
+                    ) : (
+                      <span aria-current="page" className="text-brand-gold-400">
+                        {crumb.label}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </Reveal>
         )}
 
         {badge && (
-          <div className="mb-4">
-            <Badge variant="gold">{badge}</Badge>
-          </div>
+          <Reveal delay={0.05} y={12}>
+            <p className="eyebrow mb-4 justify-center">{badge}</p>
+          </Reveal>
         )}
 
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight mb-4 max-w-3xl mx-auto leading-tight">
-          {title}
-        </h1>
+        <Reveal delay={0.1}>
+          <h1 className="mx-auto max-w-4xl text-balance font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl">
+            {title}
+          </h1>
+        </Reveal>
 
-        <p className="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
-          {description}
-        </p>
+        <Reveal delay={0.18}>
+          <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-slate-400 sm:text-lg">{description}</p>
+        </Reveal>
+
+        {children && (
+          <Reveal delay={0.24}>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">{children}</div>
+          </Reveal>
+        )}
+
+        <Reveal delay={0.3}>
+          <RouteLine className="mx-auto mt-10 h-6 w-40 sm:w-56" />
+        </Reveal>
       </div>
-    </div>
+    </header>
   );
 }
-

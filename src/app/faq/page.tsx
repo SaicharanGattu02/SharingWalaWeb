@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { FaqClient } from './FaqClient';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -113,7 +113,17 @@ export default function FAQPage() {
     <>
       <JsonLd type="Breadcrumbs" data={breadcrumbsData} />
       <JsonLd type="FAQPage" data={faqSchemaData} />
-      <FaqClient />
+      <Suspense
+        fallback={
+          <div className="mx-auto max-w-3xl space-y-3 px-4 pb-20 pt-40" aria-busy="true" aria-label="Loading questions">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div key={i} className="skeleton h-16" />
+            ))}
+          </div>
+        }
+      >
+        <FaqClient />
+      </Suspense>
     </>
   );
 }

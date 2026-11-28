@@ -1,14 +1,18 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { Search, X, ArrowRight, MessageCircleQuestion } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
-import { Accordion } from '@/components/ui/Accordion';
-import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import { Search, ArrowRight } from 'lucide-react';
+import { Reveal } from '@/components/motion/Reveal';
+import { FaqAccordion } from '@/components/sections/ed-FaqAccordion';
+import { cn } from '@/lib/utils';
 
 export function FaqClient() {
-  const [searchQuery, setSearchQuery] = useState('');
+  const params = useSearchParams();
+  // /faq?q=... (used by the Help Center links) pre-fills the search.
+  const [searchQuery, setSearchQuery] = useState(params.get('q') ?? '');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
 
   const faqs = [
@@ -66,7 +70,7 @@ export function FaqClient() {
       category: 'Rides & Pricing',
       title: 'What does Route Match Percentage mean?',
       content:
-        'Route Match Percentage indicates how closely a host&apos;s departure trajectory overlaps with your pickup and drop-off points. Higher percentages (e.g. 95%+) mean minimal detours and faster transit.',
+        'Route Match Percentage indicates how closely a host’s departure trajectory overlaps with your pickup and drop-off points. Higher percentages (e.g. 95%+) mean minimal detours and faster transit.',
     },
     {
       id: 's-1',
@@ -93,88 +97,125 @@ export function FaqClient() {
 
   const categories = ['All', 'General', 'Account & Login', 'Driver KYC', 'Rides & Pricing', 'Safety & SOS', 'Privacy & Calls'];
 
-  const filteredFaqs = faqs.filter((faq) => {
-    const matchesCategory =
-      selectedCategory === 'All' || faq.category === selectedCategory;
-    const matchesSearch =
-      faq.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      faq.content.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
+  const filteredFaqs = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return faqs.filter((faq) => {
+      const matchesCategory = selectedCategory === 'All' || faq.category === selectedCategory;
+      const matchesSearch = !q || faq.title.toLowerCase().includes(q) || faq.content.toLowerCase().includes(q);
+      return matchesCategory && matchesSearch;
+    });
+    // faqs is static content defined above.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchQuery, selectedCategory]);
+
+  const resetFilters = () => {
+    setSearchQuery('');
+    setSelectedCategory('All');
+  };
 
   return (
     <div>
       <PageHeader
-        badge="Frequently Asked Questions"
-        title="Everything You Need to Know"
-        description="Clear, transparent answers about carpooling regulations, driver KYC verification, Shake SOS safety, and daily cost splitting."
+        badge="FAQ"
+        title="Questions? We've got answers"
+        description="Clear answers about carpooling rules, driver verification, Shake-to-SOS safety and fair cost-sharing."
         breadcrumbs={[{ label: 'FAQ' }]}
       />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-12">
-        {/* Search Bar */}
-        <div className="relative">
-          <Search className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            placeholder="Search questions (e.g., 'KYC', 'Shake SOS', 'Fuel cost', 'Women-only')..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-12 pr-4 py-3.5 rounded-xl bg-brand-dark-card border border-brand-dark-border text-white text-sm focus:outline-none focus:border-brand-gold-500 transition-colors shadow-lg"
-          />
-        </div>
+      <section className="section">
+        <div className="mx-auto max-w-3xl space-y-8 px-4 sm:px-6">
+          <Reveal>
+            <label htmlFor="faq-search" className="sr-only">
+              Search questions
+            </label>
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" aria-hidden="true" />
+              <input
+                id="faq-search"
+                type="search"
+                inputMode="search"
+                autoComplete="off"
+                placeholder="Search — try “KYC”, “SOS” or “fuel cost”"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="min-h-[56px] w-full rounded-2xl border border-white/10 bg-brand-dark-card/80 pl-12 pr-12 text-base text-white shadow-card placeholder:text-slate-500 transition-colors focus:border-brand-gold-500/70 focus:outline-none"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear search"
+                  className="absolute right-2 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-xl text-slate-400 hover:bg-white/[0.06] hover:text-white"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+            </div>
+          </Reveal>
 
-        {/* Category Pills */}
-        <div className="flex flex-wrap gap-2 justify-center">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
-                selectedCategory === cat
-                  ? 'bg-brand-gold-500 text-slate-950 font-extrabold shadow-md'
-                  : 'bg-brand-dark-card text-slate-400 border border-brand-dark-border hover:text-white'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
+          <Reveal delay={0.05}>
+            <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0" role="group" aria-label="Filter by topic">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat)}
+                  aria-pressed={selectedCategory === cat}
+                  className={cn(
+                    'min-h-[40px] flex-shrink-0 rounded-full px-4 text-sm font-semibold transition-all duration-300',
+                    selectedCategory === cat
+                      ? 'bg-brand-gold-500 text-slate-950 shadow-glow-gold'
+                      : 'border border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/25 hover:text-white'
+                  )}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </Reveal>
 
-        {/* FAQ Accordion List */}
-        {filteredFaqs.length > 0 ? (
-          <Accordion
-            items={filteredFaqs.map((f) => ({
-              id: f.id,
-              title: f.title,
-              content: f.content,
-            }))}
-            allowMultiple
-          />
-        ) : (
-          <div className="text-center py-12 text-slate-400 space-y-3">
-            <p className="text-base font-semibold">
-              No matching questions found for &quot;{searchQuery}&quot;.
-            </p>
-            <p className="text-xs">
-              Try searching a different keyword or contact our support team.
-            </p>
-          </div>
-        )}
-
-        {/* Contact CTA */}
-        <div className="bg-brand-dark-card border border-brand-dark-border p-8 rounded-2xl text-center space-y-4">
-          <h3 className="text-xl font-bold text-white">Still Have Questions?</h3>
-          <p className="text-sm text-slate-400 max-w-md mx-auto">
-            Our support desk is happy to answer any questions regarding driver
-            approval, safety, or routes.
+          <p className="text-sm text-slate-500" aria-live="polite">
+            {filteredFaqs.length === 1 ? '1 answer' : `${filteredFaqs.length} answers`}
+            {searchQuery.trim() ? ` for “${searchQuery.trim()}”` : ''}
           </p>
-          <Button href="/contact" variant="primary" size="sm" rightIcon={<ArrowRight className="w-4 h-4" />}>
-            Contact Support Desk
-          </Button>
+
+          {filteredFaqs.length > 0 ? (
+            <FaqAccordion
+              key={`${selectedCategory}-${searchQuery}`}
+              items={filteredFaqs}
+              highlight={searchQuery}
+            />
+          ) : (
+            <div className="rounded-3xl border border-dashed border-white/15 px-6 py-14 text-center">
+              <MessageCircleQuestion className="mx-auto h-10 w-10 text-slate-600" />
+              <p className="mt-4 font-display text-lg font-bold text-white">No answers match that yet</p>
+              <p className="mx-auto mt-2 max-w-sm text-sm text-slate-400">
+                Try a different word, browse all topics, or ask our support team directly.
+              </p>
+              <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <Button variant="secondary" onClick={resetFilters}>
+                  Show all questions
+                </Button>
+                <Button href="/contact" rightIcon={<ArrowRight className="h-4 w-4" />}>
+                  Ask support
+                </Button>
+              </div>
+            </div>
+          )}
+
+          <Reveal>
+            <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-br from-brand-gold-500/10 to-brand-dark-card p-8 text-center">
+              <h2 className="font-display text-2xl font-extrabold text-white">Still have a question?</h2>
+              <p className="mx-auto mt-2 max-w-md text-sm text-slate-400">
+                Our support team helps with verification, safety, rides and your account.
+              </p>
+              <Button href="/contact" className="mt-6" rightIcon={<ArrowRight className="h-4 w-4" />}>
+                Contact support
+              </Button>
+            </div>
+          </Reveal>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
-

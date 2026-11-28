@@ -1,22 +1,29 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { PageHeader } from '@/components/layout/PageHeader';
-import { Card } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
 import {
   ShieldCheck,
   Target,
   Eye,
   Heart,
-  Users,
-  Car,
-  Compass,
-  CheckCircle2,
   Lock,
   Leaf,
   Smartphone,
+  ArrowRight,
+  CheckCircle2,
+  Users,
+  Scale,
+  UserRoundCheck,
+  Ban,
+  Activity,
 } from 'lucide-react';
+
+import { PageHeader } from '@/components/layout/PageHeader';
+import { Button } from '@/components/ui/Button';
+import { SpotlightCard } from '@/components/motion/SpotlightCard';
+import { Reveal, StaggerGroup, StaggerItem } from '@/components/motion/Reveal';
+import Link from 'next/link';
+import { SectionHeading } from '@/components/sections/fh-SectionHeading';
+import { CtaBand } from '@/components/sections/fh-CtaBand';
 import { SITE_CONFIG } from '@/lib/constants';
 import { JsonLd } from '@/components/seo/JsonLd';
 
@@ -55,161 +62,215 @@ const breadcrumbsData = [
   { name: 'About Us', url: '/about' },
 ];
 
+const differences = [
+  {
+    icon: ShieldCheck,
+    tone: 'text-brand-gold-500',
+    title: 'Admin KYC verification',
+    desc: 'Hosts must submit valid government driving credentials and vehicle registration documents before approval.',
+  },
+  {
+    icon: Lock,
+    tone: 'text-brand-carpool-emerald',
+    title: 'Phone number privacy',
+    desc: 'Coordinate pickups via in-app chat and calling without revealing your personal phone number.',
+  },
+  {
+    icon: Heart,
+    tone: 'text-rose-400',
+    title: 'Hardware Shake-to-SOS safety',
+    desc: 'Accelerometer motion detection sends your emergency GPS location to trusted contacts.',
+  },
+];
+
+const principles = [
+  {
+    icon: Target,
+    ring: 'border-brand-gold-500/30 bg-brand-gold-500/10 text-brand-gold-400',
+    title: 'Our mission',
+    desc: 'To eliminate single-occupancy vehicle waste and turn daily workplace commuting into an affordable, safe and collaborative experience for every verified professional.',
+  },
+  {
+    icon: Eye,
+    ring: 'border-brand-carpool/30 bg-brand-carpool/10 text-brand-carpool-emerald',
+    title: 'Our vision',
+    desc: 'Tech cities that breathe cleaner air, with far less congestion — where commuters travel with trusted colleagues instead of stressful solo drives.',
+  },
+  {
+    icon: Leaf,
+    ring: 'border-brand-bikepool/30 bg-brand-bikepool/10 text-brand-bikepool-sapphire',
+    title: 'Our values',
+    desc: 'Safety first, complete cost transparency, unwavering user privacy, and respect for the environment in every kilometre shared.',
+  },
+];
+
+const commitments = [
+  { icon: ShieldCheck, title: 'Every host is verified', desc: 'Driving licence and vehicle RC are reviewed by our admin team before anyone can offer a seat.' },
+  { icon: Activity, title: 'Shake SOS on every trip', desc: 'An emergency shake alerts your trusted contacts with your live location and reaches our incident desk.' },
+  { icon: Lock, title: 'Your number stays yours', desc: 'All pickup coordination happens through in-app chat and calls.' },
+  { icon: UserRoundCheck, title: 'Women-only option', desc: 'Women can choose to match only with verified women riders and hosts.' },
+  { icon: Scale, title: 'Fair, capped cost sharing', desc: 'Per-kilometre ceilings keep rides non-commercial — no surge, no profit margins.' },
+  { icon: Ban, title: 'Zero tolerance', desc: 'Members who break our community guidelines are removed from the platform.' },
+];
+
 export default function AboutPage() {
   return (
     <div>
       <JsonLd type="Breadcrumbs" data={breadcrumbsData} />
       <PageHeader
         badge="About SharingWala"
-        title="Transforming Daily Workplace Commuting"
-        description="We are building a trusted, community-powered network of verified working professionals who share rides, slash fuel expenses, and reclaim hours wasted in gridlock."
+        title="Transforming daily workplace commuting"
+        description="We are building a trusted, community-powered network of verified working professionals who share rides, cut fuel expenses and reclaim hours lost in gridlock."
         breadcrumbs={[{ label: 'About Us' }]}
-      />
+      >
+        <Button href="/download" leftIcon={<Smartphone className="h-4 w-4" />}>
+          Get the app
+        </Button>
+        <Button href="/community-guidelines" variant="secondary" rightIcon={<ArrowRight className="h-4 w-4" />}>
+          Community guidelines
+        </Button>
+      </PageHeader>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-24">
-        {/* Story Section */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <Badge variant="gold">Our Origin Story</Badge>
-            <h2 className="text-3xl font-black text-white tracking-tight">
-              Why We Built SharingWala (Share2Go)
-            </h2>
-            <p className="text-slate-300 leading-relaxed text-base">
-              Every morning, millions of working professionals drive alone through
-              choked IT corridors—staring at gridlock, paying escalating petrol
-              prices, and arriving at work already exhausted. Simultaneously,
-              thousands of co-workers and neighbors search for reliable,
-              affordable transportation options, held hostage by surge cab fares.
-            </p>
-            <p className="text-slate-400 leading-relaxed text-sm">
-              SharingWala was conceived with a clear, honest mandate: To enable
-              verified working peers traveling in the same direction to share
-              empty vehicle seats. Not as commercial taxi drivers, but as
-              responsible community peers sharing direct fuel and toll expenses.
-            </p>
-            <div className="pt-2 flex items-center gap-6">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-brand-gold-500" />
-                <span className="text-sm font-bold text-white">
-                  Zero Commercial Surge
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-brand-carpool-emerald" />
-                <span className="text-sm font-bold text-white">
-                  Verified Commuter Trust
-                </span>
-              </div>
-            </div>
-          </div>
-
+      {/* Story */}
+      <section aria-labelledby="story-heading" className="section">
+        <div className="container-x grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
-            <div className="bg-brand-dark-card border border-brand-dark-border p-8 rounded-2xl relative">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-brand-gold-500/10 rounded-full blur-2xl pointer-events-none" />
-              <h3 className="text-xl font-bold text-white mb-4">
-                What Makes SharingWala Different?
-              </h3>
-              <ul className="space-y-4 text-sm text-slate-300">
-                <li className="flex items-start gap-3">
-                  <ShieldCheck className="w-5 h-5 text-brand-gold-500 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="text-white block">
-                      Admin KYC Verification
-                    </strong>
-                    Hosts must submit valid government driving credentials and
-                    vehicle registration documents before approval.
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Lock className="w-5 h-5 text-brand-carpool-emerald flex-shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="text-white block">
-                      Phone Number Privacy
-                    </strong>
-                    Coordinate pickups via in-app chat and calling without
-                    revealing your personal phone number.
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Heart className="w-5 h-5 text-pink-400 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="text-white block">
-                      Hardware Shake-to-SOS Safety
-                    </strong>
-                    Integrated accelerometer motion detection immediately dispatches
-                    emergency GPS coordinates to trusted contacts.
-                  </div>
-                </li>
-              </ul>
+            <SectionHeading
+              id="story-heading"
+              eyebrow="Our origin story"
+              title={
+                <>
+                  Why we built <span className="text-gradient-gold">SharingWala</span>
+                </>
+              }
+            />
+            <Reveal delay={0.15}>
+              <div className="mt-6 space-y-4 text-base leading-relaxed text-slate-300">
+                <p>
+                  Every morning, countless professionals drive alone through choked IT corridors — stuck in gridlock,
+                  paying rising petrol prices and arriving at work already exhausted. At the same time, co-workers and
+                  neighbours search for reliable, affordable transport, at the mercy of surge cab fares.
+                </p>
+                <p className="text-slate-400">
+                  SharingWala was conceived with a clear, honest mandate: enable verified working peers travelling in the
+                  same direction to share empty seats. Not as commercial taxi drivers, but as responsible community peers
+                  sharing direct fuel and toll expenses.
+                </p>
+              </div>
+            </Reveal>
+            <Reveal delay={0.22}>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <span className="inline-flex items-center gap-2 rounded-full border border-brand-gold-500/30 bg-brand-gold-500/10 px-4 py-2 text-sm font-bold text-white">
+                  <CheckCircle2 className="h-4 w-4 text-brand-gold-500" aria-hidden="true" />
+                  Zero commercial surge
+                </span>
+                <span className="inline-flex items-center gap-2 rounded-full border border-brand-carpool/30 bg-brand-carpool/10 px-4 py-2 text-sm font-bold text-white">
+                  <CheckCircle2 className="h-4 w-4 text-brand-carpool-emerald" aria-hidden="true" />
+                  Verified commuter trust
+                </span>
+              </div>
+            </Reveal>
+          </div>
+
+          <Reveal className="lg:col-span-6" delay={0.1}>
+            <SpotlightCard className="relative overflow-hidden p-6 sm:p-9">
+              <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand-gold-500/10 blur-3xl" aria-hidden="true" />
+              <h3 className="font-display text-2xl font-bold text-white">What makes SharingWala different?</h3>
+              <div className="relative mt-6 pl-9">
+                {/* Brand route: dotted line between two stops */}
+                <span aria-hidden="true" className="absolute bottom-2 left-[11px] top-2 border-l-2 border-dashed border-brand-gold-500/50" />
+                <span aria-hidden="true" className="absolute left-[5px] top-1 h-3.5 w-3.5 rounded-full border-[3px] border-brand-gold-500 bg-brand-dark-bg" />
+                <span aria-hidden="true" className="absolute bottom-1 left-[5px] h-3.5 w-3.5 rounded-full bg-brand-gold-500" />
+                <ul className="space-y-6">
+                  {differences.map((d) => (
+                    <li key={d.title} className="flex items-start gap-3">
+                      <d.icon className={`mt-0.5 h-5 w-5 flex-shrink-0 ${d.tone}`} aria-hidden="true" />
+                      <div>
+                        <strong className="block font-display text-base text-white">{d.title}</strong>
+                        <span className="text-sm leading-relaxed text-slate-400">{d.desc}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </SpotlightCard>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Mission, vision & values */}
+      <section aria-labelledby="principles-heading" className="section border-t border-white/[0.06] bg-slate-950/40">
+        <div className="container-x">
+          <SectionHeading
+            id="principles-heading"
+            align="center"
+            eyebrow="Guiding principles"
+            title="Our mission, vision & core values"
+          />
+          <StaggerGroup className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {principles.map((p) => (
+              <StaggerItem key={p.title}>
+                <SpotlightCard className="h-full p-6 sm:p-8">
+                  <span className={`grid h-12 w-12 place-items-center rounded-xl border ${p.ring}`}>
+                    <p.icon className="h-6 w-6" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-5 font-display text-xl font-bold text-white">{p.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-400 sm:text-base">{p.desc}</p>
+                </SpotlightCard>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+        </div>
+      </section>
+
+      {/* Safety commitments */}
+      <section aria-labelledby="commitments-heading" className="section border-t border-white/[0.06]">
+        <div className="container-x">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <SectionHeading
+                id="commitments-heading"
+                eyebrow="Our safety commitments"
+                title="Promises we build into the product"
+                description="These aren’t marketing lines — they are rules the app and our admin team enforce on every ride and meetup."
+              />
+              <Reveal delay={0.15}>
+                <div className="mt-8 flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-4 text-sm text-slate-400">
+                  <Users className="h-5 w-5 flex-shrink-0 text-brand-gold-400" aria-hidden="true" />
+                  <span>
+                    Questions about safety? Visit{' '}
+                    <Link href="/support" className="font-semibold text-brand-gold-400 underline-offset-4 hover:underline">
+                      Help &amp; Support
+                    </Link>
+                    .
+                  </span>
+                </div>
+              </Reveal>
             </div>
+            <StaggerGroup className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-8">
+              {commitments.map((c) => (
+                <StaggerItem key={c.title}>
+                  <SpotlightCard className="flex h-full items-start gap-4 p-5 sm:p-6">
+                    <span className="grid h-11 w-11 flex-shrink-0 place-items-center rounded-xl border border-brand-gold-500/30 bg-brand-gold-500/10">
+                      <c.icon className="h-5 w-5 text-brand-gold-400" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h3 className="font-display text-lg font-bold text-white">{c.title}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-slate-400">{c.desc}</p>
+                    </div>
+                  </SpotlightCard>
+                </StaggerItem>
+              ))}
+            </StaggerGroup>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Mission, Vision & Values */}
-        <section className="space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <Badge variant="emerald">Guiding Principles</Badge>
-            <h2 className="text-3xl font-black text-white tracking-tight">
-              Our Mission, Vision & Core Values
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Card className="space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-brand-gold-500/15 text-brand-gold-500 flex items-center justify-center">
-                <Target className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-white">Our Mission</h3>
-              <p className="text-sm text-slate-400 leading-relaxed">
-                To eliminate single-occupancy vehicle waste and transform daily
-                workplace commuting into an affordable, safe, and collaborative
-                experience for every verified professional.
-              </p>
-            </Card>
-
-            <Card className="space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-brand-carpool/15 text-brand-carpool-emerald flex-shrink-0 flex items-center justify-center">
-                <Eye className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-white">Our Vision</h3>
-              <p className="text-sm text-slate-400 leading-relaxed">
-                A future where tech cities breathe cleaner air, traffic
-                congestion is halved, and daily commuters travel with trusted
-                colleagues rather than stressful solo drives.
-              </p>
-            </Card>
-
-            <Card className="space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-brand-bikepool/15 text-brand-bikepool-sapphire flex items-center justify-center">
-                <Leaf className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-white">Our Values</h3>
-              <p className="text-sm text-slate-400 leading-relaxed">
-                Safety first, complete cost-transparency, unwavering user
-                privacy, and respect for environmental sustainability in every
-                mile shared.
-              </p>
-            </Card>
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="bg-brand-dark-card border border-brand-dark-border rounded-2xl p-8 sm:p-12 text-center space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-black text-white">
-            Join the SharingWala Movement
-          </h2>
-          <p className="text-sm sm:text-base text-slate-400 max-w-xl mx-auto">
-            Whether you drive a car or ride a two-wheeler, share empty seats and
-            make your daily commute cost-effective and enjoyable.
-          </p>
-          <div className="flex justify-center">
-            <Button href="/download" variant="primary" size="md" leftIcon={<Smartphone className="w-4 h-4" />}>
-              Download Mobile App
-            </Button>
-          </div>
-        </section>
-      </div>
+      <CtaBand
+        title="Join the SharingWala movement"
+        description="Whether you drive a car or ride a two-wheeler, share empty seats and make your daily commute affordable and enjoyable."
+        secondary={{ label: 'How it works', href: '/how-it-works' }}
+      />
     </div>
   );
 }
-

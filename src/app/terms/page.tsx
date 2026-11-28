@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { PageHeader } from '@/components/layout/PageHeader';
+import { LegalLayout } from '@/components/sections/lg-LegalLayout';
 import { SITE_CONFIG } from '@/lib/constants';
 import { JsonLd } from '@/components/seo/JsonLd';
 
@@ -50,7 +51,7 @@ export default function TermsPage() {
         breadcrumbs={[{ label: 'Terms & Conditions' }]}
       />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-slate-300 text-sm leading-relaxed space-y-10">
+      <LegalLayout>
         <div className="p-4 rounded-xl bg-brand-dark-card border border-brand-dark-border text-xs text-slate-400">
           <strong>Last Revised:</strong> {lastUpdated} |{' '}
           <strong>Applicable Platform:</strong> SharingWala (Share2Go)
@@ -110,7 +111,7 @@ export default function TermsPage() {
             These Terms shall be governed by and construed in accordance with the laws of the Republic of India. Any legal dispute, controversy, or claim arising out of or relating to these Terms shall be subject to the exclusive jurisdiction of the competent courts situated in Hyderabad, Telangana, India.
           </p>
         </section>
-      </div>
+      </LegalLayout>
     </div>
   );
 }

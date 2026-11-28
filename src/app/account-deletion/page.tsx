@@ -55,15 +55,15 @@ export default function AccountDeletionPage() {
         breadcrumbs={[{ label: 'Account Deletion' }]}
       />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-12">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-8">
         {/* Method 1: In-App Deletion */}
-        <section className="bg-brand-dark-card border border-brand-dark-border p-8 rounded-2xl space-y-6">
+        <section className="rounded-2xl border border-white/[0.07] bg-brand-dark-card/70 p-6 sm:p-8 shadow-card space-y-6">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-brand-gold-500/15 text-brand-gold-500 flex items-center justify-center">
               <Smartphone className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-white">
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-white">
                 Method 1: Instant In-App Deletion (Recommended)
               </h2>
               <div className="text-xs text-slate-400">
@@ -72,7 +72,7 @@ export default function AccountDeletionPage() {
             </div>
           </div>
 
-          <ol className="list-decimal pl-6 space-y-3 text-sm text-slate-300">
+          <ol className="list-decimal pl-6 space-y-3 text-sm sm:text-base leading-relaxed text-slate-300 marker:font-bold marker:text-brand-gold-500">
             <li>Open the SharingWala mobile app on your Android or iOS device.</li>
             <li>Tap the <strong>Profile</strong> tab on the bottom navigation bar.</li>
             <li>Scroll down and select <strong>Settings & Privacy</strong>.</li>
@@ -83,13 +83,13 @@ export default function AccountDeletionPage() {
         </section>
 
         {/* Method 2: Web / Email Request */}
-        <section className="bg-brand-dark-card border border-brand-dark-border p-8 rounded-2xl space-y-6">
+        <section className="rounded-2xl border border-white/[0.07] bg-brand-dark-card/70 p-6 sm:p-8 shadow-card space-y-6">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-brand-carpool/15 text-brand-carpool-emerald flex items-center justify-center">
               <Mail className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-white">
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-white">
                 Method 2: Email Data Erasure Request
               </h2>
               <div className="text-xs text-slate-400">
@@ -141,7 +141,7 @@ export default function AccountDeletionPage() {
           </Card>
         </div>
 
-        <div className="p-4 rounded-xl bg-brand-dark-surface border border-white/5 text-center text-xs text-slate-400">
+        <div className="p-4 rounded-xl border border-brand-gold-500/20 bg-brand-gold-500/[0.05] text-center text-xs sm:text-sm text-slate-300">
           <strong>Processing Timeline:</strong> In-app deactivations are instantaneous. Complete system data purging takes a maximum of 7 business days across all backup registries.
         </div>
       </div>

@@ -1,24 +1,27 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { PageHeader } from '@/components/layout/PageHeader';
-import { Card } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
+import Link from 'next/link';
 import {
-  HelpCircle,
-  ShieldCheck,
-  Smartphone,
-  CreditCard,
-  Bell,
-  Search,
-  MessageCircle,
-  FileText,
   AlertTriangle,
   ArrowRight,
+  ArrowUpRight,
+  Bell,
+  FileText,
+  Mail,
+  MessageSquareText,
+  Search,
+  ShieldCheck,
+  Siren,
+  Smartphone,
+  Trash2,
 } from 'lucide-react';
-import Link from 'next/link';
-import { SITE_CONFIG } from '@/lib/constants';
+import { PageHeader } from '@/components/layout/PageHeader';
+import { Button } from '@/components/ui/Button';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { SITE_CONFIG } from '@/lib/constants';
+import { Reveal, StaggerGroup, StaggerItem } from '@/components/motion/Reveal';
+import { SpotlightCard } from '@/components/motion/SpotlightCard';
+import { SectionHeading } from '@/components/sections/ed-SectionHeading';
 
 export const metadata: Metadata = {
   title: 'Help Center & Support | Commuter Help Guides',
@@ -36,8 +39,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: `Help Center & Knowledge Base | ${SITE_CONFIG.name}`,
-    description:
-      'Guides and troubleshooting on driver KYC, ride booking, Shake SOS emergency, and privacy.',
+    description: 'Guides and troubleshooting on driver KYC, ride booking, Shake SOS emergency, and privacy.',
     url: `https://${SITE_CONFIG.domain}/support`,
     siteName: SITE_CONFIG.name,
     images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'SharingWala Support Center' }],
@@ -55,122 +57,185 @@ const breadcrumbsData = [
   { name: 'Help & Support', url: '/support' },
 ];
 
-export default function SupportPage() {
-  const categories = [
-    {
-      title: 'Getting Started & Login',
-      desc: 'Account setup, mobile OTP verification, and basic profile configuration.',
-      icon: <Smartphone className="w-6 h-6 text-brand-gold-500" />,
-      articles: [
-        'How do I log in with mobile OTP?',
-        'Setting up your work email and home landmark',
-        'Switching between passenger and driver roles',
-      ],
-    },
-    {
-      title: 'Driver KYC & Vehicle Approval',
-      desc: 'Submitting driving licenses, RC documents, and earning the Gold Verified badge.',
-      icon: <ShieldCheck className="w-6 h-6 text-brand-carpool-emerald" />,
-      articles: [
-        'Required documents for driver verification',
-        'How long does manual KYC review take?',
-        'What to do if your verification is rejected',
-      ],
-    },
-    {
-      title: 'Ride Booking & Cost Sharing',
-      desc: 'Searching rides, understanding match percentages, and sharing fuel costs.',
-      icon: <Search className="w-6 h-6 text-brand-bikepool-sapphire" />,
-      articles: [
-        'How is route match percentage calculated?',
-        'How direct fuel contributions are determined',
-        'Can I cancel a booked seat before departure?',
-      ],
-    },
-    {
-      title: 'Safety, SOS & Trusted Contacts',
-      desc: 'Setting emergency contacts, accelerometer Shake SOS, and women-only filters.',
-      icon: <AlertTriangle className="w-6 h-6 text-red-400" />,
-      articles: [
-        'How to test and configure Shake SOS sensitivity',
-        'Adding up to 5 emergency trusted contacts',
-        'How Women-Only commute filters protect female riders',
-      ],
-    },
-    {
-      title: 'Notifications & Calling',
-      desc: 'Resolving push alerts and in-app calling.',
-      icon: <Bell className="w-6 h-6 text-purple-400" />,
-      articles: [
-        'Why am I not receiving ride push notifications?',
-        'Microphone permissions for in-app voice calls',
-        'Managing categorical notification preferences',
-      ],
-    },
-    {
-      title: 'Legal, Terms & Account Deletion',
-      desc: 'Non-commercial carpool regulations and permanent profile deletion.',
-      icon: <FileText className="w-6 h-6 text-slate-400" />,
-      articles: [
-        'Is peer-to-peer carpooling legal in India?',
-        'How to request account and personal data deletion',
-        'Community guidelines and anti-harassment policy',
-      ],
-    },
-  ];
+// Each topic links to the FAQ, pre-filtered with a search term.
+const topics = [
+  {
+    title: 'Getting started & login',
+    desc: 'Signing in with your phone, setting up your profile and switching roles.',
+    icon: Smartphone,
+    links: [
+      { label: 'How do I sign in?', q: 'register' },
+      { label: 'Switching between rider and driver', q: 'switch' },
+    ],
+  },
+  {
+    title: 'Driver verification',
+    desc: 'Documents needed, review times and getting your verified badge.',
+    icon: ShieldCheck,
+    links: [
+      { label: 'Documents required to drive', q: 'documents' },
+      { label: 'How long does review take?', q: 'review' },
+    ],
+  },
+  {
+    title: 'Rides & cost-sharing',
+    desc: 'How seat prices are worked out and what route match means.',
+    icon: Search,
+    links: [
+      { label: 'How is the seat price decided?', q: 'fuel' },
+      { label: 'What is route match %?', q: 'Route Match' },
+    ],
+  },
+  {
+    title: 'Safety & SOS',
+    desc: 'Shake-to-SOS, trusted contacts and the women-only option.',
+    icon: AlertTriangle,
+    links: [
+      { label: 'How Shake-to-SOS works', q: 'Shake' },
+      { label: 'Women-only rides', q: 'Women' },
+    ],
+  },
+  {
+    title: 'Privacy, calls & notifications',
+    desc: 'Keeping your number private and in-app calling.',
+    icon: Bell,
+    links: [{ label: 'Will others see my phone number?', q: 'phone number' }],
+  },
+  {
+    title: 'Legal & your account',
+    desc: 'Carpooling rules in India and deleting your data.',
+    icon: FileText,
+    links: [{ label: 'Is carpooling legal in India?', q: 'legal' }],
+  },
+];
 
+export default function SupportPage() {
   return (
     <div>
       <JsonLd type="Breadcrumbs" data={breadcrumbsData} />
       <PageHeader
-        badge="Support Knowledgebase"
-        title="SharingWala Help Center"
-        description="Search official guides, step-by-step walkthroughs, and solutions to frequently encountered questions."
+        badge="Help Center"
+        title="How can we help you today?"
+        description="Find quick answers, or reach our support team — we're happy to help with rides, verification, safety and your account."
         breadcrumbs={[{ label: 'Help & Support' }]}
-      />
+      >
+        <Button href="/faq" size="lg" leftIcon={<Search className="h-5 w-5" />}>
+          Search the FAQ
+        </Button>
+        <Button href="/contact" variant="secondary" size="lg" rightIcon={<ArrowRight className="h-4 w-4" />}>
+          Contact support
+        </Button>
+      </PageHeader>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-16">
-        {/* Category Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {categories.map((cat, idx) => (
-            <Card key={idx} hoverEffect className="space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-brand-dark-surface border border-white/5 flex items-center justify-center">
-                {cat.icon}
-              </div>
-              <h3 className="text-xl font-bold text-white">{cat.title}</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">{cat.desc}</p>
-              <ul className="space-y-2 pt-2 border-t border-white/5 text-xs text-slate-300">
-                {cat.articles.map((art, aIdx) => (
-                  <li key={aIdx} className="hover:text-brand-gold-400 transition-colors flex items-center gap-1.5 cursor-pointer">
-                    <ArrowRight className="w-3 h-3 text-brand-gold-500/70" />
-                    <span>{art}</span>
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          ))}
-        </div>
-
-        {/* Still Need Assistance Banner */}
-        <section className="bg-brand-dark-card border border-brand-dark-border rounded-2xl p-8 sm:p-12 text-center space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-black text-white">
-            Can&apos;t Find What You&apos;re Looking For?
-          </h2>
-          <p className="text-sm text-slate-400 max-w-lg mx-auto">
-            Our support desk is on standby to assist with verification queries,
-            route feedback, or urgent safety matters.
-          </p>
-          <div className="flex justify-center gap-4">
-            <Button href="/contact" variant="primary" size="md">
-              Submit a Support Ticket
-            </Button>
-            <Button href="/faq" variant="secondary" size="md">
-              Browse Full FAQ
-            </Button>
+      {/* Emergency — always first */}
+      <section className="container-x pt-14">
+        <Reveal>
+          <div className="flex flex-col gap-4 rounded-3xl border border-red-500/30 bg-red-500/[0.07] p-6 sm:flex-row sm:items-center sm:p-7">
+            <span className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-2xl bg-red-500/15 text-red-400">
+              <Siren className="h-6 w-6" />
+            </span>
+            <div className="flex-1">
+              <p className="font-display text-lg font-bold text-white">In an emergency during a ride</p>
+              <p className="mt-1 text-sm text-slate-300">
+                Shake your phone or tap SOS in the app to alert your trusted contacts with your live location. If you are in
+                danger, call the national emergency number <strong className="text-white">112</strong> right away.
+              </p>
+            </div>
+            <a
+              href="tel:112"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-red-500 px-5 font-bold text-white transition-colors hover:bg-red-400"
+            >
+              Call 112
+            </a>
           </div>
-        </section>
-      </div>
+        </Reveal>
+      </section>
+
+      {/* Topics */}
+      <section className="section container-x">
+        <SectionHeading eyebrow="Browse topics" title="Popular help topics" description="Tap a question to jump straight to its answer." />
+        <StaggerGroup className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {topics.map((t) => {
+            const Icon = t.icon;
+            return (
+              <StaggerItem key={t.title}>
+                <SpotlightCard className="flex h-full flex-col p-6">
+                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-gold-500/15 text-brand-gold-400">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <h3 className="mt-5 font-display text-xl font-bold text-white">{t.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-400">{t.desc}</p>
+                  <ul className="mt-5 space-y-1 border-t border-white/[0.06] pt-4">
+                    {t.links.map((l) => (
+                      <li key={l.label}>
+                        <Link
+                          href={`/faq?q=${encodeURIComponent(l.q)}`}
+                          className="group flex min-h-[44px] items-center justify-between gap-3 rounded-lg px-2 text-sm font-medium text-slate-200 transition-colors hover:bg-white/[0.04] hover:text-brand-gold-300"
+                        >
+                          {l.label}
+                          <ArrowRight className="h-4 w-4 flex-shrink-0 text-slate-600 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-brand-gold-400" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </SpotlightCard>
+              </StaggerItem>
+            );
+          })}
+        </StaggerGroup>
+      </section>
+
+      {/* Channels */}
+      <section className="section border-t border-white/[0.06] bg-slate-950/40">
+        <div className="container-x">
+          <SectionHeading eyebrow="Talk to us" title="Still need help?" description="Choose the way that suits you best." />
+          <StaggerGroup className="mt-12 grid gap-4 md:grid-cols-3">
+            <StaggerItem>
+              <Link href="/contact" className="block h-full">
+                <SpotlightCard className="h-full p-6">
+                  <MessageSquareText className="h-6 w-6 text-brand-gold-400" />
+                  <h3 className="mt-4 font-display text-lg font-bold text-white">Send us a message</h3>
+                  <p className="mt-2 text-sm text-slate-400">Use the contact form — you&apos;ll get a reference number for your request.</p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-gold-400">
+                    Open contact form <ArrowRight className="h-4 w-4" />
+                  </span>
+                </SpotlightCard>
+              </Link>
+            </StaggerItem>
+            <StaggerItem>
+              <a href={`mailto:${SITE_CONFIG.supportEmail}`} className="block h-full">
+                <SpotlightCard className="h-full p-6">
+                  <Mail className="h-6 w-6 text-brand-gold-400" />
+                  <h3 className="mt-4 font-display text-lg font-bold text-white">Email support</h3>
+                  <p className="mt-2 break-all text-sm text-slate-400">{SITE_CONFIG.supportEmail}</p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-gold-400">
+                    Write an email <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </SpotlightCard>
+              </a>
+            </StaggerItem>
+            <StaggerItem>
+              <Link href="/account-deletion" className="block h-full">
+                <SpotlightCard className="h-full p-6">
+                  <Trash2 className="h-6 w-6 text-brand-gold-400" />
+                  <h3 className="mt-4 font-display text-lg font-bold text-white">Delete your account</h3>
+                  <p className="mt-2 text-sm text-slate-400">How to permanently delete your account and personal data.</p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-gold-400">
+                    See the steps <ArrowRight className="h-4 w-4" />
+                  </span>
+                </SpotlightCard>
+              </Link>
+            </StaggerItem>
+          </StaggerGroup>
+          <Reveal className="mt-8 text-center text-sm text-slate-500">
+            Want to know our rules? Read the{' '}
+            <Link href="/community-guidelines" className="text-brand-gold-400 underline-offset-4 hover:underline">
+              community guidelines
+            </Link>
+            .
+          </Reveal>
+        </div>
+      </section>
     </div>
   );
 }
-

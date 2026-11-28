@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { HomeClient } from './HomeClient';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SITE_CONFIG } from '@/lib/constants';
+import { getPublicStats } from '@/lib/api';
 
 export const metadata: Metadata = {
   title: `${SITE_CONFIG.name} - Smart Carpool & Bikepool for Daily Commuters`,
@@ -78,11 +79,13 @@ const homeFaqsSchema = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  // Real aggregate numbers (cached 10 min); null hides the stats strip.
+  const stats = await getPublicStats();
   return (
     <>
       <JsonLd type="FAQPage" data={homeFaqsSchema} />
-      <HomeClient />
+      <HomeClient stats={stats} faqs={homeFaqsSchema} />
     </>
   );
 }

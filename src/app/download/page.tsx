@@ -1,21 +1,28 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { PageHeader } from '@/components/layout/PageHeader';
-import { Card } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
+import Link from 'next/link';
 import {
-  Smartphone,
-  ShieldCheck,
-  QrCode,
-  Download,
-  CheckCircle2,
+  BadgeCheck,
+  BellRing,
+  Bike,
+  Car,
+  Check,
+  EyeOff,
   Lock,
-  Zap,
-  Info,
+  MapPin,
+  Mic,
+  Siren,
+  Smartphone,
+  Vibrate,
+  Wallet,
 } from 'lucide-react';
-import { SITE_CONFIG } from '@/lib/constants';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { SITE_CONFIG } from '@/lib/constants';
+import { Reveal, StaggerGroup, StaggerItem } from '@/components/motion/Reveal';
+import { SpotlightCard } from '@/components/motion/SpotlightCard';
+import { SectionHeading } from '@/components/sections/ed-SectionHeading';
+import { StoreButtons } from '@/components/sections/ed-StoreButtons';
 
 export const metadata: Metadata = {
   title: 'Download SharingWala App | Android & iOS Mobile Application',
@@ -52,137 +59,164 @@ const breadcrumbsData = [
   { name: 'Download Application', url: '/download' },
 ];
 
+const included = [
+  { icon: Car, text: 'Carpool — offer or find seats on your daily route' },
+  { icon: Bike, text: 'Bikepool — quick, low-cost rides for one' },
+  { icon: BadgeCheck, text: 'Drivers verified by our team (licence & vehicle)' },
+  { icon: EyeOff, text: 'In-app chat and calls — your number stays private' },
+  { icon: Vibrate, text: 'Shake-to-SOS with live location for trusted contacts' },
+  { icon: Wallet, text: 'Fair fuel cost-sharing — no surge pricing' },
+];
+
+const steps = [
+  { title: 'Install the app', text: 'Free on Google Play and the App Store.' },
+  { title: 'Sign in with your phone', text: 'A one-time code verifies your number.' },
+  { title: 'Set up your profile', text: 'Add your photo, usual route and timings.' },
+  { title: 'Find or offer a ride', text: 'Drivers add their licence & vehicle for approval.' },
+];
+
+const permissions = [
+  {
+    icon: MapPin,
+    title: 'Location',
+    text: 'Used while you search for rides and during a trip, to show routes and share live location in an emergency.',
+  },
+  {
+    icon: Siren,
+    title: 'Motion sensors',
+    text: 'Used only by Shake-to-SOS to detect a strong shake in an emergency.',
+  },
+  {
+    icon: Mic,
+    title: 'Microphone',
+    text: 'Used only when you make or answer an in-app call.',
+  },
+  {
+    icon: BellRing,
+    title: 'Notifications',
+    text: 'Ride confirmations, messages and incoming calls — you can turn them off any time.',
+  },
+];
+
 export default function DownloadPage() {
   return (
     <div>
       <JsonLd type="Breadcrumbs" data={breadcrumbsData} />
       <JsonLd type="SoftwareApplication" />
       <PageHeader
-        badge="Official Mobile Client"
+        badge="Get the app"
         title="Download SharingWala for Android & iOS"
-        description="Get the full power of real-time route matching, in-app calling, and hardware Shake SOS protection in the palm of your hand."
-        breadcrumbs={[{ label: 'Download App' }]}
-      />
+        description="Everything happens in the app — finding rides, verified profiles, private chat and calls, and Shake-to-SOS safety. It's free."
+        breadcrumbs={[{ label: 'Download' }]}
+      >
+        <StoreButtons className="justify-center" />
+      </PageHeader>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-20">
-        {/* Download Hub */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <Badge variant="verified">100% Free Commuter Download</Badge>
-            <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-              Start Sharing Smarter Commutes Today
-            </h2>
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Available directly for Android smartphones on Google Play Store and
-              iOS devices on the Apple App Store. Join thousands of verified
-              working professionals traveling efficiently every day.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center gap-4 pt-4">
-              <a
-                href={SITE_CONFIG.downloadUrls.android}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-xl bg-brand-gold-500 hover:bg-brand-gold-400 text-slate-950 font-black text-sm shadow-lg shadow-brand-gold-500/20 transition-all active:scale-95"
-              >
-                <Download className="w-5 h-5" />
-                <div className="text-left">
-                  <div className="text-[10px] uppercase font-bold text-slate-800 leading-none">
-                    GET IT ON
-                  </div>
-                  <div className="text-sm font-extrabold leading-none mt-1">
-                    Google Play Store
-                  </div>
-                </div>
-              </a>
-
-              <a
-                href={SITE_CONFIG.downloadUrls.ios}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-xl bg-brand-dark-card hover:bg-brand-dark-cardHover text-white border border-brand-dark-border font-black text-sm shadow-md transition-all active:scale-95"
-              >
-                <Download className="w-5 h-5 text-slate-300" />
-                <div className="text-left">
-                  <div className="text-[10px] uppercase font-bold text-slate-400 leading-none">
-                    Download on the
-                  </div>
-                  <div className="text-sm font-extrabold leading-none mt-1">
-                    Apple App Store
-                  </div>
-                </div>
-              </a>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4 pt-4 text-xs text-slate-400 border-t border-white/5">
-              <div>
-                <strong className="text-white block font-semibold mb-1">
-                  Android Compatibility:
-                </strong>
-                Android 8.0 (Oreo) or later. Package: com.sharingwala.share2go
-              </div>
-              <div>
-                <strong className="text-white block font-semibold mb-1">
-                  iOS Compatibility:
-                </strong>
-                iOS 14.0 or later. iPhone & iPad compatible.
-              </div>
-            </div>
+      {/* What's included */}
+      <section className="section container-x">
+        <div className="grid items-center gap-12 lg:grid-cols-2">
+          <div>
+            <SectionHeading
+              align="left"
+              eyebrow="What you get"
+              title="One app for every shared journey"
+              description="Free to download. Drivers and riders simply share the actual fuel and toll costs of each trip."
+            />
+            <StaggerGroup className="mt-8 space-y-3">
+              {included.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <StaggerItem key={item.text} className="flex items-center gap-4 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4">
+                    <span className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-xl bg-brand-gold-500/15 text-brand-gold-400">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="text-sm text-slate-200 sm:text-base">{item.text}</span>
+                  </StaggerItem>
+                );
+              })}
+            </StaggerGroup>
           </div>
 
-          {/* QR Code Presentation Box */}
-          <div className="lg:col-span-5 flex justify-center">
-            <div className="bg-brand-dark-card border border-brand-dark-border p-8 rounded-2xl text-center space-y-4 max-w-sm w-full shadow-2xl relative">
-              <div className="w-48 h-48 mx-auto bg-white p-4 rounded-xl flex items-center justify-center shadow-inner">
-                {/* Visual SVG QR Code Graphic */}
-                <div className="text-slate-900 text-center space-y-2">
-                  <QrCode className="w-36 h-36 mx-auto text-slate-900" />
+          {/* Setup steps */}
+          <Reveal delay={0.1}>
+            <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.08] bg-gradient-to-br from-brand-dark-card to-[#0B0F17] p-6 shadow-card sm:p-10">
+              <div className="aurora opacity-50" aria-hidden="true" />
+              <div className="relative">
+                <div className="flex items-center gap-3">
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-gold-500 text-slate-950">
+                    <Smartphone className="h-6 w-6" />
+                  </span>
+                  <div>
+                    <p className="font-display text-xl font-extrabold text-white">Up and running in minutes</p>
+                    <p className="text-sm text-slate-400">Four quick steps</p>
+                  </div>
+                </div>
+                <ol className="mt-8 space-y-0">
+                  {steps.map((s, i) => (
+                    <li key={s.title} className="relative flex gap-4 pb-7 last:pb-0">
+                      {i < steps.length - 1 && (
+                        <span className="absolute left-[15px] top-9 h-[calc(100%-2.25rem)] w-px border-l border-dashed border-brand-gold-500/40" aria-hidden="true" />
+                      )}
+                      <span className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-full border-2 border-brand-gold-500 bg-[#0B0F17] font-display text-sm font-bold text-brand-gold-400">
+                        {i + 1}
+                      </span>
+                      <div>
+                        <p className="font-semibold text-white">{s.title}</p>
+                        <p className="mt-0.5 text-sm text-slate-400">{s.text}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+                <div className="mt-10 border-t border-white/10 pt-8">
+                  <StoreButtons />
                 </div>
               </div>
-              <div className="text-sm font-bold text-white">
-                Scan with Phone Camera
-              </div>
-              <p className="text-xs text-slate-400">
-                Instantly opens the verified download link on your mobile browser.
-              </p>
             </div>
-          </div>
+          </Reveal>
         </div>
+      </section>
 
-        {/* Security & Permissions Transparency */}
-        <section className="bg-brand-dark-surface p-8 sm:p-10 rounded-2xl border border-brand-dark-border space-y-6">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-brand-gold-500" />
-            <h3 className="text-lg font-bold text-white">
-              Why Does SharingWala Request Specific Permissions?
-            </h3>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-slate-400">
-            <div>
-              <strong className="text-white block text-sm font-bold mb-1">
-                Location & GPS
-              </strong>
-              Required strictly during ride search and active trip navigation to
-              render route polylines and broadcast live emergency tracking.
-            </div>
-            <div>
-              <strong className="text-white block text-sm font-bold mb-1">
-                Motion & Sensors
-              </strong>
-              Utilized strictly by the background Shake SOS listener to register
-              rapid physical shakes in emergency scenarios.
-            </div>
-            <div>
-              <strong className="text-white block text-sm font-bold mb-1">
-                Microphone
-              </strong>
-              Only accessed when making or receiving an in-app call
-              with your ride host or co-riders.
-            </div>
-          </div>
-        </section>
-      </div>
+      {/* Permissions transparency */}
+      <section className="section border-t border-white/[0.06] bg-slate-950/40">
+        <div className="container-x">
+          <SectionHeading
+            eyebrow="Your privacy"
+            title="Why the app asks for each permission"
+            description="We only ask for what a feature needs, and only use it for that feature."
+          />
+          <StaggerGroup className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {permissions.map((p) => {
+              const Icon = p.icon;
+              return (
+                <StaggerItem key={p.title}>
+                  <SpotlightCard className="h-full p-6">
+                    <Icon className="h-6 w-6 text-brand-gold-400" />
+                    <h3 className="mt-4 font-display text-lg font-bold text-white">{p.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-400">{p.text}</p>
+                  </SpotlightCard>
+                </StaggerItem>
+              );
+            })}
+          </StaggerGroup>
+          <Reveal className="mt-8 flex items-center justify-center gap-2 text-center text-sm text-slate-500">
+            <Lock className="h-4 w-4" />
+            Read the full details in our{' '}
+            <Link href="/privacy" className="text-brand-gold-400 underline-offset-4 hover:underline">
+              Privacy Policy
+            </Link>
+            .
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section container-x">
+        <Reveal className="mx-auto flex max-w-xl flex-col items-center text-center">
+          <Check className="h-10 w-10 rounded-full bg-emerald-500/15 p-2 text-emerald-400" />
+          <h2 className="mt-5 font-display text-3xl font-extrabold text-white">Ready for a better commute?</h2>
+          <p className="mt-3 text-slate-400">Download SharingWala and share your next ride.</p>
+          <StoreButtons className="mt-8 justify-center" />
+        </Reveal>
+      </section>
     </div>
   );
 }
-

@@ -70,7 +70,10 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <Phone className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-gold-500" aria-hidden="true" />
-                <span>Safety Emergency Helpline: {SITE_CONFIG.safetyHelpline}</span>
+                <span>
+                  In an emergency: use in-app SOS or call{" "}
+                  <a href="tel:112" className="font-semibold text-white underline-offset-2 hover:underline">112</a>
+                </span>
               </li>
             </ul>
             <ul className="flex flex-wrap gap-2" aria-label="Social media">

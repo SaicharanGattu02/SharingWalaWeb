@@ -72,7 +72,6 @@ export function JsonLd({ type, data }: JsonLdProps) {
       ],
       contactPoint: {
         '@type': 'ContactPoint',
-        telephone: SITE_CONFIG.safetyHelpline,
         contactType: 'customer support',
         email: SITE_CONFIG.supportEmail,
         areaServed: 'IN',

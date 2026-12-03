@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/features`, priority: 0.9, changeFrequency: 'weekly' as const },
     { url: `${baseUrl}/how-it-works`, priority: 0.85, changeFrequency: 'weekly' as const },
     { url: `${baseUrl}/explore`, priority: 0.85, changeFrequency: 'daily' as const },
+    { url: `${baseUrl}/trip-planner`, priority: 0.85, changeFrequency: 'daily' as const },
     { url: `${baseUrl}/about`, priority: 0.8, changeFrequency: 'monthly' as const },
     { url: `${baseUrl}/faq`, priority: 0.85, changeFrequency: 'weekly' as const },
     { url: `${baseUrl}/blog`, priority: 0.85, changeFrequency: 'daily' as const },

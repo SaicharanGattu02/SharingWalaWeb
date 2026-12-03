@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     'SharingWala customer support',
     'carpool support helpline',
     'SharingWala support email',
-    'Share2Go contact email',
+    'SharingWala contact email',
     'driver KYC help',
   ],
   openGraph: {

@@ -45,7 +45,7 @@ export function StepTimeline({ steps }: { steps: TimelineStep[] }) {
           <li key={s.step} className="relative grid grid-cols-[48px_1fr] gap-4 pb-8 last:pb-0 sm:gap-6 md:grid-cols-2 md:gap-20 md:pb-14">
             {/* Stop on the route */}
             <div className="relative z-10 md:absolute md:left-1/2 md:top-6 md:-translate-x-1/2">
-              <span className="grid h-12 w-12 place-items-center rounded-full border border-brand-gold-500/50 bg-brand-dark-bg font-display text-sm font-extrabold text-brand-gold-400 shadow-glow-gold">
+              <span className="grid h-12 w-12 place-items-center rounded-full border border-brand-gold-500/50 bg-ink-950 font-display text-sm font-bold text-brand-gold-400">
                 <span className="sr-only">Step </span>
                 {s.step}
               </span>

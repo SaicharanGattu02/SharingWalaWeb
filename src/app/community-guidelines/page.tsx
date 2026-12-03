@@ -74,12 +74,12 @@ export default function CommunityGuidelinesPage() {
     {
       title: 'Safety Compliance',
       desc: 'Helmets are mandatory for both rider and pillion on all bikepool trips. Seatbelts are mandatory for all carpool occupants at all times.',
-      icon: <HeartHandshake className="w-6 h-6 text-purple-400" />,
+      icon: <HeartHandshake className="w-6 h-6 text-brand-gold-400" />,
     },
     {
       title: 'Honest Community Reviews',
       desc: 'Leave fair, constructive ratings after every trip to help our compliance desk maintain a high-trust network of working professionals.',
-      icon: <Users className="w-6 h-6 text-pink-400" />,
+      icon: <Users className="w-6 h-6 text-brand-gold-400" />,
     },
   ];
 

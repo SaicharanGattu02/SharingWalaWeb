@@ -99,7 +99,7 @@ export function ContactClient() {
   };
 
   const inputBase =
-    'w-full rounded-xl border bg-[#0B0F17]/70 px-4 text-base text-white placeholder:text-slate-500 transition-colors focus:outline-none';
+    'w-full rounded-xl border bg-ink-950/70 px-4 text-base text-white placeholder:text-slate-500 transition-colors focus:outline-none';
   const inputState = (field: Field) =>
     errorFor(field) ? 'border-red-500/60 focus:border-red-400' : 'border-white/10 focus:border-brand-gold-500/70';
 
@@ -274,7 +274,7 @@ export function ContactClient() {
                         className={cn(inputBase, 'min-h-[52px] appearance-none border-white/10 focus:border-brand-gold-500/70')}
                       >
                         {CONTACT_CATEGORIES.map((c) => (
-                          <option key={c} value={c} className="bg-[#0B0F17]">
+                          <option key={c} value={c} className="bg-ink-950">
                             {CONTACT_CATEGORY_LABELS[c]}
                           </option>
                         ))}

@@ -1,18 +1,19 @@
 import type { Metadata, Viewport } from 'next';
-import { Figtree, Bricolage_Grotesque } from 'next/font/google';
+import { Figtree, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '@/components/layout/Navbar';
+import { Splash } from '@/components/layout/Splash';
 import { Footer } from '@/components/layout/Footer';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SITE_CONFIG } from '@/lib/constants';
 
 // Self-hosted by Next.js: no layout shift, no external font requests.
-// Figtree = body (same as the mobile app); Bricolage Grotesque = headings.
+// Figtree = body (same as the mobile app); Plus Jakarta Sans = headings.
 const fontSans = Figtree({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
-const fontDisplay = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
+const fontDisplay = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-display', display: 'swap' });
 
 export const viewport: Viewport = {
-  themeColor: '#FFC107',
+  themeColor: '#07090D',
   colorScheme: 'dark',
   width: 'device-width',
   initialScale: 1,
@@ -41,7 +42,6 @@ export const metadata: Metadata = {
     'shake SOS safety carpool',
     'women only carpool',
     'SharingWala',
-    'Share2Go',
     'eco-friendly commute India',
     'fuel cost sharing app',
   ],
@@ -119,8 +119,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`dark scroll-smooth ${fontSans.variable} ${fontDisplay.variable}`}>
-      <body className="bg-brand-dark-bg text-slate-100 min-h-screen flex flex-col antialiased selection:bg-brand-gold-500 selection:text-slate-950">
+    <html lang="en" suppressHydrationWarning className={`dark scroll-smooth ${fontSans.variable} ${fontDisplay.variable}`}>
+      <head>
+        {/*
+          1) Enables scroll-reveal styles before first paint; if the app has not
+             started within 4 s (blocked or failed scripts) it turns them off so
+             no content stays hidden.
+          2) Shows the brand splash on the first page load of a visit only, and
+             removes it once the page has loaded (min 0.6 s, max 2.2 s).
+             Without JavaScript the splash never appears.
+        */}
+        <script dangerouslySetInnerHTML={{ __html: "(function(d,w){d.classList.add('js');setTimeout(function(){if(!d.dataset.ready)d.classList.remove('js')},4000);var seen;try{seen=w.sessionStorage.getItem('sw-splash')}catch(e){seen='1'}if(seen)return;try{w.sessionStorage.setItem('sw-splash','1')}catch(e){}d.classList.add('splash');var t0=Date.now(),gone=false;function hide(){if(gone)return;gone=true;setTimeout(function(){d.classList.add('splash-out');setTimeout(function(){d.classList.remove('splash','splash-out')},450)},Math.max(0,600-(Date.now()-t0)))}if(document.readyState==='complete')hide();else w.addEventListener('load',hide);setTimeout(hide,2200);})(document.documentElement,window)" }} />
+        {/* If JavaScript is blocked or fails, never leave scroll-reveal content hidden. */}
+        <noscript>
+          <style>{'[style*="opacity:0"]{opacity:1!important;transform:none!important}'}</style>
+        </noscript>
+      </head>
+      <body className="bg-ink-950 text-slate-100 min-h-screen flex flex-col antialiased">
+        <Splash />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-brand-gold-500 focus:px-4 focus:py-2 focus:font-bold focus:text-slate-950"

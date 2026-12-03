@@ -75,7 +75,7 @@ export function MeetupCategories() {
               className={cn(
                 'group flex min-h-[104px] flex-col items-start justify-between rounded-2xl border p-4 text-left transition-[transform,background-color,border-color,box-shadow] duration-300 ease-brand hover:-translate-y-0.5',
                 selected
-                  ? 'border-brand-gold-500/60 bg-brand-gold-500/10 shadow-glow-gold'
+                  ? 'border-brand-gold-500/60 bg-brand-gold-500/10'
                   : 'border-white/[0.07] bg-brand-dark-card/60 hover:border-white/20'
               )}
             >

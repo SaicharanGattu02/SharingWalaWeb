@@ -26,7 +26,7 @@ import { SpotlightCard } from '@/components/motion/SpotlightCard';
 import { RouteLine } from '@/components/motion/RouteLine';
 import { SectionHeading } from '@/components/sections/ed-SectionHeading';
 import { MeetupCategories } from '@/components/sections/ed-MeetupCategories';
-import { LiveStats } from '@/components/sections/ed-LiveStats';
+import { LiveStats, hasLiveStats } from '@/components/sections/ed-LiveStats';
 
 export const metadata: Metadata = {
   title: 'Explore Trips & Meetups | Workplace Corridors, Social Hangouts & Road Trips',
@@ -89,7 +89,7 @@ const tripIdeas = [
 const safetyRules = [
   { icon: BadgeCheck, title: 'Verified profiles', text: 'Drivers are approved by our team after licence and vehicle checks.' },
   { icon: EyeOff, title: 'Private by default', text: 'Chat and calls happen in the app; your number stays hidden.' },
-  { icon: Siren, title: 'Shake for SOS', text: 'Shake your phone to alert your trusted contacts with your live location.' },
+  { icon: Siren, title: 'Shake for SOS', text: 'Shake your phone to open SOS and alert your trusted contacts with your live location.' },
   { icon: ShieldCheck, title: 'Women-only option', text: 'Women can choose to travel and meet only with verified women.' },
 ];
 
@@ -113,7 +113,7 @@ export default async function ExplorePage() {
         </Button>
       </PageHeader>
 
-      {stats && (
+      {hasLiveStats(stats) && (
         <section className="container-x pt-14">
           <LiveStats stats={stats} />
         </section>

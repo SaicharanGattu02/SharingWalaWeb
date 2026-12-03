@@ -22,7 +22,7 @@ export default async function Image() {
           padding: '60px 80px',
           fontFamily: 'sans-serif',
           color: '#ffffff',
-          border: '4px solid rgba(255, 193, 7, 0.25)',
+          border: '4px solid rgba(245, 176, 11, 0.25)',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -32,7 +32,7 @@ export default async function Image() {
                 width: '54px',
                 height: '54px',
                 borderRadius: '14px',
-                background: 'linear-gradient(135deg, #FFC107 0%, #D97706 100%)',
+                background: 'linear-gradient(135deg, #F5B00B 0%, #D99206 100%)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -45,7 +45,7 @@ export default async function Image() {
             </div>
             <div style={{ display: 'flex', fontSize: '32px', fontWeight: 800, color: '#FFFFFF' }}>
               <span>Sharing</span>
-              <span style={{ color: '#FFC107' }}>Wala</span>
+              <span style={{ color: '#F5B00B' }}>Wala</span>
             </div>
           </div>
           <div
@@ -103,7 +103,7 @@ export default async function Image() {
             <div style={{ display: 'flex' }}>📞 In-App Calling</div>
             <div style={{ display: 'flex' }}>💰 Fair Cost-Pooling</div>
           </div>
-          <div style={{ display: 'flex', fontSize: '22px', fontWeight: 700, color: '#FFC107' }}>
+          <div style={{ display: 'flex', fontSize: '22px', fontWeight: 700, color: '#F5B00B' }}>
             sharingwala.com
           </div>
         </div>

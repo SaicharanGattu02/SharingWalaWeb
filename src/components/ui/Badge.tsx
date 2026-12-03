@@ -1,33 +1,34 @@
 import React from 'react';
 import { cn } from '@/lib/utils';
-import { ShieldCheck, CheckCircle2, Sparkles, Compass } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 
 interface BadgeProps {
   children: React.ReactNode;
+  /** emerald / sapphire are kept for older markup; they use the neutral style. */
   variant?: 'gold' | 'emerald' | 'sapphire' | 'slate' | 'verified';
   className?: string;
 }
 
 export function Badge({ children, variant = 'gold', className }: BadgeProps) {
+  const neutral = 'bg-white/[0.05] text-slate-300 border-white/10';
   const variants = {
-    gold: 'bg-brand-gold-500/15 text-brand-gold-400 border-brand-gold-500/30',
-    emerald: 'bg-brand-carpool/15 text-brand-carpool-emerald border-brand-carpool/30',
-    sapphire: 'bg-brand-bikepool/15 text-brand-bikepool-sapphire border-brand-bikepool/30',
-    slate: 'bg-slate-800/80 text-slate-300 border-slate-700/60',
-    verified: 'bg-brand-gold-500/15 text-brand-gold-400 border-brand-gold-500/40 font-bold',
+    gold: 'bg-brand-gold-500/10 text-brand-gold-300 border-brand-gold-500/25',
+    emerald: neutral,
+    sapphire: neutral,
+    slate: neutral,
+    verified: 'bg-brand-gold-500/10 text-brand-gold-300 border-brand-gold-500/30',
   };
 
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border backdrop-blur-sm',
+        'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold',
         variants[variant],
         className
       )}
     >
-      {variant === 'verified' && <CheckCircle2 className="w-3.5 h-3.5 text-brand-gold-500" />}
+      {variant === 'verified' && <CheckCircle2 className="h-3.5 w-3.5 text-brand-gold-400" aria-hidden="true" />}
       {children}
     </span>
   );
 }
-

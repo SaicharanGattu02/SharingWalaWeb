@@ -25,7 +25,6 @@ export const metadata: Metadata = {
     'women only carpool',
     'shake SOS safety carpool',
     'SharingWala',
-    'Share2Go',
   ],
   openGraph: {
     title: `${SITE_CONFIG.name} - Smart Carpool & Bikepool for Daily Commuters`,
@@ -65,7 +64,7 @@ const homeFaqsSchema = [
   {
     question: 'What is the Shake SOS feature?',
     answer:
-      'Built directly into our mobile application, the Shake SOS feature utilizes the smartphone accelerometer. In any critical situation, vigorously shaking the phone instantly broadcasts your live GPS location and sends emergency SMS/call notifications to your registered trusted contacts.',
+      'Shake your phone firmly during a trip and the app opens an SOS screen with your current location. From there, one tap alerts your trusted contacts by SMS with a live location link, calls 112, or reaches the SharingWala safety team. You can also open SOS from the trip screen at any time.',
   },
   {
     question: 'Do I have to share my phone number with other co-riders?',

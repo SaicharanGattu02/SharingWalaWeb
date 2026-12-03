@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
-import { ArrowRight, Menu, Smartphone, X } from 'lucide-react';
+import { LifeBuoy, Mail, Menu, Smartphone, X } from 'lucide-react';
 import { NAV_LINKS, SITE_CONFIG } from '@/lib/constants';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
@@ -27,7 +27,7 @@ export function Navbar() {
 
   // Thin reading-progress line under the header.
   const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 24, mass: 0.3 });
+  const progress = useSpring(scrollYProgress, { stiffness: 160, damping: 28, mass: 0.3 });
 
   useEffect(() => {
     let ticking = false;
@@ -35,7 +35,7 @@ export function Navbar() {
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(() => {
-        setScrolled(window.scrollY > 16);
+        setScrolled(window.scrollY > 12);
         ticking = false;
       });
     };
@@ -47,6 +47,14 @@ export function Navbar() {
   // Close the menu whenever the page changes.
   useEffect(() => setOpen(false), [pathname]);
 
+  // Close the mobile menu if the window grows to desktop size.
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1280px)');
+    const onChange = () => mq.matches && setOpen(false);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   // While the mobile menu is open: lock page scroll, Esc closes, focus moves in.
   useEffect(() => {
     if (!open) return;
@@ -57,149 +65,139 @@ export function Navbar() {
     };
     window.addEventListener('keydown', onKey);
     const t = window.setTimeout(() => firstLinkRef.current?.focus(), 120);
+    const toggle = toggleRef.current;
     return () => {
       document.body.style.overflow = previous;
       window.removeEventListener('keydown', onKey);
       window.clearTimeout(t);
-      toggleRef.current?.focus();
+      toggle?.focus();
     };
   }, [open]);
 
+  const desktopLinks = NAV_LINKS.filter((l) => l.href !== '/');
+
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 px-3 sm:px-4 pt-3">
-        <div
-          className={cn(
-            'mx-auto max-w-7xl rounded-2xl border transition-all duration-500 ease-brand',
-            scrolled || open
-              ? 'border-white/10 bg-[#0B0F17]/80 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)] backdrop-blur-xl'
-              : 'border-transparent bg-transparent'
-          )}
-        >
-          <div className={cn('flex items-center justify-between px-3 sm:px-5 transition-all duration-500', scrolled ? 'h-14' : 'h-16')}>
-            {/* Brand */}
-            <Link href="/" className="group flex items-center gap-2.5" aria-label={`${SITE_CONFIG.name} home`}>
-              <span className="relative h-9 w-9 flex-shrink-0 transition-transform duration-500 ease-brand group-hover:rotate-[-6deg] group-hover:scale-105">
-                <Image src="/images/logo.png" alt="" width={36} height={36} className="h-full w-full object-contain" priority />
-              </span>
-              <span className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-white">
-                Sharing<span className="text-brand-gold-500">Wala</span>
-              </span>
+      <header
+        className={cn(
+          'fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ease-brand',
+          scrolled || open
+            ? 'border-white/[0.07] bg-ink-950/80 backdrop-blur-xl backdrop-saturate-150'
+            : 'border-transparent bg-transparent'
+        )}
+      >
+        <div className="container-x flex h-16 items-center justify-between gap-4 lg:h-[72px]">
+          {/* Brand */}
+          <Link href="/" className="group flex flex-shrink-0 items-center gap-2.5" aria-label={`${SITE_CONFIG.name} home`}>
+            <span className="relative h-8 w-8 flex-shrink-0 transition-transform duration-300 ease-brand group-hover:scale-105">
+              <Image src="/images/logo.png" alt="" width={32} height={32} className="h-full w-full object-contain" priority />
+            </span>
+            <span className="font-display text-lg font-bold tracking-tight text-white">
+              Sharing<span className="text-brand-gold-400">Wala</span>
+            </span>
+          </Link>
+
+          {/* Desktop links */}
+          <nav aria-label="Main" className="hidden xl:block">
+            <ul className="flex items-center gap-0.5" onMouseLeave={() => setHovered(null)}>
+              {desktopLinks.map((link) => {
+                const active = isActive(pathname, link.href);
+                return (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      aria-current={active ? 'page' : undefined}
+                      onMouseEnter={() => setHovered(link.href)}
+                      onFocus={() => setHovered(link.href)}
+                      className={cn(
+                        'relative block rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-200',
+                        active || hovered === link.href ? 'text-white' : 'text-slate-400'
+                      )}
+                    >
+                      {hovered === link.href && (
+                        <motion.span
+                          layoutId={reduce ? undefined : 'nav-hover'}
+                          className="absolute inset-0 -z-10 rounded-full bg-white/[0.06]"
+                          transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                        />
+                      )}
+                      {link.name}
+                      {active && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-brand-gold-500"
+                        />
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <Link
+              href="/support"
+              className="hidden min-h-[40px] items-center rounded-full px-3.5 text-sm font-medium text-slate-400 transition-colors hover:text-white 2xl:inline-flex"
+            >
+              Help
             </Link>
-
-            {/* Desktop links with a sliding active / hover pill */}
-            <nav aria-label="Main" className="hidden lg:block">
-              <ul className="flex items-center gap-1" onMouseLeave={() => setHovered(null)}>
-                {NAV_LINKS.map((link) => {
-                  const active = isActive(pathname, link.href);
-                  const highlight = hovered ? hovered === link.href : active;
-                  return (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        aria-current={active ? 'page' : undefined}
-                        onMouseEnter={() => setHovered(link.href)}
-                        className={cn(
-                          'relative block rounded-full px-3.5 py-2 text-sm font-semibold transition-colors duration-300',
-                          active ? 'text-slate-950' : highlight ? 'text-white' : 'text-slate-300'
-                        )}
-                      >
-                        {active && (
-                          <motion.span
-                            layoutId={reduce ? undefined : 'nav-active'}
-                            className="absolute inset-0 -z-10 rounded-full bg-brand-gold-500 shadow-glow-gold"
-                            transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                          />
-                        )}
-                        {!active && highlight && (
-                          <motion.span
-                            layoutId={reduce ? undefined : 'nav-hover'}
-                            className="absolute inset-0 -z-10 rounded-full bg-white/[0.07]"
-                            transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                          />
-                        )}
-                        {link.name}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
-
-            <div className="flex items-center gap-2">
-              <Button
-                href="/download"
-                size="sm"
-                className="hidden sm:inline-flex"
-                leftIcon={<Smartphone className="h-4 w-4" />}
-              >
-                Get the app
-              </Button>
-              <button
-                ref={toggleRef}
-                type="button"
-                onClick={() => setOpen((v) => !v)}
-                aria-expanded={open}
-                aria-controls="mobile-menu"
-                aria-label={open ? 'Close menu' : 'Open menu'}
-                className="relative grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-100 transition-colors hover:bg-white/[0.08] lg:hidden"
-              >
-                <AnimatePresence initial={false} mode="wait">
-                  <motion.span
-                    key={open ? 'close' : 'open'}
-                    initial={{ rotate: -90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: 90, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-                  </motion.span>
-                </AnimatePresence>
-              </button>
-            </div>
+            <Button href="/download" size="sm" className="hidden sm:inline-flex" leftIcon={<Smartphone className="h-4 w-4" />}>
+              Get the app
+            </Button>
+            <button
+              ref={toggleRef}
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              className="relative grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-slate-100 transition-colors hover:bg-white/[0.08] xl:hidden"
+            >
+              <AnimatePresence initial={false} mode="wait">
+                <motion.span
+                  key={open ? 'close' : 'open'}
+                  initial={reduce ? false : { rotate: -90, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={reduce ? { opacity: 0 } : { rotate: 90, opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                >
+                  {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                </motion.span>
+              </AnimatePresence>
+            </button>
           </div>
-
-          {/* Reading progress */}
-          <motion.div
-            aria-hidden="true"
-            style={{ scaleX: progress }}
-            className={cn(
-              'h-px origin-left bg-gradient-to-r from-brand-gold-500 via-brand-gold-400 to-emerald-400 transition-opacity duration-500',
-              scrolled ? 'opacity-100' : 'opacity-0'
-            )}
-          />
         </div>
+
+        {/* Reading progress */}
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX: progress }}
+          className={cn(
+            'absolute inset-x-0 -bottom-px h-px origin-left bg-brand-gold-500/70 transition-opacity duration-300',
+            scrolled ? 'opacity-100' : 'opacity-0'
+          )}
+        />
       </header>
 
       {/* Mobile menu */}
       <AnimatePresence>
         {open && (
-          <>
-            <motion.div
-              key="backdrop"
-              className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              onClick={() => setOpen(false)}
-            />
-            <motion.nav
-              key="sheet"
-              id="mobile-menu"
-              aria-label="Mobile"
-              className="fixed inset-y-0 right-0 z-[45] flex w-[86%] max-w-sm flex-col border-l border-white/10 bg-[#0B0F17] px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-24 shadow-2xl lg:hidden"
-              initial={reduce ? { opacity: 0 } : { x: '100%' }}
-              animate={reduce ? { opacity: 1 } : { x: 0 }}
-              exit={reduce ? { opacity: 0 } : { x: '100%' }}
-              transition={{ duration: 0.45, ease: EASE }}
-            >
-              <div className="aurora opacity-60" aria-hidden="true" />
+          <motion.div
+            key="mobile-menu"
+            id="mobile-menu"
+            className="fixed inset-x-0 bottom-0 top-16 z-40 lg:top-[72px] overflow-y-auto bg-ink-950/95 backdrop-blur-xl xl:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <nav aria-label="Mobile" className="container-x flex min-h-full flex-col pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4">
               <motion.ul
-                className="relative flex flex-col gap-1"
+                className="flex flex-col"
                 initial="hidden"
                 animate="show"
-                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.05, delayChildren: 0.12 } } }}
+                variants={{ hidden: {}, show: { transition: { staggerChildren: reduce ? 0 : 0.035 } } }}
               >
                 {NAV_LINKS.map((link, i) => {
                   const active = isActive(pathname, link.href);
@@ -207,40 +205,51 @@ export function Navbar() {
                     <motion.li
                       key={link.href}
                       variants={{
-                        hidden: { opacity: 0, x: 24 },
-                        show: { opacity: 1, x: 0, transition: { duration: 0.4, ease: EASE } },
+                        hidden: reduce ? { opacity: 0 } : { opacity: 0, y: 8 },
+                        show: { opacity: 1, y: 0, transition: { duration: 0.3, ease: EASE } },
                       }}
+                      className="border-b border-white/[0.06]"
                     >
                       <Link
                         ref={i === 0 ? firstLinkRef : undefined}
                         href={link.href}
                         aria-current={active ? 'page' : undefined}
                         className={cn(
-                          'flex min-h-[52px] items-center justify-between rounded-xl px-4 font-display text-lg font-bold transition-colors',
-                          active ? 'bg-brand-gold-500 text-slate-950' : 'text-slate-100 hover:bg-white/[0.06] active:bg-white/[0.1]'
+                          'flex min-h-[56px] items-center justify-between font-display text-xl font-semibold transition-colors',
+                          active ? 'text-brand-gold-400' : 'text-slate-100 active:text-white'
                         )}
                       >
                         {link.name}
-                        <ArrowRight className={cn('h-4 w-4', active ? 'opacity-80' : 'opacity-40')} />
+                        {active && <span className="h-1.5 w-1.5 rounded-full bg-brand-gold-500" aria-hidden="true" />}
                       </Link>
                     </motion.li>
                   );
                 })}
               </motion.ul>
 
-              <motion.div
-                className="relative mt-auto space-y-3 pt-6"
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.35, duration: 0.4, ease: EASE }}
-              >
+              <div className="mt-6 grid grid-cols-2 gap-2 text-sm">
+                <Link
+                  href="/support"
+                  className="flex min-h-[48px] items-center gap-2 rounded-xl border border-white/[0.08] bg-ink-850 px-4 font-medium text-slate-200"
+                >
+                  <LifeBuoy className="h-4 w-4 text-slate-400" aria-hidden="true" /> Help centre
+                </Link>
+                <a
+                  href={`mailto:${SITE_CONFIG.supportEmail}`}
+                  className="flex min-h-[48px] items-center gap-2 rounded-xl border border-white/[0.08] bg-ink-850 px-4 font-medium text-slate-200"
+                >
+                  <Mail className="h-4 w-4 text-slate-400" aria-hidden="true" /> Email us
+                </a>
+              </div>
+
+              <div className="mt-auto space-y-3 pt-8">
                 <Button href="/download" size="lg" className="w-full" leftIcon={<Smartphone className="h-5 w-5" />}>
                   Download SharingWala
                 </Button>
                 <p className="text-center text-xs text-slate-500">Free on Android &amp; iOS</p>
-              </motion.div>
-            </motion.nav>
-          </>
+              </div>
+            </nav>
+          </motion.div>
         )}
       </AnimatePresence>
     </>

@@ -19,7 +19,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 export const metadata: Metadata = {
   title: 'Request Account Deletion | Data Erasure & Privacy Rights',
   description:
-    'Step-by-step instructions on how to delete your SharingWala (Share2Go) account and permanently purge your personal and KYC verification data.',
+    'Step-by-step instructions on how to delete your SharingWala account and permanently purge your personal and KYC verification data.',
   alternates: {
     canonical: '/account-deletion',
   },

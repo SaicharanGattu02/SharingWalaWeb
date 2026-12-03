@@ -42,7 +42,7 @@ export function JsonLd({ type, data }: JsonLdProps) {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: SITE_CONFIG.name,
-      alternateName: ['Share2Go', 'SharingWala App', 'SharingWala Carpool'],
+      alternateName: ['SharingWala App', 'SharingWala Carpool'],
       url: `https://${SITE_CONFIG.domain}`,
       description: SITE_CONFIG.description,
       inLanguage: 'en-IN',

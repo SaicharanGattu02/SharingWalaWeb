@@ -1,17 +1,9 @@
-'use client';
-
-import { motion, useReducedMotion } from 'framer-motion';
-
-/** Smooth fade-and-rise between pages (Next.js re-mounts templates on navigation). */
+/**
+ * Short fade-and-rise between pages. Next.js re-mounts templates on every
+ * navigation, so this CSS animation replays each time — and because it is
+ * plain CSS, pages are visible immediately on first load, before JavaScript
+ * runs. Reduced-motion users get no movement (see globals.css).
+ */
 export default function Template({ children }: { children: React.ReactNode }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      initial={reduce ? false : { opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className="anim-page">{children}</div>;
 }

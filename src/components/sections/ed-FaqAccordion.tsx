@@ -45,7 +45,7 @@ export function FaqAccordion({ items, highlight }: { items: FaqItem[]; highlight
                 <span
                   className={cn(
                     'grid h-8 w-8 flex-shrink-0 place-items-center rounded-full border transition-all duration-300 ease-brand',
-                    isOpen ? 'rotate-45 border-brand-gold-500 bg-brand-gold-500 text-slate-950' : 'border-white/15 text-brand-gold-400'
+                    isOpen ? 'rotate-45 border-brand-gold-500/40 bg-brand-gold-500/10 text-brand-gold-400' : 'border-white/15 text-brand-gold-400'
                   )}
                   aria-hidden="true"
                 >

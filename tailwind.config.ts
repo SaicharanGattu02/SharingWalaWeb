@@ -1,5 +1,13 @@
 import type { Config } from 'tailwindcss';
 
+/**
+ * SharingWala design tokens.
+ *
+ * One deep-slate neutral scale, one amber accent used sparingly (primary
+ * actions and key highlights), and emerald only for success / savings.
+ * The carpool / bikepool keys are kept for existing markup but point at the
+ * same restrained palette so pages stay visually consistent.
+ */
 const config: Config = {
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
@@ -10,72 +18,87 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        ink: {
+          950: '#07090D', // page background
+          900: '#0B0E13', // alternate section background
+          850: '#10141B', // card
+          800: '#151A22', // raised card / input
+          700: '#1D232D', // hover
+          600: '#2A313D', // strong border
+        },
         brand: {
           gold: {
-            50: '#FFFBEB',
-            100: '#FEF3C7',
-            200: '#FDE68A',
-            300: '#FCD34D',
-            400: '#FBBF24',
-            500: '#FFC107', // Core Warm Luxury Amber Gold
-            600: '#D97706', // Rich Dark Gold
-            700: '#B45309',
-            800: '#92400E',
-            900: '#78350F',
+            50: '#FFFAEB',
+            100: '#FEF0C7',
+            200: '#FDE08A',
+            300: '#FCD15A',
+            400: '#FAC232',
+            500: '#F5B00B', // primary accent
+            600: '#D99206',
+            700: '#B46F09',
+            800: '#92560E',
+            900: '#78470F',
           },
           carpool: {
-            light: '#ECFDF5',
-            DEFAULT: '#059669',
-            emerald: '#10B981',
-            dark: '#047857',
+            light: '#FFFAEB',
+            DEFAULT: '#F5B00B',
+            emerald: '#FAC232',
+            dark: '#D99206',
           },
           bikepool: {
-            light: '#EFF6FF',
-            DEFAULT: '#2563EB',
-            sapphire: '#3B82F6',
-            dark: '#1D4ED8',
+            light: '#F1F5F9',
+            DEFAULT: '#CBD5E1',
+            sapphire: '#E2E8F0',
+            dark: '#94A3B8',
           },
           dark: {
-            bg: '#0B0F17',
-            card: '#151D2A',
-            cardHover: '#1E293B',
-            border: '#263346',
-            surface: '#0F172A',
+            bg: '#07090D',
+            card: '#10141B',
+            cardHover: '#151A22',
+            border: '#222833',
+            surface: '#0B0E13',
           },
         },
       },
       fontFamily: {
-        sans: ['var(--font-sans)', 'Figtree', 'system-ui', 'sans-serif'],
-        // Headings: characterful grotesque for a recognisable brand voice.
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         display: ['var(--font-display)', 'var(--font-sans)', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        'glow-gold': '0 0 35px -5px rgba(255, 193, 7, 0.25)',
-        'glow-emerald': '0 0 35px -5px rgba(16, 185, 129, 0.25)',
-        'glow-blue': '0 0 35px -5px rgba(37, 99, 235, 0.25)',
-        card: 'inset 0 1px 0 rgba(255,255,255,0.06), 0 20px 40px -24px rgba(0,0,0,0.7)',
+        // Kept names (used across pages) but no coloured glows any more.
+        'glow-gold': '0 12px 32px -16px rgba(245, 176, 11, 0.35)',
+        'glow-emerald': '0 12px 32px -16px rgba(0, 0, 0, 0.6)',
+        'glow-blue': '0 12px 32px -16px rgba(0, 0, 0, 0.6)',
+        card: 'inset 0 1px 0 rgba(255,255,255,0.04), 0 1px 2px rgba(0,0,0,0.4), 0 16px 32px -24px rgba(0,0,0,0.8)',
         'card-hover':
-          'inset 0 1px 0 rgba(255,255,255,0.08), 0 30px 60px -28px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,193,7,0.25)',
+          'inset 0 1px 0 rgba(255,255,255,0.06), 0 2px 4px rgba(0,0,0,0.4), 0 28px 56px -28px rgba(0,0,0,0.9)',
+        lift: '0 40px 80px -40px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.06)',
       },
       keyframes: {
         marquee: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
-        float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } },
+        float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-6px)' } },
         shimmer: { from: { backgroundPosition: '200% 0' }, to: { backgroundPosition: '-200% 0' } },
         aurora: {
-          '0%, 100%': { transform: 'translate3d(0,0,0) scale(1)' },
-          '50%': { transform: 'translate3d(4%,-3%,0) scale(1.08)' },
+          '0%, 100%': { transform: 'translate3d(0,0,0)' },
+          '50%': { transform: 'translate3d(0,0,0)' },
         },
         'route-dash': { to: { strokeDashoffset: '-24' } },
+        ping: { '75%, 100%': { transform: 'scale(2.2)', opacity: '0' } },
+        'logo-pulse': {
+          '0%, 100%': { transform: 'scale(1)', opacity: '1' },
+          '50%': { transform: 'scale(0.94)', opacity: '0.7' },
+        },
       },
       animation: {
         marquee: 'marquee 40s linear infinite',
-        float: 'float 6s ease-in-out infinite',
+        float: 'float 7s ease-in-out infinite',
         shimmer: 'shimmer 2.2s linear infinite',
         aurora: 'aurora 18s ease-in-out infinite',
-        'route-dash': 'route-dash 1.2s linear infinite',
+        'route-dash': 'route-dash 1.6s linear infinite',
+        'soft-ping': 'ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite',
+        'logo-pulse': 'logo-pulse 1.6s ease-in-out infinite',
       },
       transitionTimingFunction: {
-        // One shared easing curve for the whole site.
         brand: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
     },

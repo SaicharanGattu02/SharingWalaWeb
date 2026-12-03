@@ -30,7 +30,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 export const metadata: Metadata = {
   title: 'About Us | Our Story, Mission & Community Values',
   description:
-    'Learn how SharingWala (Share2Go) transforms daily workplace commutes through verified peer-to-peer carpooling, reduced carbon emissions, and safety innovation.',
+    'Learn how SharingWala transforms daily workplace commutes through verified peer-to-peer carpooling, reduced carbon emissions, and safety innovation.',
   alternates: {
     canonical: '/about',
   },
@@ -77,9 +77,9 @@ const differences = [
   },
   {
     icon: Heart,
-    tone: 'text-rose-400',
+    tone: 'text-brand-gold-400',
     title: 'Hardware Shake-to-SOS safety',
-    desc: 'Accelerometer motion detection sends your emergency GPS location to trusted contacts.',
+    desc: 'A firm shake opens SOS, so you can send your location to trusted contacts or call 112 in one tap.',
   },
 ];
 
@@ -106,10 +106,10 @@ const principles = [
 
 const commitments = [
   { icon: ShieldCheck, title: 'Every host is verified', desc: 'Driving licence and vehicle RC are reviewed by our admin team before anyone can offer a seat.' },
-  { icon: Activity, title: 'Shake SOS on every trip', desc: 'An emergency shake alerts your trusted contacts with your live location and reaches our incident desk.' },
+  { icon: Activity, title: 'Shake SOS on every trip', desc: 'Shake to open SOS, then alert your trusted contacts, call 112 or reach our safety team.' },
   { icon: Lock, title: 'Your number stays yours', desc: 'All pickup coordination happens through in-app chat and calls.' },
   { icon: UserRoundCheck, title: 'Women-only option', desc: 'Women can choose to match only with verified women riders and hosts.' },
-  { icon: Scale, title: 'Fair, capped cost sharing', desc: 'Per-kilometre ceilings keep rides non-commercial — no surge, no profit margins.' },
+  { icon: Scale, title: 'Fair cost sharing', desc: 'Hosts share real fuel and toll costs — no surge, no commission, no taxi business.' },
   { icon: Ban, title: 'Zero tolerance', desc: 'Members who break our community guidelines are removed from the platform.' },
 ];
 

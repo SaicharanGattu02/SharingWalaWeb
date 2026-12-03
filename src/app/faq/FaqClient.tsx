@@ -19,7 +19,7 @@ export function FaqClient() {
     {
       id: 'g-1',
       category: 'General',
-      title: 'What is SharingWala (Share2Go)?',
+      title: 'What is SharingWala?',
       content:
         'SharingWala is a peer-to-peer workplace carpooling and bikepooling technology platform. It connects verified working professionals traveling along identical routes to share empty seats, split direct fuel and toll costs, and reduce single-occupancy vehicle traffic.',
     },
@@ -77,7 +77,7 @@ export function FaqClient() {
       category: 'Safety & SOS',
       title: 'How does the hardware Shake SOS work?',
       content:
-        'Using your smartphone accelerometer sensors, the app listens for rapid, vigorous physical shakes during any active commute. When triggered, it immediately broadcasts your real-time GPS coordinates and emergency SMS notifications to your 5 registered trusted contacts.',
+        'Shake your phone firmly during a trip and the app opens an SOS screen with your current location. From there, one tap alerts your trusted contacts by SMS with a live location link, calls 112, or reaches the SharingWala safety team. You can also open SOS from the trip screen at any time.',
     },
     {
       id: 's-2',
@@ -164,7 +164,7 @@ export function FaqClient() {
                   className={cn(
                     'min-h-[40px] flex-shrink-0 rounded-full px-4 text-sm font-semibold transition-all duration-300',
                     selectedCategory === cat
-                      ? 'bg-brand-gold-500 text-slate-950 shadow-glow-gold'
+                      ? 'bg-white text-ink-950'
                       : 'border border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/25 hover:text-white'
                   )}
                 >

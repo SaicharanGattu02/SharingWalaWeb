@@ -84,7 +84,7 @@ export function BlogListClient() {
                     className={cn(
                       'min-h-[40px] flex-shrink-0 rounded-full border px-4 text-xs font-bold transition-all duration-300 ease-brand',
                       active
-                        ? 'border-brand-gold-500 bg-brand-gold-500 text-slate-950 shadow-glow-gold'
+                        ? 'border-white bg-white text-ink-950'
                         : 'border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/20 hover:text-white'
                     )}
                   >

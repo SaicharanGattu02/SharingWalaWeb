@@ -94,7 +94,7 @@ const steps: TimelineStep[] = [
     step: '05',
     title: 'In-app chat & calling',
     desc: 'Agree on the exact pickup spot with in-app chat and free calling — without ever sharing your phone number.',
-    icon: <MessageSquare className="h-6 w-6 text-violet-400" aria-hidden="true" />,
+    icon: <MessageSquare className="h-6 w-6 text-brand-gold-400" aria-hidden="true" />,
     tag: 'Privacy protected',
   },
   {
@@ -130,7 +130,7 @@ const roles = [
       'Get KYC-verified once with License & RC',
       'Post empty seats on your daily route',
       'Accept co-riders who match your route',
-      'Recover fuel costs within admin price caps',
+      'Share fuel and toll costs with your co-riders',
     ],
   },
 ];
@@ -139,7 +139,7 @@ const onTheRide = [
   {
     icon: Activity,
     title: 'Shake SOS stays on',
-    desc: 'A firm shake of the phone during a trip alerts your trusted contacts with your live location.',
+    desc: 'A firm shake during a trip opens SOS, so you can alert your trusted contacts with your live location in one tap.',
   },
   {
     icon: ShieldCheck,

@@ -29,22 +29,22 @@ export function SavingsCalculator() {
   const cards = [
     { icon: Wallet, label: 'You could save', value: `${formatINR(saving)}/mo`, accent: 'text-brand-gold-400' },
     { icon: Leaf, label: 'CO₂ avoided', value: `${co2} kg/mo`, accent: 'text-emerald-400' },
-    { icon: Clock, label: 'Less driving stress', value: `~${hours} hrs/mo`, accent: 'text-sky-300' },
+    { icon: Clock, label: 'Less driving stress', value: `~${hours} hrs/mo`, accent: 'text-slate-200' },
   ];
 
   return (
-    <section aria-labelledby="calc-title" className="section relative overflow-hidden border-y border-white/[0.06] bg-white/[0.015]">
-      <div className="bg-dot-matrix absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" aria-hidden="true" />
+    <section aria-labelledby="calc-title" className="section relative overflow-hidden border-y border-white/[0.06] bg-ink-900">
+      <div className="bg-dot-matrix absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" aria-hidden="true" />
       <div className="container-x relative">
         <SectionHeading
           id="calc-title"
           eyebrow="Savings estimate"
-          title={<>How much could <span className="text-gradient-gold">you</span> save?</>}
+          title="How much could you save?"
           description="Move the slider to your one-way distance. We'll estimate a month of office commuting, solo versus shared."
         />
 
         <Reveal>
-          <div className="mx-auto max-w-4xl rounded-3xl border border-white/[0.07] bg-brand-dark-card/70 p-6 shadow-card sm:p-10">
+          <div className="mx-auto max-w-4xl rounded-3xl border border-white/[0.07] bg-ink-850 p-6 shadow-card sm:p-10">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
               <div role="radiogroup" aria-label="Vehicle" className="inline-grid grid-cols-2 gap-1 rounded-2xl bg-white/[0.04] p-1">
                 {(['car', 'bike'] as const).map((m) => (
@@ -55,7 +55,7 @@ export function SavingsCalculator() {
                     onClick={() => setMode(m)}
                     className={cn(
                       'flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 text-sm font-bold transition-all duration-300 ease-brand',
-                      mode === m ? 'bg-brand-gold-500 text-slate-950' : 'text-slate-400 hover:text-white'
+                      mode === m ? 'bg-white text-ink-950 shadow-sm' : 'text-slate-400 hover:text-white'
                     )}
                   >
                     {m === 'car' ? <Car className="h-4 w-4" /> : <Bike className="h-4 w-4" />}
@@ -80,6 +80,7 @@ export function SavingsCalculator() {
               value={km}
               onChange={(e) => setKm(Number(e.target.value))}
               className="mt-8 w-full cursor-pointer"
+              style={{ '--fill': `${((km - 3) / (60 - 3)) * 100}%` } as React.CSSProperties}
               aria-valuetext={`${km} kilometres`}
             />
             <div className="mt-2 flex justify-between text-xs text-slate-600">

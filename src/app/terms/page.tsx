@@ -8,7 +8,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 export const metadata: Metadata = {
   title: 'Terms & Conditions | Platform Rules & User Agreement',
   description:
-    'Terms and Conditions governing the use of SharingWala (Share2Go): Non-commercial cost-sharing terms, host responsibilities, passenger obligations, and community safety.',
+    'Terms and Conditions governing the use of SharingWala: Non-commercial cost-sharing terms, host responsibilities, passenger obligations, and community safety.',
   alternates: {
     canonical: '/terms',
   },
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     'SharingWala terms and conditions',
     'carpool agreement India',
     'peer-to-peer ride sharing legal terms',
-    'Share2Go user agreement',
+    'SharingWala user agreement',
   ],
   openGraph: {
     title: `Terms & Conditions | ${SITE_CONFIG.name}`,
@@ -54,7 +54,7 @@ export default function TermsPage() {
       <LegalLayout>
         <div className="p-4 rounded-xl bg-brand-dark-card border border-brand-dark-border text-xs text-slate-400">
           <strong>Last Revised:</strong> {lastUpdated} |{' '}
-          <strong>Applicable Platform:</strong> SharingWala (Share2Go)
+          <strong>Applicable Platform:</strong> SharingWala
         </div>
 
         <section className="space-y-3">

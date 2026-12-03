@@ -1,16 +1,16 @@
 export const SITE_CONFIG = {
   name: 'SharingWala',
   legalName: 'SharingWala Technologies Private Limited',
-  appDisplayName: 'SharingWala (Share2Go)',
+  appDisplayName: 'SharingWala',
   domain: 'sharingwala.com',
   apiUrl: 'https://api.sharingwala.com/api/v1',
   supportEmail: 'support@sharingwala.com',
-  safetyHelpline: '+91-1800-SHARE2GO',
+  // No public phone helpline yet: add one here (and SAFETY_HELPLINE on the API) when it exists.
   tagline: 'Smarter Workplace Carpooling & Bikepooling',
   description:
     'SharingWala connects verified daily commuters for affordable, safe carpooling and bikepooling. Cut fuel expenses, eliminate traffic stress, and travel safely with trusted professionals.',
-  primaryColor: '#FFC107',
-  accentColor: '#059669',
+  primaryColor: '#F5B00B',
+  accentColor: '#07090D',
   downloadUrls: {
     android: 'https://play.google.com/store/apps/details?id=com.sharingwala',
     ios: 'https://apps.apple.com/app/sharingwala-carpool/id6470000000',
@@ -25,10 +25,11 @@ export const SITE_CONFIG = {
 
 export const NAV_LINKS = [
   { name: 'Home', href: '/' },
+  { name: 'How it works', href: '/how-it-works' },
+  { name: 'Safety & features', href: '/features' },
+  { name: 'Explore', href: '/explore' },
+  { name: 'Trip planner', href: '/trip-planner' },
   { name: 'About', href: '/about' },
-  { name: 'Features', href: '/features' },
-  { name: 'How It Works', href: '/how-it-works' },
-  { name: 'Explore & Meetups', href: '/explore' },
   { name: 'Blog', href: '/blog' },
   { name: 'Contact', href: '/contact' },
 ];
@@ -40,6 +41,7 @@ export const FOOTER_NAV = {
     { name: 'Features & Safety', href: '/features' },
     { name: 'How It Works', href: '/how-it-works' },
     { name: 'Explore Trips & Meetups', href: '/explore' },
+    { name: 'Trip Planner', href: '/trip-planner' },
     { name: 'Download Application', href: '/download' },
   ],
   support: [

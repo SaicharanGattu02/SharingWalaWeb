@@ -22,8 +22,20 @@ import {
   Ban,
   BadgeCheck,
   Siren,
+  Sparkles,
+  SquareParking,
+  PictureInPicture2,
+  Repeat,
+  Clapperboard,
+  CalendarHeart,
+  HeartHandshake,
+  Share2,
+  Star,
+  Contact,
+  Map,
 } from 'lucide-react';
 
+import Link from 'next/link';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Button } from '@/components/ui/Button';
 import { SpotlightCard } from '@/components/motion/SpotlightCard';
@@ -86,7 +98,7 @@ function TileIcon({ icon: Icon, tone }: { icon: React.ElementType; tone: 'gold' 
     emerald: 'border-brand-carpool/30 bg-brand-carpool/10 text-brand-carpool-emerald',
     sapphire: 'border-brand-bikepool/30 bg-brand-bikepool/10 text-brand-bikepool-sapphire',
     red: 'border-red-500/30 bg-red-500/10 text-red-400',
-    violet: 'border-violet-500/30 bg-violet-500/10 text-violet-300',
+    violet: 'border-white/10 bg-white/[0.05] text-slate-200',
   };
   return (
     <span className={cn('grid h-12 w-12 flex-shrink-0 place-items-center rounded-xl border', tones[tone])}>
@@ -101,41 +113,72 @@ const meetupCategories = [
     label: 'Coffee & cafés',
     title: 'Café hangouts & casual chats',
     desc: 'Meet fellow professionals at local specialty cafés for relaxed weekend-morning conversations.',
-    tone: 'text-amber-400',
+    tone: 'text-brand-gold-400',
   },
   {
     icon: Laptop,
     label: 'Tech & startup',
     title: 'Founder & developer circles',
     desc: 'Connect with engineers, designers and founders near T-Hub and Knowledge City to demo ideas and swap insights.',
-    tone: 'text-sky-400',
+    tone: 'text-brand-gold-400',
   },
   {
     icon: Dumbbell,
     label: 'Sports & fitness',
     title: 'Turf cricket & badminton',
     desc: 'Find players for weekend badminton doubles, morning cycling groups or box cricket, with court costs split equally.',
-    tone: 'text-emerald-400',
+    tone: 'text-brand-gold-400',
   },
   {
     icon: Dice5,
     label: 'Board games',
     title: 'Board game evenings',
     desc: 'Gather a table of strategy and party-game fans in your neighbourhood after work.',
-    tone: 'text-violet-300',
+    tone: 'text-brand-gold-400',
   },
   {
     icon: Utensils,
     label: 'Food walks',
     title: 'Night food walks',
     desc: 'Explore the city’s late-night food streets with a small, verified group.',
-    tone: 'text-orange-400',
+    tone: 'text-brand-gold-400',
+  },
+];
+
+/** Everything else in the app, grouped by what you'd use it for. Each item exists in the current app. */
+const appFeatureGroups = [
+  {
+    title: 'Getting around',
+    items: [
+      { icon: Sparkles, title: 'Wala AI assistant', desc: 'Ask for a ride, a trip idea or help in English, Telugu, Hindi, Tenglish or Hinglish.' },
+      { icon: SquareParking, title: 'Vehicle parking', desc: 'Find and book parking by the hour, week or month — or rent out a space you aren’t using.' },
+      { icon: Repeat, title: 'Recurring commutes', desc: 'Save your daily route and timings once instead of posting the same ride every day.' },
+      { icon: PictureInPicture2, title: 'Live trip tracking', desc: 'Follow the ride on a live map, even in a picture-in-picture window while you use other apps.' },
+    ],
+  },
+  {
+    title: 'Safety & trust',
+    items: [
+      { icon: Contact, title: 'Trusted contacts', desc: 'Choose the people who get your SOS alert and live location link.' },
+      { icon: Share2, title: 'Share your trip', desc: 'Send a trip link so family can see who you’re riding with and where you are.' },
+      { icon: Star, title: 'Ratings with tags', desc: 'Rate co-riders after every trip and add tags like “punctual” or “safe driving”.' },
+      { icon: Building2, title: 'Verified communities', desc: 'Join your company’s circle by confirming your work email, or a campus or society group.' },
+    ],
+  },
+  {
+    title: 'Trips & social',
+    items: [
+      { icon: Map, title: 'Trip budget planner', desc: 'See what a getaway costs per person, how to get there and a day-by-day plan.', href: '/trip-planner' },
+      { icon: CalendarHeart, title: 'Plans', desc: 'Post a plan — a movie, a match, a trek — and let verified people nearby join.' },
+      { icon: HeartHandshake, title: 'Vibe Check', desc: 'Swipe through plans and meetups near you and join the ones that match your vibe.' },
+      { icon: Clapperboard, title: 'Trip reels', desc: 'Share short videos from your trips and discover places through other travellers.' },
+    ],
   },
 ];
 
 const governance = [
   { icon: BadgeCheck, title: 'Manual licence & RC checks', desc: 'Host documents are reviewed by our compliance team before approval.' },
-  { icon: Scale, title: 'Capped fuel splitting per km', desc: 'Per-kilometre price ceilings keep every ride cost-sharing only.' },
+  { icon: Scale, title: 'Cost-sharing only', desc: 'Hosts share real fuel and toll costs. Commercial taxi operators are not allowed.' },
   { icon: Siren, title: 'SOS incident monitoring', desc: 'Emergency alerts raised in the app reach our admin incident desk.' },
   { icon: Ban, title: 'Zero tolerance for bad actors', desc: 'Accounts that break the community guidelines are removed permanently.' },
 ];
@@ -227,15 +270,15 @@ export default function FeaturesPage() {
                   </div>
                 </div>
                 <div className="relative my-8 grid place-items-center" aria-hidden="true">
-                  <span className="absolute h-28 w-28 animate-ping rounded-full bg-red-500/10 [animation-duration:2.4s]" />
+                  <span className="absolute h-28 w-28 animate-ping rounded-full bg-red-500/10 [animation-duration:2.4s] [animation-iteration-count:4]" />
                   <span className="absolute h-20 w-20 rounded-full border border-red-500/30" />
                   <span className="relative grid h-14 w-14 place-items-center rounded-full border border-red-500/50 bg-red-500/20 text-red-300">
                     <Activity className="h-7 w-7" />
                   </span>
                 </div>
                 <ul className="mt-auto space-y-2.5">
-                  <Check className="text-red-400">A vigorous shake triggers a high-priority SOS.</Check>
-                  <Check className="text-red-400">Your live GPS link goes to your trusted contacts.</Check>
+                  <Check className="text-red-400">A firm shake opens the SOS screen with your location.</Check>
+                  <Check className="text-red-400">One tap sends your live location link to your trusted contacts.</Check>
                   <Check className="text-red-400">One-tap connection to local police and helplines.</Check>
                 </ul>
               </SpotlightCard>
@@ -300,9 +343,10 @@ export default function FeaturesPage() {
             />
             <Reveal delay={0.15}>
               <ul className="mt-8 space-y-3">
-                <Check className="text-brand-bikepool-sapphire">Free in-app calling to your ride host or co-riders.</Check>
+                <Check className="text-brand-bikepool-sapphire">Free in-app voice and video calls with your host or co-riders.</Check>
                 <Check className="text-brand-bikepool-sapphire">Instant chat for quick pickup coordination.</Check>
                 <Check className="text-brand-bikepool-sapphire">Your private phone number stays confidential.</Check>
+                <Check className="text-brand-bikepool-sapphire">Lock private chats and set your own chat wallpaper.</Check>
               </ul>
             </Reveal>
           </div>
@@ -399,6 +443,50 @@ export default function FeaturesPage() {
       </section>
 
       {/* ------------------------------------------------------------------ */}
+      {/* Everything else in the app                                          */}
+      {/* ------------------------------------------------------------------ */}
+      <section aria-labelledby="more-heading" className="section border-t border-white/[0.06]">
+        <div className="container-x">
+          <SectionHeading
+            id="more-heading"
+            eyebrow="More in the app"
+            title="Everything else SharingWala does"
+            description="Beyond rides and meetups, the app helps you park, plan trips and stay in touch, all with the same verified members."
+          />
+          <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-3 lg:gap-6">
+            {appFeatureGroups.map((group) => (
+              <div key={group.title}>
+                <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">{group.title}</h3>
+                <StaggerGroup className="space-y-3">
+                  {group.items.map((f) => (
+                    <StaggerItem key={f.title}>
+                      <div className="flex h-full gap-4 rounded-2xl border border-white/[0.08] bg-ink-850 p-5 shadow-card">
+                        <span className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-xl bg-brand-gold-500/10 text-brand-gold-400 ring-1 ring-inset ring-brand-gold-500/15">
+                          <f.icon className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <div>
+                          <h4 className="font-display text-base font-semibold text-white">
+                            {'href' in f && f.href ? (
+                              <Link href={f.href} className="hover:text-brand-gold-300 focus-visible:text-brand-gold-300">
+                                {f.title} <span aria-hidden="true">→</span>
+                              </Link>
+                            ) : (
+                              f.title
+                            )}
+                          </h4>
+                          <p className="mt-1 text-sm leading-relaxed text-slate-400">{f.desc}</p>
+                        </div>
+                      </div>
+                    </StaggerItem>
+                  ))}
+                </StaggerGroup>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------------ */}
       {/* Governance                                                          */}
       {/* ------------------------------------------------------------------ */}
       <section aria-labelledby="governance-heading" className="section border-t border-white/[0.06] bg-slate-950/40">
@@ -407,8 +495,8 @@ export default function FeaturesPage() {
             <SectionHeading
               id="governance-heading"
               eyebrow="Administrative governance"
-              title="Strict verification & fair-price guardrails"
-              description="Behind every ride and meetup, the SharingWala admin team protects the community. Host documents are verified by people, and per-kilometre price ceilings prevent surge pricing and profiteering."
+              title="Strict verification & fair-use guardrails"
+              description="Behind every ride and meetup, the SharingWala admin team protects the community. Host documents are verified by people, and rides stay cost-sharing only — no surge pricing, no commission."
             />
           </div>
           <StaggerGroup className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">

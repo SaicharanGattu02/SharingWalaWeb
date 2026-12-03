@@ -1,6 +1,6 @@
-# SharingWala (Share2Go) Web Platform
+# SharingWala Web Platform
 
-> A premium, production-grade Next.js website introducing, promoting, and supporting the **SharingWala (Share2Go)** mobile carpool & bikepool application.
+> A premium, production-grade Next.js website introducing, promoting, and supporting the **SharingWala** mobile carpool & bikepool application.
 
 [![Framework: Next.js 14](https://img.shields.io/badge/Framework-Next.js_14-black?style=flat&logo=next.js)](https://nextjs.org/)
 [![Language: TypeScript](https://img.shields.io/badge/Language-TypeScript-blue?style=flat&logo=typescript)](https://www.typescriptlang.org/)
@@ -12,7 +12,7 @@
 ## Architecture Overview
 
 ```
-                      Flutter Mobile App (Share2Go)
+                      Flutter Mobile App (SharingWala)
                                   │
                                   ▼
                      SharingWala Core API

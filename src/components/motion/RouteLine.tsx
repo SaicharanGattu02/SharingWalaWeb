@@ -16,15 +16,15 @@ export function RouteLine({ className, vertical = false }: { className?: string;
     >
       {vertical ? (
         <>
-          <path d="M12 12 V188" stroke="rgba(255,193,7,0.55)" strokeWidth="2" strokeLinecap="round" strokeDasharray="2 10" className="animate-route-dash" />
-          <circle cx="12" cy="12" r="6" fill="#0B0F17" stroke="#FFC107" strokeWidth="3" />
-          <circle cx="12" cy="188" r="6" fill="#FFC107" />
+          <path d="M12 12 V188" stroke="rgba(245,176,11,0.5)" strokeWidth="2" strokeLinecap="round" strokeDasharray="2 10" className="animate-route-dash" />
+          <circle cx="12" cy="12" r="6" fill="#07090D" stroke="#F5B00B" strokeWidth="3" />
+          <circle cx="12" cy="188" r="6" fill="#F5B00B" />
         </>
       ) : (
         <>
-          <path d="M12 12 C70 -6, 130 30, 188 12" stroke="rgba(255,193,7,0.55)" strokeWidth="2" strokeLinecap="round" strokeDasharray="2 10" className="animate-route-dash" />
-          <circle cx="12" cy="12" r="6" fill="#0B0F17" stroke="#FFC107" strokeWidth="3" />
-          <circle cx="188" cy="12" r="6" fill="#FFC107" />
+          <path d="M12 12 C70 -6, 130 30, 188 12" stroke="rgba(245,176,11,0.5)" strokeWidth="2" strokeLinecap="round" strokeDasharray="2 10" className="animate-route-dash" />
+          <circle cx="12" cy="12" r="6" fill="#07090D" stroke="#F5B00B" strokeWidth="3" />
+          <circle cx="188" cy="12" r="6" fill="#F5B00B" />
         </>
       )}
     </svg>

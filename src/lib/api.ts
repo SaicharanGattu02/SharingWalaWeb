@@ -39,3 +39,33 @@ export function formatCount(n: number): string {
   if (n >= 10_000) return `${(n / 1000).toFixed(1)}K`;
   return new Intl.NumberFormat('en-IN').format(n);
 }
+
+/**
+ * Minimum value each number must reach before it is shown publicly. Small
+ * early-stage numbers undersell the product, so the stats stay hidden until
+ * they look credible. Raise or lower these as the platform grows.
+ */
+export const STATS_MINIMUMS: Record<keyof Omit<PublicStats, 'updatedAt'>, number> = {
+  members: 1000,
+  verifiedDrivers: 100,
+  ridesShared: 500,
+  seatsBooked: 1000,
+  activeCommunities: 10,
+};
+
+/** At least this many numbers must pass their minimum, or nothing is shown. */
+export const STATS_MIN_ITEMS = 3;
+
+export type ShowcaseStat = { key: keyof typeof STATS_MINIMUMS; label: string; value: number };
+
+/**
+ * The stats worth showing on the website, or an empty list when the API has
+ * no data or the numbers are still too small.
+ */
+export function showcaseStats(stats: PublicStats | null, labels: Partial<Record<ShowcaseStat['key'], string>>): ShowcaseStat[] {
+  if (!stats) return [];
+  const items = (Object.keys(labels) as ShowcaseStat['key'][])
+    .map((key) => ({ key, label: labels[key] as string, value: Number(stats[key]) }))
+    .filter((s) => Number.isFinite(s.value) && s.value >= STATS_MINIMUMS[s.key]);
+  return items.length >= STATS_MIN_ITEMS ? items : [];
+}

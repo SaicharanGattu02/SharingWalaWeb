@@ -2,9 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==========================================================================
+   SharingWala design system
+   Deep slate neutrals · one amber accent · emerald only for success.
+   ========================================================================== */
+
 :root {
-  --background: #080C14;
-  --foreground: #F8FAFC;
+  --background: #07090d;
+  --foreground: #f1f5f9;
+  --accent: #f5b00b;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
 }
 
 body {
@@ -12,197 +24,204 @@ body {
   background-color: var(--background);
   font-family: var(--font-sans), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   overflow-x: hidden;
+  font-feature-settings: 'ss01', 'cv11';
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 7px;
-}
-::-webkit-scrollbar-track {
-  background: #080C14;
-}
-::-webkit-scrollbar-thumb {
-  background: #1E293B;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #D97706;
-}
-
-/* Bespoke Grid & Ambient Mesh Backgrounds */
-.bg-grid-subtle {
-  background-size: 48px 48px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-}
-
-.bg-dot-matrix {
-  background-size: 24px 24px;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-}
-
-.hero-ambient-glow {
-  background: radial-gradient(circle at 50% 0%, rgba(255, 193, 7, 0.14) 0%, rgba(5, 150, 105, 0.06) 45%, rgba(8, 12, 20, 0) 75%);
-}
-
-/* Glassmorphism & High-End Cards */
-.glass-panel {
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.glass-card-elevated {
-  background: linear-gradient(135deg, rgba(21, 29, 42, 0.8) 0%, rgba(13, 20, 32, 0.85) 100%);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-.glass-card-gold {
-  background: linear-gradient(135deg, rgba(255, 193, 7, 0.06) 0%, rgba(21, 29, 42, 0.9) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 193, 7, 0.25);
-  box-shadow: 0 20px 45px -15px rgba(255, 193, 7, 0.12), inset 0 1px 0 rgba(255, 213, 79, 0.2);
-}
-
-.glass-card-emerald {
-  background: linear-gradient(135deg, rgba(5, 150, 105, 0.07) 0%, rgba(21, 29, 42, 0.9) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(16, 185, 129, 0.25);
-  box-shadow: 0 20px 45px -15px rgba(5, 150, 105, 0.12);
-}
-
-/* Gradient Texts */
-.text-gradient-gold {
-  background: linear-gradient(135deg, #FFF099 0%, #FFC107 45%, #E67E22 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-emerald {
-  background: linear-gradient(135deg, #6EE7B7 0%, #10B981 50%, #059669 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-white {
-  background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Glowing Border Effect */
-@keyframes border-glow-pulse {
-  0%, 100% {
-    opacity: 0.4;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.02);
-  }
-}
-
-.animate-glow-pulse {
-  animation: border-glow-pulse 4s ease-in-out infinite;
-}
-
-/* Custom interactive range slider */
-input[type='range'] {
-  -webkit-appearance: none;
-  background: #1E293B;
-  border-radius: 9999px;
-  height: 8px;
-}
-
-input[type='range']::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  height: 24px;
-  width: 24px;
-  border-radius: 50%;
-  background: #FFC107;
-  border: 3px solid #080C14;
-  box-shadow: 0 0 15px rgba(255, 193, 7, 0.6);
-  cursor: grab;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
-}
-
-input[type='range']::-webkit-slider-thumb:active {
-  cursor: grabbing;
-  transform: scale(1.15);
-  box-shadow: 0 0 25px rgba(255, 193, 7, 0.9);
-}
-
-/* ==========================================================================
-   SharingWala design system additions
-   ========================================================================== */
-
-h1, h2, h3, .font-display {
+h1, h2, h3, h4, .font-display {
   font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
+
+img, svg, video { max-width: 100%; }
 
 ::selection {
-  background: #FFC107;
-  color: #0F172A;
+  background: #f5b00b;
+  color: #07090d;
 }
 
 /* Keyboard users always see where they are. */
 :focus-visible {
-  outline: 2px solid #FFC107;
+  outline: 2px solid #f5b00b;
   outline-offset: 3px;
   border-radius: 8px;
 }
 
-/* Section rhythm */
-.section {
-  @apply py-20 sm:py-24 lg:py-28;
-}
-.container-x {
-  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
-}
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #07090d; }
+::-webkit-scrollbar-thumb { background: #1d232d; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #2a313d; }
 
-/* Small uppercase label above section titles */
+/* --------------------------------------------------------------------------
+   Layout rhythm
+   -------------------------------------------------------------------------- */
+.section { @apply py-20 sm:py-24 lg:py-32; }
+.container-x { @apply max-w-7xl mx-auto px-5 sm:px-6 lg:px-8; }
+
+/* Small label above section titles */
 .eyebrow {
-  @apply inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-brand-gold-400;
+  @apply inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold-400;
 }
 .eyebrow::before {
   content: '';
-  @apply inline-block w-6 h-px bg-brand-gold-500/70;
+  @apply inline-block h-1.5 w-1.5 rounded-full bg-brand-gold-500;
 }
 
-/* Soft moving brand light behind heroes and headers (GPU: transform only) */
+/* --------------------------------------------------------------------------
+   Backgrounds (all static: no looping animation, nothing to cost battery)
+   -------------------------------------------------------------------------- */
+.bg-grid-subtle {
+  background-size: 56px 56px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+.bg-dot-matrix {
+  background-size: 22px 22px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+}
+
+.hero-ambient-glow {
+  background: radial-gradient(60% 50% at 50% 0%, rgba(245, 176, 11, 0.08) 0%, transparent 70%);
+}
+
+/* Soft brand light at the top of heroes and headers. Static. */
 .aurora {
   position: absolute;
-  inset: -20% -10% auto -10%;
-  height: 120%;
+  inset: 0 0 auto 0;
+  height: 100%;
   pointer-events: none;
   background:
-    radial-gradient(40% 35% at 25% 20%, rgba(255, 193, 7, 0.18), transparent 70%),
-    radial-gradient(35% 30% at 75% 10%, rgba(16, 185, 129, 0.10), transparent 70%),
-    radial-gradient(30% 30% at 60% 60%, rgba(217, 119, 6, 0.08), transparent 70%);
-  filter: blur(10px);
-  animation: aurora 18s ease-in-out infinite;
-  will-change: transform;
+    radial-gradient(50% 45% at 50% -5%, rgba(245, 176, 11, 0.10), transparent 70%),
+    radial-gradient(35% 30% at 85% 0%, rgba(148, 163, 184, 0.06), transparent 70%);
 }
 
-/* Fine film grain for depth (static, no animation) */
-.grain::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* Kept for existing markup; grain is no longer used. */
+.grain { position: relative; }
+
+/* Hairline that fades out at both ends, used between sections */
+.hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
 }
 
-/* Card with a soft light that follows the pointer (set by SpotlightCard) */
+/* --------------------------------------------------------------------------
+   Surfaces
+   -------------------------------------------------------------------------- */
+.glass-panel {
+  background: rgba(16, 20, 27, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card-elevated {
+  background: #10141b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 24px 48px -28px rgba(0, 0, 0, 0.9);
+}
+
+.glass-card-gold {
+  background: linear-gradient(180deg, rgba(245, 176, 11, 0.06) 0%, #10141b 60%);
+  border: 1px solid rgba(245, 176, 11, 0.22);
+  box-shadow: inset 0 1px 0 rgba(245, 176, 11, 0.12), 0 24px 48px -28px rgba(0, 0, 0, 0.9);
+}
+
+.glass-card-emerald {
+  background: #10141b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 24px 48px -28px rgba(0, 0, 0, 0.9);
+}
+
+/* --------------------------------------------------------------------------
+   Text
+   -------------------------------------------------------------------------- */
+.text-gradient-gold {
+  background: linear-gradient(180deg, #fcd15a 0%, #f5b00b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Emerald gradient retired: same amber accent for consistency. */
+.text-gradient-emerald {
+  background: linear-gradient(180deg, #fcd15a 0%, #f5b00b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-white {
+  background: linear-gradient(180deg, #ffffff 30%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Retired pulse: no longer animates. */
+.animate-glow-pulse { animation: none; }
+
+/* --------------------------------------------------------------------------
+   Controls
+   -------------------------------------------------------------------------- */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  height: 24px;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #f5b00b var(--fill, 50%), #1d232d var(--fill, 50%));
+}
+input[type='range']::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: #1d232d;
+}
+input[type='range']::-moz-range-progress {
+  height: 6px;
+  border-radius: 9999px;
+  background: #f5b00b;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 22px;
+  width: 22px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 4px solid #f5b00b;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  cursor: grab;
+  transition: transform 0.15s var(--ease);
+}
+input[type='range']::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 4px solid #f5b00b;
+  cursor: grab;
+}
+input[type='range']:active::-webkit-slider-thumb { cursor: grabbing; transform: scale(1.12); }
+
+/* Shared form field look (contact, support, deletion forms) */
+@layer components {
+  .field {
+    @apply w-full rounded-xl border border-white/10 bg-ink-800 px-4 py-3 text-[15px] text-white placeholder:text-slate-500
+           transition-[border-color,box-shadow,background-color] duration-200
+           hover:border-white/20 focus:border-brand-gold-500/70 focus:bg-ink-850 focus:outline-none focus:ring-4 focus:ring-brand-gold-500/10;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Interaction helpers
+   -------------------------------------------------------------------------- */
+
+/* Card with a faint light that follows the pointer (set by SpotlightCard) */
 .spotlight {
   position: relative;
   isolation: isolate;
@@ -215,16 +234,14 @@ h1, h2, h3, .font-display {
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.4s ease;
-  background: radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255, 193, 7, 0.10), transparent 45%);
+  background: radial-gradient(360px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255, 255, 255, 0.045), transparent 50%);
   z-index: -1;
 }
-.spotlight:hover::before {
-  opacity: 1;
-}
+.spotlight:hover::before { opacity: 1; }
 
 /* Loading skeleton */
 .skeleton {
-  background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.09) 37%, rgba(255,255,255,0.04) 63%);
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 37%, rgba(255,255,255,0.04) 63%);
   background-size: 400% 100%;
   animation: shimmer 2.2s linear infinite;
   @apply rounded-lg;
@@ -234,7 +251,7 @@ h1, h2, h3, .font-display {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 
-/* Respect users who prefer less motion: stop decorative animation. */
+/* Respect users who prefer less motion. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
   *, *::before, *::after {
@@ -242,5 +259,180 @@ h1, h2, h3, .font-display {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-  .aurora { animation: none; }
 }
+
+/* --------------------------------------------------------------------------
+   Entrance animations that run without JavaScript (used above the fold so
+   the first screen is never blank while scripts load).
+   -------------------------------------------------------------------------- */
+@keyframes rise { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
+@keyframes line-up { from { transform: translate3d(0, 105%, 0); } to { transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop-in { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.anim-rise { animation: rise 0.7s var(--ease) both; }
+.anim-line { animation: line-up 0.9s var(--ease) both; }
+.anim-fade { animation: fade-in 0.8s var(--ease) both; }
+.anim-pop { animation: pop-in 0.45s var(--ease) both; transform-box: fill-box; transform-origin: center; }
+.anim-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s var(--ease) 0.6s forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-draw { stroke-dashoffset: 0; animation: none; }
+}
+
+/* Page transition (see app/template.tsx). Opacity only from 0.4 so a page is
+   never fully hidden, and no transform so fixed/sticky children behave. */
+@keyframes page-in { from { opacity: 0.4; } to { opacity: 1; } }
+.anim-page { animation: page-in 0.35s var(--ease) both; }
+
+/* Scroll reveals (components/motion/Reveal.tsx). Hidden only while the
+   `js` class is on <html>, so content is never lost without JavaScript. */
+.js .reveal,
+.js .stagger > .stagger-item {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y, 20px), 0);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  transition-delay: var(--reveal-delay, 0s);
+}
+.js .reveal.is-visible,
+.js .stagger.is-visible > .stagger-item {
+  opacity: 1;
+  transform: none;
+}
+.stagger > .stagger-item:nth-child(2) { --reveal-delay: 0.07s; }
+.stagger > .stagger-item:nth-child(3) { --reveal-delay: 0.14s; }
+.stagger > .stagger-item:nth-child(4) { --reveal-delay: 0.21s; }
+.stagger > .stagger-item:nth-child(5) { --reveal-delay: 0.28s; }
+.stagger > .stagger-item:nth-child(6) { --reveal-delay: 0.35s; }
+.stagger > .stagger-item:nth-child(n + 7) { --reveal-delay: 0.4s; }
+
+/* --------------------------------------------------------------------------
+   Trip planner map (components/trip/TripMap.tsx)
+   -------------------------------------------------------------------------- */
+.trip-map { background: #0b0e13; }
+.trip-map .leaflet-control-zoom { border: 1px solid rgba(255, 255, 255, 0.1) !important; border-radius: 12px; overflow: hidden; }
+.trip-map .leaflet-control-zoom a { background: #151a22; color: #e2e8f0; border-color: rgba(255, 255, 255, 0.08); }
+.trip-map .leaflet-control-zoom a:hover { background: #1d232d; }
+.trip-map .leaflet-control-attribution { background: rgba(7, 9, 13, 0.7); color: #64748b; font-size: 10px; }
+.trip-map .leaflet-control-attribution a { color: #94a3b8; }
+.trip-map .leaflet-tooltip {
+  background: #151a22; color: #f1f5f9; border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px; box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.8); font: 600 12px var(--font-sans), system-ui, sans-serif;
+}
+.trip-map .leaflet-tooltip-top::before { border-top-color: #151a22; }
+.trip-pin { display: grid; place-items: center; }
+.trip-pin--origin { width: 18px; height: 18px; border-radius: 9999px; background: #07090d; border: 4px solid #f1f5f9; box-shadow: 0 0 0 4px rgba(241, 245, 249, 0.15); }
+.trip-pin--dest {
+  width: 34px; height: 34px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  background: #f5b00b; box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.7);
+}
+.trip-pin--dest > span { transform: rotate(45deg); font-size: 15px; line-height: 1; }
+.trip-route { animation: route-dash 1.6s linear infinite; }
+/* OpenStreetMap tiles darkened to match the site (no API key needed). */
+.trip-tiles { filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.35); }
+
+/* ------------------------------------------------------------------ */
+/* Brand loader: first-load splash + page-change loader                */
+/* ------------------------------------------------------------------ */
+.brand-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.brand-loader__tile {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: #10141b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  animation: brand-tile-in 0.5s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+.brand-loader__logo {
+  width: 40px;
+  height: 40px;
+  animation: brand-breathe 1.8s ease-in-out 0.5s infinite;
+}
+.brand-loader__route {
+  width: 160px;
+  height: 24px;
+  overflow: visible;
+}
+.brand-loader__track {
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.brand-loader__path {
+  stroke: #f5b00b;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: brand-route 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.15s infinite;
+}
+.brand-loader__start { fill: #94a3b8; }
+.brand-loader__end {
+  fill: #f5b00b;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: brand-arrive 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.15s infinite;
+}
+.brand-loader__word {
+  font-family: var(--font-display, inherit);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #f1f5f9;
+  animation: fade-in 0.6s ease 0.2s both;
+}
+.brand-loader__word span { color: #f5b00b; }
+
+@keyframes brand-tile-in { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
+@keyframes brand-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.94); } }
+@keyframes brand-route {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  70% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes brand-arrive {
+  0%, 60% { transform: scale(0.6); opacity: 0.4; }
+  72% { transform: scale(1.25); opacity: 1; }
+  85%, 100% { transform: scale(1); opacity: 1; }
+}
+
+/* First-load splash: only shown when html.splash is set by the inline script. */
+.site-splash { display: none; }
+.splash .site-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(60% 50% at 50% 40%, #10141b 0%, #07090d 70%);
+  transition: opacity 0.4s ease, visibility 0.4s;
+}
+.splash body { overflow: hidden; }
+.splash-out .site-splash { opacity: 0; visibility: hidden; }
+.splash-out body { overflow: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-loader__tile,
+  .brand-loader__logo,
+  .brand-loader__word,
+  .brand-loader__end { animation: none; }
+  .brand-loader__path { animation: none; stroke-dashoffset: 0; }
+  .splash .site-splash { transition-duration: 0.15s; }
+}
+
+/* Hold the hero's entrance animations while the splash is up, so visitors see them play. */
+.splash:not(.splash-out) .anim-rise,
+.splash:not(.splash-out) .anim-line,
+.splash:not(.splash-out) .anim-fade,
+.splash:not(.splash-out) .anim-pop,
+.splash:not(.splash-out) .anim-draw,
+.splash:not(.splash-out) .anim-page { animation-play-state: paused; }

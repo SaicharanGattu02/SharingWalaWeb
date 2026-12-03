@@ -36,7 +36,7 @@ export function StoreButtons({ className }: { className?: string }) {
           className={cn(
             'group inline-flex min-h-[56px] items-center gap-3 rounded-2xl px-5 transition-[transform,background-color,box-shadow,border-color] duration-300 ease-brand hover:-translate-y-0.5 active:scale-[0.98]',
             s.primary
-              ? 'bg-brand-gold-500 text-slate-950 shadow-[0_12px_32px_-12px_rgba(255,193,7,0.7)] hover:bg-brand-gold-400'
+              ? 'bg-brand-gold-500 text-slate-950 hover:bg-brand-gold-400'
               : 'border border-white/15 bg-white/[0.04] text-white hover:border-white/30 hover:bg-white/[0.08]'
           )}
         >

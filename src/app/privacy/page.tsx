@@ -8,7 +8,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 export const metadata: Metadata = {
   title: 'Privacy Policy | Data Protection & User Privacy',
   description:
-    'Comprehensive Privacy Policy for SharingWala (Share2Go): Learn how personal information, location coordinates, KYC documents, and in-app communications are protected.',
+    'Comprehensive Privacy Policy for SharingWala: Learn how personal information, location coordinates, KYC documents, and in-app communications are protected.',
   alternates: {
     canonical: '/privacy',
   },
@@ -60,7 +60,7 @@ export default function PrivacyPolicyPage() {
         <section className="space-y-3">
           <h2 className="text-xl font-bold text-white">1. Introduction</h2>
           <p>
-            This Privacy Policy describes how {SITE_CONFIG.legalName} (&quot;SharingWala&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) collects, uses, processes, and protects your personal data when you use the SharingWala (Share2Go) mobile application, website ({SITE_CONFIG.domain}), and associated application programming interfaces (APIs).
+            This Privacy Policy describes how {SITE_CONFIG.legalName} (&quot;SharingWala&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) collects, uses, processes, and protects your personal data when you use the SharingWala mobile application, website ({SITE_CONFIG.domain}), and associated application programming interfaces (APIs).
           </p>
           <p>
             By downloading, installing, or registering an account on SharingWala, you acknowledge that you have read and agreed to the practices outlined in this policy.
@@ -141,7 +141,6 @@ export default function PrivacyPolicyPage() {
             <div><strong>Grievance Officer:</strong> Compliance & Data Privacy Desk</div>
             <div><strong>Entity:</strong> {SITE_CONFIG.legalName}</div>
             <div><strong>Email:</strong> privacy@{SITE_CONFIG.domain}</div>
-            <div><strong>Helpline:</strong> {SITE_CONFIG.safetyHelpline}</div>
           </div>
         </section>
       </LegalLayout>

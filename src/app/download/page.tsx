@@ -27,7 +27,7 @@ import { StoreButtons } from '@/components/sections/ed-StoreButtons';
 export const metadata: Metadata = {
   title: 'Download SharingWala App | Android & iOS Mobile Application',
   description:
-    'Download the official SharingWala (Share2Go) mobile app for Android and iOS. Experience verified workplace carpooling, bikepooling, and Shake SOS emergency safety.',
+    'Download the official SharingWala mobile app for Android and iOS. Experience verified workplace carpooling, bikepooling, and Shake SOS emergency safety.',
   alternates: {
     canonical: '/download',
   },
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     'download SharingWala app',
     'carpool app download Android',
     'iOS carpooling app India',
-    'Share2Go APK download',
+    'SharingWala APK download',
     'bikepool app free download',
   ],
   openGraph: {
@@ -64,7 +64,7 @@ const included = [
   { icon: Bike, text: 'Bikepool — quick, low-cost rides for one' },
   { icon: BadgeCheck, text: 'Drivers verified by our team (licence & vehicle)' },
   { icon: EyeOff, text: 'In-app chat and calls — your number stays private' },
-  { icon: Vibrate, text: 'Shake-to-SOS with live location for trusted contacts' },
+  { icon: Vibrate, text: 'Shake to open SOS and share your live location with trusted contacts' },
   { icon: Wallet, text: 'Fair fuel cost-sharing — no surge pricing' },
 ];
 
@@ -157,7 +157,7 @@ export default function DownloadPage() {
                       {i < steps.length - 1 && (
                         <span className="absolute left-[15px] top-9 h-[calc(100%-2.25rem)] w-px border-l border-dashed border-brand-gold-500/40" aria-hidden="true" />
                       )}
-                      <span className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-full border-2 border-brand-gold-500 bg-[#0B0F17] font-display text-sm font-bold text-brand-gold-400">
+                      <span className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-full border-2 border-brand-gold-500 bg-ink-950 font-display text-sm font-bold text-brand-gold-400">
                         {i + 1}
                       </span>
                       <div>

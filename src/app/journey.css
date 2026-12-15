@@ -14,7 +14,7 @@ main{isolation:isolate}
 .eyebrow:before{width:1.8rem;height:2px;border-radius:1rem}
 .text-slate-500{color:#9aaeb7}
 :is(.text-ink-950,.text-slate-950) .text-slate-500{color:#37454d}
-.home-story>.section:nth-of-type(2n),.commute-grid{background:linear-gradient(118deg,rgb(var(--ink900)),rgb(var(--ink950)))}
+.home-story>.section:nth-of-type(2n){background:linear-gradient(118deg,rgb(var(--ink900)),rgb(var(--ink950)))}
 .home-story .shadow-card,main .glass-card{border-radius:1.65rem;box-shadow:0 14px 44px -26px #000b,inset 0 1px #ffffff0c}
 .home-story h2,main h1{letter-spacing:-.048em;text-wrap:balance}
 .home-story .section h2{line-height:1.12}
@@ -69,7 +69,7 @@ select option{background:rgb(var(--ink850));color:#fff}
 .quick{flex-wrap:wrap;gap:.65rem 1.2rem;min-height:44px;margin-top:.65rem;font-size:.88rem}
 .quick small{font-size:.83rem;color:#aabfc5}
 .quick b{color:var(--accent)}
-.commute-preview{max-width:580px;margin:auto;padding:0 24px 72px}
+
 .topbar+div+main{min-width:0}
 @keyframes drift{from{transform:translate(0,-2rem) rotate(0)}to{transform:translate(1rem,3.5rem) rotate(115deg)}}
 @keyframes tracks{from{transform:translateX(-490px)}to{transform:translateX(570px)}}

@@ -39,6 +39,11 @@ export async function GET(request: Request) {
         !Array.isArray(data.destinations)||!data.destinations.every(destinationOk)) {
       return NextResponse.json({ error: 'Trip ideas are unavailable right now. Please try again shortly.' }, { status: 502 });
     }
+    if(searchParams.get('summary')==='1'){
+      const origins = data.origins.map(({id,name})=>({id,name}));
+      const destinations = data.destinations.slice(0,3).map(({id,name,pricePerPerson})=>({id,name,pricePerPerson}));
+      return NextResponse.json({origins,origin:{name:data.origin.name},destinations},{headers:{'Cache-Control':'public, max-age=60, s-maxage=600'}});
+    }
     // Public planner clients do not need private identifiers or host metadata.
     const destinations = data.destinations.map(d => {
       const {liveTripId, liveHostName, ...publicData} = d as Destination & {liveTripId?:string;liveHostName?:string};

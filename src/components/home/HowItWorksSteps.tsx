@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef } from 'react';
+import {HeroMap} from './HeroMap';
 import Link from 'next/link';
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { ArrowRight, Download, Route, Search, ShieldCheck } from 'lucide-react';
@@ -47,6 +48,7 @@ export function HowItWorksSteps() {
               Read the full guide <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </Reveal>
+          <div className="mt-8 max-w-sm"><HeroMap/></div>
         </div>
 
         <ol ref={ref} className="relative space-y-4">

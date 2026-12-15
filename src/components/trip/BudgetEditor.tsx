@@ -91,8 +91,8 @@ export function BudgetEditor({plan,origin,count}:{plan:Plan;origin:string;count:
 }
 
 export function DayEditor({plan,day}:{plan:Plan;day:number}){
- const {base,draft,update}=plan;
- const original=base.structuredPlan.find(d=>d.day===day)?.items.join('\n')??'';
+ const {draft,update}=plan;
+ const original=plan.trip.structuredPlan.find(d=>d.day===day)?.items.join('\n')??'';
  return <details className="day-editor">
   <summary>Edit day {day}</summary>
   <label>One activity per line

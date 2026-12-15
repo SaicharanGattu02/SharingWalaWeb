@@ -1,4 +1,3 @@
-import {HeroMap} from '@/components/home/HeroMap';
 import React from 'react';
 import type { PublicStats } from '@/lib/api';
 import { HomeHero } from '@/components/home/HomeHero';
@@ -26,7 +25,7 @@ export function HomeClient({ stats, faqs }: { stats: PublicStats | null; faqs: H
       <StatsStrip stats={stats} />
       <TripPlannerTeaser />
       <RideModes />
-      <div className="commute-grid"><div><HowItWorksSteps /></div><div className="commute-preview"><HeroMap /></div></div>
+      <HowItWorksSteps />
       <SafetyBento />
       <WhyChoose />
       

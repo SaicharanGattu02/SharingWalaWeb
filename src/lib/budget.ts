@@ -51,8 +51,24 @@ export function estimate(base:Destination,draft:Draft){
  const structuredPlan=Array.from({length:base.days},(_,i)=>{
   const day=i+1;
   const original=base.structuredPlan.find(x=>x.day===day);
-  const items=draft.days[day]!==undefined?draft.days[day].split('\n').map(x=>x.trim()).filter(Boolean):original?.items??[];
+  const items=suggestedItems(base,draft,day);
   return {day,title:original?.title||'Free time',items};
  });
  return {...base,structuredPlan,pricePerPerson,budgetBreakdown,stayPerNight:Math.round(costs[1].amount/(base.days-1))};
+}
+
+export function suggestedItems(base:Destination,draft:Draft,day:number){
+ const edited=draft.days[day];
+ if(edited!==undefined)return edited.split('\n').map(x=>x.trim()).filter(Boolean);
+ const items=base.structuredPlan.find(d=>d.day===day)?.items??[];
+ const option=base.howToGetThere.find(t=>t.mode===draft.transport);
+ if(!option)return items;
+ return items.map((text,i)=>{
+   if(day===1 && i===0 && text.includes('→')){
+     const start=text.slice(text.indexOf(' ')+1,text.indexOf('→')).trim();
+     return option.icon+' '+start+' → '+base.name+' (~'+base.distanceKm+' km · '+option.mode+')';
+   }
+   if(day===base.days && text.includes('Return to '))return option.icon+' '+text.slice(text.indexOf('Return to '))+' · '+option.mode;
+   return text;
+ });
 }

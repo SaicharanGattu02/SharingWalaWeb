@@ -5,14 +5,19 @@ import Link from 'next/link';
 import {formatINR} from '@/lib/utils';
 import type {PlannerResult} from '@/lib/tripPlanner';
 
+type Summary = {
+ origin: Pick<PlannerResult['origin'],'name'>;
+ origins: Pick<PlannerResult['origin'],'id'|'name'>[];
+ destinations: Pick<PlannerResult['destinations'][number],'id'|'name'|'pricePerPerson'>[];
+};
 export function TripStart(){
- const [data,setData]=useState<PlannerResult|null>(null);
+ const [data,setData]=useState<Summary|null>(null);
  const [failed,setFailed]=useState(false);
  useEffect(()=>{
   const controller=new AbortController();
-  fetch('/api/trip-planner',{signal:controller.signal}).then(async r=>{
+  fetch('/api/trip-planner?summary=1',{signal:controller.signal}).then(async r=>{
    if(!r.ok)throw Error();
-   const result:PlannerResult=await r.json();
+   const result:Summary=await r.json();
    if(!controller.signal.aborted)setData(result)
   }).catch(()=>{if(!controller.signal.aborted)setFailed(true)});
   return ()=>controller.abort()

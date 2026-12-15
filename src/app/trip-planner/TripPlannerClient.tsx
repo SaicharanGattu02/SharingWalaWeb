@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {Globe} from '@/components/trip/Globe';
 import {BudgetEditor,DayEditor,useBudget} from '@/components/trip/BudgetEditor';
 import {dayLabel} from '@/lib/budget';
 import dynamic from 'next/dynamic';
@@ -64,6 +65,8 @@ export function TripPlannerClient() {
   const params = useSearchParams();
 
   const [query, setQuery] = useState<PlannerQuery>(() => parseQuery((k) => params.get(k)));
+  const [flat,setFlat]=useState(false);
+  const [focusKey,focus]=useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(() => params.get('to'));
   const [searchText, setSearchText] = useState(query.q);
   const [data, setData] = useState<PlannerResult | null>(null);
@@ -124,6 +127,7 @@ export function TripPlannerClient() {
 
   const select = (id: string) => {
     setSelectedId(id);
+    focus(n=>n+1);
     // On small screens the overview sits below the list: bring it into view.
     if (window.matchMedia('(max-width: 1023px)').matches) {
       requestAnimationFrame(() => detailRef.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }));
@@ -313,8 +317,9 @@ export function TripPlannerClient() {
         <div ref={detailRef} className="min-w-0 scroll-mt-24">
           {data ? (
             <div className="overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-850 shadow-card">
-              <div className="relative h-[300px] border-b border-white/[0.06] sm:h-[360px]">
-                <TripMap origin={data.origin} destinations={data.destinations} selected={selected} onSelect={select} />
+              <div className="relative h-[340px] border-b border-white/[0.06] sm:h-[440px]">
+                {flat ? <TripMap origin={data.origin} destinations={data.destinations} selected={selected} onSelect={select} /> : <Globe origin={data.origin} destinations={data.destinations} selected={selected} onSelect={select} focusKey={focusKey}/>}
+                <button type="button" className="earth-view" onClick={()=>setFlat(!flat)}>{flat?'3D globe':'Street map'}</button>
               </div>
               {status==="loading"? <div className="skeleton h-48" aria-label="Updating trip"/>:selected ? (
                 <Overview key={[data.origin.id,selected.id,query.days,query.travelers,query.tier,query.maxBudget].join(':')} base={selected} origin={data.origin.name} travelers={query.travelers} tier={query.tier} limit={query.maxBudget} />

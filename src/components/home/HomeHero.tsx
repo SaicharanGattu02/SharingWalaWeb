@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight, MapPinned, Smartphone, Bike, Car } from 'lucide-react';
-import { Landscape } from './Landscape';
+import { HeroGlobe } from '../trip/Globe';
 import { TripStart } from './TripStart';
 
 export function HomeHero() {
@@ -38,7 +38,7 @@ export function HomeHero() {
             </div>
           </div>
           <div className="print">
-            <Landscape />
+            <HeroGlobe />
             <a href="#plan" className="stamp">
               <MapPinned size={18} /> Plan your escape <span>↓</span>
             </a>

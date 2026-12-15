@@ -2,12 +2,12 @@
 import { useEffect, useRef, useState } from "react";
 import { geoOrthographic, geoPath, geoGraticule10, geoDistance } from "d3-geo";
 import { feature, mesh } from "topojson-client";
-import type { Topology } from "topojson-specification";
+import type { Topology, Objects } from "topojson-specification";
 import atlas from "world-atlas/countries-110m.json";
 import { Pause, Play, Plus, Minus, LocateFixed } from "lucide-react";
 import type { Destination, PlannerResult } from "@/lib/tripPlanner";
 
-const world = atlas as unknown as Topology;
+const world = atlas as unknown as Topology<Objects>;
 const land = feature(world, world.objects.land);
 const borders = mesh(world, world.objects.countries, (a, b) => a !== b);
 const grid = geoGraticule10();
@@ -160,7 +160,7 @@ export default function Earth(props: Props) {
           disc(...b, 3, "#122333");
           ctx.font = "bold 13px sans-serif";
           ctx.textAlign = "center";
-          const label = selected.name + "  ?  " + selected.distanceKm + " km";
+          const label = selected.name + "  \u00b7  " + selected.distanceKm.toLocaleString("en-IN") + " km";
           const width = Math.min(w - 16, ctx.measureText(label).width + 22);
           const left = clamp(b[0] - width / 2, 8, w - width - 8),
             top = b[1] < 55 ? b[1] + 15 : b[1] - 46;

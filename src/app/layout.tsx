@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from 'next';
-import { Figtree, Plus_Jakarta_Sans } from 'next/font/google';
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/plus-jakarta-sans';
+import { Season } from '@/components/layout/Season';
+import {getFestival} from '@/lib/festivalServer';
+import {activeFestival,palette} from '@/lib/festival';
 import './globals.css';
 import { Navbar } from '@/components/layout/Navbar';
 import { Splash } from '@/components/layout/Splash';
@@ -7,13 +11,10 @@ import { Footer } from '@/components/layout/Footer';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SITE_CONFIG } from '@/lib/constants';
 
-// Self-hosted by Next.js: no layout shift, no external font requests.
-// Figtree = body (same as the mobile app); Plus Jakarta Sans = headings.
-const fontSans = Figtree({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
-const fontDisplay = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-display', display: 'swap' });
+import './journey.css';
 
 export const viewport: Viewport = {
-  themeColor: '#07090D',
+  themeColor: '#08181c',
   colorScheme: 'dark',
   width: 'device-width',
   initialScale: 1,
@@ -113,13 +114,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const initial=await getFestival();
+  const at=Date.now();
+  const theme=activeFestival(initial,at);
   return (
-    <html lang="en" suppressHydrationWarning className={`dark scroll-smooth ${fontSans.variable} ${fontDisplay.variable}`}>
+    <html lang="en" suppressHydrationWarning className="dark scroll-smooth" data-festival={theme?.motif??"standard"} style={palette(theme) as React.CSSProperties}>
       <head>
         {/*
           1) Enables scroll-reveal styles before first paint; if the app has not
@@ -129,7 +133,7 @@ export default function RootLayout({
              removes it once the page has loaded (min 0.6 s, max 2.2 s).
              Without JavaScript the splash never appears.
         */}
-        <script dangerouslySetInnerHTML={{ __html: "(function(d,w){d.classList.add('js');setTimeout(function(){if(!d.dataset.ready)d.classList.remove('js')},4000);var seen;try{seen=w.sessionStorage.getItem('sw-splash')}catch(e){seen='1'}if(seen)return;try{w.sessionStorage.setItem('sw-splash','1')}catch(e){}d.classList.add('splash');var t0=Date.now(),gone=false;function hide(){if(gone)return;gone=true;setTimeout(function(){d.classList.add('splash-out');setTimeout(function(){d.classList.remove('splash','splash-out')},450)},Math.max(0,600-(Date.now()-t0)))}if(document.readyState==='complete')hide();else w.addEventListener('load',hide);setTimeout(hide,2200);})(document.documentElement,window)" }} />
+        <script dangerouslySetInnerHTML={{ __html: "(function(d,w){d.classList.add('js');setTimeout(function(){if(!d.dataset.ready)d.classList.remove('js')},4000);var seen;try{seen=w.sessionStorage.getItem('sw-splash')}catch(e){seen='1'}if(seen)return;try{w.sessionStorage.setItem('sw-splash','1')}catch(e){}d.classList.add('splash');var t0=Date.now(),gone=false;function hide(){if(gone)return;gone=true;setTimeout(function(){d.classList.add('splash-out');setTimeout(function(){d.classList.remove('splash','splash-out')},450)},Math.max(0,220-(Date.now()-t0)))}if(document.readyState==='complete')hide();else w.addEventListener('load',hide);setTimeout(hide,1100);})(document.documentElement,window)" }} />
         {/* If JavaScript is blocked or fails, never leave scroll-reveal content hidden. */}
         <noscript>
           <style>{'[style*="opacity:0"]{opacity:1!important;transform:none!important}'}</style>
@@ -148,6 +152,7 @@ export default function RootLayout({
         <JsonLd type="SoftwareApplication" />
         <JsonLd type="Service" />
         <Navbar />
+        <Season initial={initial} at={at}/>
         <main id="main" className="flex-grow">{children}</main>
         <Footer />
       </body>

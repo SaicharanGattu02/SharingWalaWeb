@@ -111,6 +111,7 @@ export interface Destination {
   groupOf2: number;
   stayPerNight: number;
   budgetNote: string;
+  bufferRatio?:number;
   budgetBreakdown: BudgetItem[];
   howToGetThere: TransportOption[];
   structuredPlan: { day: number; title: string; items: string[] }[];

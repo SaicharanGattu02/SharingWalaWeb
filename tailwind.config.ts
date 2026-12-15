@@ -19,21 +19,21 @@ const config: Config = {
     extend: {
       colors: {
         ink: {
-          950: '#07090D', // page background
-          900: '#0B0E13', // alternate section background
-          850: '#10141B', // card
-          800: '#151A22', // raised card / input
-          700: '#1D232D', // hover
-          600: '#2A313D', // strong border
+          950: 'rgb(var(--ink950) / <alpha-value>)', // page background
+          900: 'rgb(var(--ink900) / <alpha-value>)', // alternate section background
+          850: 'rgb(var(--ink850) / <alpha-value>)', // card
+          800: 'rgb(var(--ink800) / <alpha-value>)', // raised card / input
+          700: 'rgb(var(--ink700) / <alpha-value>)', // hover
+          600: 'rgb(var(--ink600) / <alpha-value>)', // strong border
         },
         brand: {
           gold: {
             50: '#FFFAEB',
             100: '#FEF0C7',
             200: '#FDE08A',
-            300: '#FCD15A',
-            400: '#FAC232',
-            500: '#F5B00B', // primary accent
+            300: 'rgb(var(--light) / <alpha-value>)',
+            400: 'rgb(var(--light) / <alpha-value>)',
+            500: 'rgb(var(--sun) / <alpha-value>)', // primary accent
             600: '#D99206',
             700: '#B46F09',
             800: '#92560E',
@@ -41,8 +41,8 @@ const config: Config = {
           },
           carpool: {
             light: '#FFFAEB',
-            DEFAULT: '#F5B00B',
-            emerald: '#FAC232',
+            DEFAULT: 'rgb(var(--sun) / <alpha-value>)',
+            emerald: 'rgb(var(--light) / <alpha-value>)',
             dark: '#D99206',
           },
           bikepool: {
@@ -52,11 +52,11 @@ const config: Config = {
             dark: '#94A3B8',
           },
           dark: {
-            bg: '#07090D',
-            card: '#10141B',
-            cardHover: '#151A22',
+            bg: 'rgb(var(--ink950) / <alpha-value>)',
+            card: 'rgb(var(--ink850) / <alpha-value>)',
+            cardHover: 'rgb(var(--ink800) / <alpha-value>)',
             border: '#222833',
-            surface: '#0B0E13',
+            surface: 'rgb(var(--ink900) / <alpha-value>)',
           },
         },
       },

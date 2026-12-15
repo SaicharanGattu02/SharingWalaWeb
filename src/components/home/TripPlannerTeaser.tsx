@@ -17,16 +17,16 @@ export function TripPlannerTeaser() {
       <div className="container-x grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div>
           <Reveal y={8}>
-            <p className="eyebrow mb-4">Beyond the commute</p>
+            <p className="eyebrow mb-4">Your trip, your numbers</p>
           </Reveal>
           <Reveal delay={0.05}>
             <h2 id="planner-title" className="text-balance font-display text-3xl font-bold leading-[1.1] text-white sm:text-4xl lg:text-5xl">
-              Plan a weekend trip, then find people to go with
+              Build a trip that fits your budget.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-5 max-w-md text-pretty text-base leading-relaxed text-slate-400 sm:text-lg">
-              Pick your city, days and budget. The trip planner shows what each getaway costs and how to plan it.
+              Compare destinations, adjust your daily spend and build an itinerary. Save a draft on this device or download a copy.
               Join a verified group going there in the app.
             </p>
           </Reveal>

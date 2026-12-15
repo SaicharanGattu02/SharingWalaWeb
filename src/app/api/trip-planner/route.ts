@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { SITE_CONFIG } from '@/lib/constants';
 import { logger } from '@/lib/logger';
-import { parseQuery, type PlannerQuery } from '@/lib/tripPlanner';
+import { parseQuery, type PlannerQuery, type Destination, type PlannerResult } from '@/lib/tripPlanner';
 
 /**
  * Trip planner proxy → SharingWala API GET /stranger/globe.
@@ -33,11 +33,18 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: 'Trip ideas are unavailable right now. Please try again shortly.' }, { status: 502 });
     }
     const json = await res.json();
-    const data = json?.data;
-    if (!data || !Array.isArray(data.destinations)) {
+    const data:PlannerResult = json?.data;
+    if (!data || !locationOk(data.origin) || !Array.isArray(data.origins) ||
+        !data.origins.every(locationOk) || !Array.isArray(data.availableVibes) ||
+        !Array.isArray(data.destinations)||!data.destinations.every(destinationOk)) {
       return NextResponse.json({ error: 'Trip ideas are unavailable right now. Please try again shortly.' }, { status: 502 });
     }
-    return NextResponse.json(data, {
+    // Public planner clients do not need private identifiers or host metadata.
+    const destinations = data.destinations.map(d => {
+      const {liveTripId, liveHostName, ...publicData} = d as Destination & {liveTripId?:string;liveHostName?:string};
+      return publicData;
+    });
+    return NextResponse.json({...data,destinations}, {
       headers: { 'Cache-Control': 'public, s-maxage=600, stale-while-revalidate=1200' },
     });
   } catch (error) {
@@ -47,4 +54,19 @@ export async function GET(request: Request) {
       { status: 504 }
     );
   }
+}
+
+function locationOk(point:PlannerResult['origins'][number]){
+ return point && typeof point.name==='string' && typeof point.id==='string' &&
+   Number.isFinite(point.lat) && Math.abs(point.lat)<=90 && Number.isFinite(point.lon)&&Math.abs(point.lon)<=180;
+}
+function destinationOk(d:Destination){
+ const price=(n:number)=>Number.isFinite(n)&&n>=0;
+ return locationOk(d) && price(d.pricePerPerson) && price(d.distanceKm) && price(d.stayPerNight) &&
+   Number.isInteger(d.days)&&d.days>=2 && d.days<=14 &&
+   (d.bufferRatio===undefined||price(d.bufferRatio)) &&
+   Array.isArray(d.budgetBreakdown)&&d.budgetBreakdown.every(c=>typeof c?.label==='string' && price(c.amount)) &&
+   Array.isArray(d.howToGetThere)&&d.howToGetThere.every(t=>typeof t?.mode==='string' && price(t.price)) &&
+   Array.isArray(d.structuredPlan)&&d.structuredPlan.every(x=>typeof x?.title==='string' && Array.isArray(x.items) && x.items.every(i=>typeof i==='string')) &&
+   [d.mustEat,d.proTips,d.avoidThis].every(a=>Array.isArray(a)&&a.every(i=>typeof i==='string'));
 }

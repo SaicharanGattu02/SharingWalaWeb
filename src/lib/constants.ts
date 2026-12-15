@@ -3,7 +3,7 @@ export const SITE_CONFIG = {
   legalName: 'SharingWala Technologies Private Limited',
   appDisplayName: 'SharingWala',
   domain: 'sharingwala.com',
-  apiUrl: 'https://api.sharingwala.com/api/v1',
+  apiUrl: process.env.SHARINGWALA_API_URL || 'https://api.sharingwala.com/api/v1',
   supportEmail: 'support@sharingwala.com',
   // No public phone helpline yet: add one here (and SAFETY_HELPLINE on the API) when it exists.
   tagline: 'Smarter Workplace Carpooling & Bikepooling',
@@ -25,10 +25,11 @@ export const SITE_CONFIG = {
 
 export const NAV_LINKS = [
   { name: 'Home', href: '/' },
+  { name: 'Budget planner', href: '/trip-planner' },
   { name: 'How it works', href: '/how-it-works' },
   { name: 'Safety & features', href: '/features' },
   { name: 'Explore', href: '/explore' },
-  { name: 'Trip planner', href: '/trip-planner' },
+
   { name: 'About', href: '/about' },
   { name: 'Blog', href: '/blog' },
   { name: 'Contact', href: '/contact' },

@@ -6,9 +6,9 @@ import { SITE_CONFIG } from '@/lib/constants';
 import { getPublicStats } from '@/lib/api';
 
 export const metadata: Metadata = {
-  title: `${SITE_CONFIG.name} - Smart Carpool & Bikepool for Daily Commuters`,
+  title: `${SITE_CONFIG.name} - Budget Trip Planner, Carpool & Bikepool in India`,
   description:
-    'SharingWala connects verified daily commuters for affordable, safe carpooling and bikepooling. Cut fuel expenses up to 70%, eliminate traffic stress, and travel safely with trusted professionals.',
+    'Plan a trip in India with per-person costs, transport options, stays, weather and a daily itinerary. Find shared car and bike rides with SharingWala.',
   alternates: {
     canonical: '/',
   },

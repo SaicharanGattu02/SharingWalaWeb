@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {BudgetEditor,DayEditor,useBudget} from '@/components/trip/BudgetEditor';
+import {dayLabel} from '@/lib/budget';
 import dynamic from 'next/dynamic';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
@@ -94,6 +96,7 @@ export function TripPlannerClient() {
         return json as PlannerResult;
       })
       .then((result) => {
+        if(ctrl.signal.aborted)return;
         setData(result);
         setStatus('ready');
         // Keep the selection if it is still in the results, otherwise pick the first.
@@ -104,6 +107,7 @@ export function TripPlannerClient() {
       .catch((e: unknown) => {
         if ((e as Error).name === 'AbortError') return;
         setError((e as Error).message || 'Something went wrong.');
+        setData(null);
         setStatus('error');
       });
     return () => ctrl.abort();
@@ -122,7 +126,7 @@ export function TripPlannerClient() {
     setSelectedId(id);
     // On small screens the overview sits below the list: bring it into view.
     if (window.matchMedia('(max-width: 1023px)').matches) {
-      requestAnimationFrame(() => detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      requestAnimationFrame(() => detailRef.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }));
     }
   };
 
@@ -139,7 +143,7 @@ export function TripPlannerClient() {
     typeof data?.didYouMean === 'string' ? data.didYouMean : data?.didYouMean?.name ?? null;
 
   return (
-    <div className="container-x pb-24 pt-10">
+    <div className="planner container-x pb-24 pt-10">
       {/* ---------------- Filters ---------------- */}
       <section aria-label="Trip filters" className="rounded-3xl border border-white/[0.08] bg-ink-850 p-4 shadow-card sm:p-6">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.6fr]">
@@ -295,7 +299,7 @@ export function TripPlannerClient() {
               </div>
             </StatePanel>
           ) : (
-            <ul className={cn('space-y-3 transition-opacity lg:max-h-[1180px] lg:overflow-y-auto lg:pr-1', status === 'loading' && 'opacity-50')}>
+            <ul className={cn('space-y-3 transition-opacity max-h-[420px] overflow-y-auto lg:max-h-[1180px] lg:pr-1', status === 'loading' && 'opacity-50')}>
               {data?.destinations.map((d) => (
                 <li key={d.id}>
                   <DestinationCard d={d} active={d.id === selectedId} onSelect={() => select(d.id)} />
@@ -306,14 +310,14 @@ export function TripPlannerClient() {
         </section>
 
         {/* Overview */}
-        <div ref={detailRef} className="scroll-mt-24">
+        <div ref={detailRef} className="min-w-0 scroll-mt-24">
           {data ? (
             <div className="overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-850 shadow-card">
               <div className="relative h-[300px] border-b border-white/[0.06] sm:h-[360px]">
                 <TripMap origin={data.origin} destinations={data.destinations} selected={selected} onSelect={select} />
               </div>
-              {selected ? (
-                <Overview key={`${selected.id}-${query.days}-${query.travelers}-${query.tier}`} d={selected} origin={data.origin.name} travelers={query.travelers} />
+              {status==="loading"? <div className="skeleton h-48" aria-label="Updating trip"/>:selected ? (
+                <Overview key={[data.origin.id,selected.id,query.days,query.travelers,query.tier,query.maxBudget].join(':')} base={selected} origin={data.origin.name} travelers={query.travelers} tier={query.tier} limit={query.maxBudget} />
               ) : (
                 <p className="p-8 text-center text-slate-400">Pick a place to see its budget and day-by-day plan.</p>
               )}
@@ -434,7 +438,9 @@ function DestinationCard({ d, active, onSelect }: { d: Destination; active: bool
 
 /* ------------------------------------------------------------------------ */
 
-function Overview({ d, origin, travelers }: { d: Destination; origin: string; travelers: number }) {
+function Overview({ base, origin, travelers,tier,limit }: { base: Destination; origin: string; travelers: number;tier:string;limit:number }) {
+  const plan=useBudget(base,['sw:trip:v1',origin,base.id,base.days,travelers,tier,limit].join(':'),limit);
+  const d=plan.trip;
   return (
     <div className="anim-fade p-5 sm:p-8">
       {/* Header */}
@@ -456,10 +462,11 @@ function Overview({ d, origin, travelers }: { d: Destination; origin: string; tr
         )}
       </div>
 
+      <BudgetEditor plan={plan} origin={origin} count={travelers}/>
       {/* Key numbers */}
       <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Stat label="Per person" value={formatINR(d.pricePerPerson)} highlight />
-        <Stat label={`Total for ${travelers}`} value={formatINR(d.pricePerPerson * travelers)} />
+        <Stat label="Duration" value={d.days+" days"} highlight />
+        <Stat label="Per day" value={formatINR(d.pricePerPerson/d.days)} />
         <Stat label={`From ${origin}`} value={`${d.distanceKm.toLocaleString('en-IN')} km`} />
         <Stat label="Stay per night" value={formatINR(d.stayPerNight)} />
       </dl>
@@ -498,25 +505,27 @@ function Overview({ d, origin, travelers }: { d: Destination; origin: string; tr
       {/* Day by day */}
       {d.structuredPlan.length > 0 && (
         <Block title={`${d.structuredPlan.length}-day plan`} icon={CalendarDays} className="mt-8">
-          <ol className="relative space-y-4 before:absolute before:bottom-3 before:left-[15px] before:top-3 before:w-px before:bg-white/[0.08]">
+          <ol id="itinerary" className="scroll-mt-28 relative space-y-4 before:absolute before:bottom-3 before:left-[15px] before:top-3 before:w-px before:bg-white/[0.08]">
             {d.structuredPlan.map((day) => (
               <li key={day.day} className="relative flex gap-4">
                 <span className="relative z-10 grid h-8 w-8 flex-shrink-0 place-items-center rounded-full border border-brand-gold-500/40 bg-ink-850 text-xs font-bold text-brand-gold-400">
                   {day.day}
                 </span>
                 <div className="flex-1 rounded-2xl border border-white/[0.07] bg-ink-800/60 p-4">
+                  <small className="text-brand-gold-400">{dayLabel(plan.draft.start,day.day)}</small>
                   <p className="font-semibold text-white">{day.title.replace(/^Day \d+ · /, '')}</p>
                   <ul className="mt-2 space-y-1.5">
-                    {day.items.map((item) => {
+                    {day.items.map((item,index) => {
                       const { emoji, text } = splitEmoji(item);
                       return (
-                        <li key={item} className="flex gap-2 text-sm text-slate-300">
+                        <li key={index} className="flex gap-2 text-sm text-slate-300">
                           <span className="w-5 flex-shrink-0 text-center" aria-hidden="true">{emoji || '•'}</span>
                           <span>{text}</span>
                         </li>
                       );
                     })}
                   </ul>
+                  <DayEditor plan={plan} day={day.day}/>
                 </div>
               </li>
             ))}

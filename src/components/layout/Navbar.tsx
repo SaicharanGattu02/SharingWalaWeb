@@ -80,7 +80,7 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          'fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ease-brand',
+          'topbar fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ease-brand',
           scrolled || open
             ? 'border-white/[0.07] bg-ink-950/80 backdrop-blur-xl backdrop-saturate-150'
             : 'border-transparent bg-transparent'
@@ -105,7 +105,7 @@ export function Navbar() {
                 return (
                   <li key={link.href}>
                     <Link
-                      href={link.href}
+                      data-planner={link.href === "/trip-planner" || undefined} href={link.href}
                       aria-current={active ? 'page' : undefined}
                       onMouseEnter={() => setHovered(link.href)}
                       onFocus={() => setHovered(link.href)}

@@ -19,7 +19,8 @@ interface PageHeaderProps {
 /** Shared hero for every inner page. CSS entrance so it shows before JavaScript loads. */
 export function PageHeader({ badge, title, description, breadcrumbs, children }: PageHeaderProps) {
   return (
-    <header className="relative overflow-hidden border-b border-white/[0.06] pb-16 pt-32 md:pb-20 md:pt-40">
+    <header className="inner-mast relative overflow-hidden border-b border-white/[0.06] pb-16 pt-32 md:pb-20 md:pt-40">
+      <div className="mast-peaks" aria-hidden="true" />
       <div className="aurora" aria-hidden="true" />
       <div
         className="bg-grid-subtle absolute inset-0 [mask-image:radial-gradient(ellipse_60%_60%_at_50%_0%,black,transparent)]"

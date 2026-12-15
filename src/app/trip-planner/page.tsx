@@ -29,9 +29,9 @@ export default function TripPlannerPage() {
     <div>
       <JsonLd type="Breadcrumbs" data={breadcrumbsData} />
       <PageHeader
-        badge="Trip planner"
-        title="Plan your next trip in a minute"
-        description="Pick where you're starting from, how many days and who's coming. See what it costs, the route on a map, the weather and a day-by-day plan — the same planner as in the SharingWala app."
+        badge="Budget trip planner"
+        title="Where can your budget take you?"
+        description="Compare return fares, stays and daily expenses. Choose a destination to edit your budget and itinerary."
         breadcrumbs={[{ label: 'Trip planner' }]}
       />
       <Suspense

@@ -1,3 +1,4 @@
+import {HeroMap} from '@/components/home/HeroMap';
 import React from 'react';
 import type { PublicStats } from '@/lib/api';
 import { HomeHero } from '@/components/home/HomeHero';
@@ -20,14 +21,15 @@ import { FinalCta } from '@/components/home/FinalCta';
  */
 export function HomeClient({ stats, faqs }: { stats: PublicStats | null; faqs: HomeFaqItem[] }) {
   return (
-    <div className="relative overflow-hidden bg-ink-950 text-slate-100">
+    <div className="home-story relative overflow-hidden bg-ink-950 text-slate-100">
       <HomeHero />
       <StatsStrip stats={stats} />
+      <TripPlannerTeaser />
       <RideModes />
-      <HowItWorksSteps />
+      <div className="commute-grid"><div><HowItWorksSteps /></div><div className="commute-preview"><HeroMap /></div></div>
       <SafetyBento />
       <WhyChoose />
-      <TripPlannerTeaser />
+      
       <AppExtras />
       <CorridorExplorer />
       <SavingsCalculator />

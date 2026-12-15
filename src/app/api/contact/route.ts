@@ -40,6 +40,7 @@ export async function POST(request: Request) {
   let body: Record<string, unknown>;
   try {
     body = await request.json();
+    if (!body || typeof body !== 'object' || Array.isArray(body)) return fail('Invalid request.',400);
   } catch {
     return fail('Invalid request.', 400);
   }

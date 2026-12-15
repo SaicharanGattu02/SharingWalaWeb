@@ -36,7 +36,7 @@ img, svg, video { max-width: 100%; }
 
 ::selection {
   background: rgb(var(--sun));
-  color: rgb(var(--ink950));
+  color: #08181c;
 }
 
 /* Keyboard users always see where they are. */

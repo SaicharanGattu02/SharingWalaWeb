@@ -1,3 +1,4 @@
+import {DestinationGallery} from '@/components/trip/DestinationGallery';
 import React from 'react';
 import type { PublicStats } from '@/lib/api';
 import { HomeHero } from '@/components/home/HomeHero';
@@ -23,12 +24,13 @@ export function HomeClient({ stats, faqs }: { stats: PublicStats | null; faqs: H
     <div className="home-story relative overflow-hidden bg-ink-950 text-slate-100">
       <HomeHero />
       <StatsStrip stats={stats} />
-      <TripPlannerTeaser />
+      <DestinationGallery />
       <RideModes />
       <HowItWorksSteps />
       <SafetyBento />
       <WhyChoose />
       
+      <TripPlannerTeaser />
       <AppExtras />
       <CorridorExplorer />
       <SavingsCalculator />

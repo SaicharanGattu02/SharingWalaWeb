@@ -1,3 +1,4 @@
+import {DestinationGallery} from '@/components/trip/DestinationGallery';
 import React from 'react';
 import type { Metadata } from 'next';
 import {
@@ -112,6 +113,7 @@ export default async function ExplorePage() {
           Browse ideas
         </Button>
       </PageHeader>
+      <DestinationGallery/>
 
       {hasLiveStats(stats) && (
         <section className="container-x pt-14">

@@ -1,7 +1,9 @@
 'use client';
 
+import { useMotionPreference } from '@/components/motion/useMotionPreference';
+
 import React, { useEffect, useId, useRef } from 'react';
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
 import { BadgeCheck, Navigation, UsersRound } from 'lucide-react';
 
 // One route, used for the drawn line and for the moving vehicle.
@@ -22,7 +24,7 @@ const ARTERIALS = ['M0 360 C 140 330, 260 380, 560 280', 'M120 0 C 160 160, 300 
  * a still frame for people who prefer reduced motion.
  */
 export function HeroMap() {
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   const wrapRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const rawId = useId();

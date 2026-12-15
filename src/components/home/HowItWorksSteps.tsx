@@ -1,9 +1,11 @@
 'use client';
 
+import { useMotionPreference } from '@/components/motion/useMotionPreference';
+
 import React, { useRef } from 'react';
 import {HeroMap} from './HeroMap';
 import Link from 'next/link';
-import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { ArrowRight, Download, Route, Search, ShieldCheck } from 'lucide-react';
 import { Reveal } from '@/components/motion/Reveal';
 
@@ -19,7 +21,7 @@ const STEPS = [
 /** Sticky heading on the left, a timeline on the right that fills as you scroll. */
 export function HowItWorksSteps() {
   const ref = useRef<HTMLOListElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 55%'] });
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
 

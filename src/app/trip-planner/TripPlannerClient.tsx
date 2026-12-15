@@ -96,7 +96,7 @@ export function TripPlannerClient() {
         return json as PlannerResult;
       })
       .then((result) => {
-        if(ctrl.signal.aborted)return;
+        if (ctrl.signal.aborted) return;
         setData(result);
         setStatus('ready');
         // Keep the selection if it is still in the results, otherwise pick the first.

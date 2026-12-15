@@ -19,7 +19,10 @@ export async function GET(request: Request) {
       signal: AbortSignal.timeout(8000),
     });
     const json = await res.json().catch(() => null);
-    if (!res.ok || !json?.data) {
+    if (!res.ok || !json?.data?.now || !Number.isFinite(json.data.now.temp) ||
+        !Array.isArray(json.data.days) ||
+        !json.data.days.every((day: {date:string;min:number;max:number}) =>
+          typeof day?.date === 'string' && Number.isFinite(day.min) && Number.isFinite(day.max))) {
       return NextResponse.json({ error: 'Weather unavailable.' }, { status: 502 });
     }
     return NextResponse.json(json.data, {

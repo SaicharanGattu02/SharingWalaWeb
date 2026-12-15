@@ -130,7 +130,7 @@ export default async function RootLayout({
              started within 4 s (blocked or failed scripts) it turns them off so
              no content stays hidden.
           2) Shows the brand splash on the first page load of a visit only, and
-             removes it once the page has loaded (min 0.6 s, max 2.2 s).
+             removes it once the page has loaded (min 0.22 s, max 1.1 s).
              Without JavaScript the splash never appears.
         */}
         <script dangerouslySetInnerHTML={{ __html: "(function(d,w){d.classList.add('js');setTimeout(function(){if(!d.dataset.ready)d.classList.remove('js')},4000);var seen;try{seen=w.sessionStorage.getItem('sw-splash')}catch(e){seen='1'}if(seen)return;try{w.sessionStorage.setItem('sw-splash','1')}catch(e){}d.classList.add('splash');var t0=Date.now(),gone=false;function hide(){if(gone)return;gone=true;setTimeout(function(){d.classList.add('splash-out');setTimeout(function(){d.classList.remove('splash','splash-out')},450)},Math.max(0,220-(Date.now()-t0)))}if(document.readyState==='complete')hide();else w.addEventListener('load',hide);setTimeout(hide,1100);})(document.documentElement,window)" }} />

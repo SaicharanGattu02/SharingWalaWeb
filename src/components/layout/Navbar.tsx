@@ -136,6 +136,7 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <Link href="/trip-planner" className="mobile-planner xl:hidden">Plan a trip</Link>
             <Link
               href="/support"
               className="hidden min-h-[40px] items-center rounded-full px-3.5 text-sm font-medium text-slate-400 transition-colors hover:text-white 2xl:inline-flex"

@@ -40,10 +40,33 @@ export type MessagePage = {
   pagination: { hasMore: boolean; oldestCreatedAt: string | null };
 };
 
+/** "bharath kumar" -> "Bharath Kumar" (keeps the rest of each word as typed). */
+export const titleCase = (name?: string | null) =>
+  (name ?? "").trim().replace(/(^|\s)(\p{L})/gu, (_, sp: string, ch: string) => sp + ch.toUpperCase());
+
+const PERSON_KEYS = new Set(['host', 'guest', 'reviewer', 'owner', 'customer', 'driver', 'passenger']);
+const NAME_KEYS = new Set(['ownerName', 'customerName', 'driverName', 'hostName', 'guestName', 'passengerName']);
+
+/** Capitalizes people's names anywhere in an API response (hosts, guests, owners...). */
+export function capNames<T>(value: T, person = false): T {
+  if (Array.isArray(value)) return value.map((v) => capNames(v, person)) as T;
+  if (!value || typeof value !== 'object') return value;
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+    if (typeof v === 'string' && (NAME_KEYS.has(k) || (person && k === 'displayName'))) out[k] = titleCase(v) || v;
+    else out[k] = capNames(v, PERSON_KEYS.has(k));
+  }
+  return out as T;
+}
+
+/** api() with people's names capitalized in the response. */
+export const apiNamed = <T,>(path: string, opts?: Parameters<typeof api>[1]) =>
+  api<T>(path, opts).then((r) => ({ ...r, data: capNames(r.data) }));
+
 export const chatApi = {
   conversations: async () => {
     const res = await api<Conversation[]>('/chat/conversations');
-    return (Array.isArray(res.data) ? res.data : []).filter((c) => !c.isGroup);
+    return (Array.isArray(res.data) ? res.data : []).filter((c) => !c.isGroup).map((c) => ({ ...c, title: titleCase(c.title) }));
   },
   /** Opens (or creates) the 1:1 chat with someone. */
   direct: async (userId: string) => (await api<{ id: string }>('/chat/direct', { method: 'POST', body: { recipientUserId: userId } })).data,

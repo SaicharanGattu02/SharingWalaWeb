@@ -1,6 +1,7 @@
 'use client';
 
 import { api, ApiError } from './api';
+import { titleCase } from './chat';
 
 /** Carpool / bikepool rides (backend /user/rides/*). Offering rides stays in the app. */
 
@@ -82,10 +83,14 @@ const asList = (d: unknown): Ride[] => {
 };
 
 // Older APIs expose schedule IDs in search but only resolve dated rides by ID.
-function normalizeSchedule(ride: Ride): Ride {
+function normalizeSchedule(raw: Ride): Ride {
+  const ride = withName(raw);
   if (ride.scheduleOnly || ride.rideType !== 'recurring' || !/^Recurring \(/i.test(ride.date)) return ride;
   return { ...ride, scheduleOnly: true, status: 'scheduled', meetingPoint: '', notes: '' };
 }
+
+/** Driver names start with a capital letter, as in the app. */
+const withName = <T extends Ride>(ride: T): T => ({ ...ride, driverName: titleCase(ride.driverName) || ride.driverName });
 
 export const ridesApi = {
   search: async (q: RideSearch) => {
@@ -94,7 +99,7 @@ export const ridesApi = {
   },
   ride: async (id: string): Promise<RideDetails> => {
     try {
-      return (await api<RideDetails>(`/user/rides/${encodeURIComponent(id)}`)).data;
+      return withName((await api<RideDetails>(`/user/rides/${encodeURIComponent(id)}`)).data);
     } catch (error) {
       if (!(error instanceof ApiError) || error.status !== 404) throw error;
       const schedules = await ridesApi.search({});
@@ -107,7 +112,7 @@ export const ridesApi = {
     api<unknown>(`/user/rides/${encodeURIComponent(id)}/request-seat`, { method: 'POST', body }),
   myRides: async () => {
     const res = await api<{ requested?: Ride[]; history?: Ride[] }>('/user/my-rides');
-    return { requested: res.data?.requested ?? [], history: res.data?.history ?? [] };
+    return { requested: (res.data?.requested ?? []).map(withName), history: (res.data?.history ?? []).map(withName) };
   },
   feedback: (id: string, body: { rating: number; comment?: string }) =>
     api<unknown>(`/user/rides/${encodeURIComponent(id)}/feedback`, { method: 'POST', body }),

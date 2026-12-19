@@ -1,6 +1,6 @@
 'use client';
 
-import { api } from './api';
+import { apiNamed as api } from './chat';
 
 export type StayType = 'ENTIRE_HOME' | 'PRIVATE_ROOM' | 'SHARED_ROOM';
 export type BookingStatus = 'PENDING' | 'CONFIRMED' | 'CHECKED_IN' | 'COMPLETED' | 'CANCELLED' | 'REJECTED';

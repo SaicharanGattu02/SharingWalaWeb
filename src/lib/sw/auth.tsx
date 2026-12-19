@@ -1,9 +1,10 @@
 'use client';
 
-import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { onSessionChange, readSession, writeSession, type Session, type SessionUser } from './api';
 import { LoginModal } from '@/components/auth/LoginModal';
 import { forgetPushOnSignOut, syncPush } from './push';
+import { titleCase } from './chat';
 
 type AuthCtx = {
   /** False until the saved session has been read on the client. */
@@ -72,9 +73,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     writeSession(null);
   }, []);
 
+  // Show the name with capital letters everywhere (account, menu, profile).
+  const user = useMemo(
+    () => (session?.user ? { ...session.user, displayName: titleCase(session.user.displayName) || session.user.displayName } : null),
+    [session?.user]
+  );
+
   return (
     <AuthContext.Provider
-      value={{ ready, session, user: session?.user ?? null, requireLogin, signIn, updateUser, logout }}
+      value={{ ready, session, user, requireLogin, signIn, updateUser, logout }}
     >
       {children}
       <LoginModal

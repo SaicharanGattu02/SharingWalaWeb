@@ -1,6 +1,6 @@
 'use client';
 
-import { api } from './api';
+import { apiNamed as api } from './chat';
 
 /** Parking (backend /parking/*). Browsing is public; booking and hosting need sign-in + ID check. */
 

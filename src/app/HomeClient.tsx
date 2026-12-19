@@ -1,5 +1,4 @@
-import { gallerySummary } from '@/lib/publicPlanner';
-import {DestinationGallery} from '@/components/trip/DestinationGallery';
+import { homePlanner, mapPreview } from '@/lib/publicPlanner';
 import React from 'react';
 import type { PublicStats } from '@/lib/api';
 import { HomeHero } from '@/components/home/HomeHero';
@@ -21,11 +20,11 @@ import { FinalCta } from '@/components/home/FinalCta';
  * Interactive parts are small client components under components/home.
  */
 export async function HomeClient({ stats, faqs }: { stats: PublicStats | null; faqs: HomeFaqItem[] }) {
+  const planner = await homePlanner();
   return (
     <div className="home-story relative overflow-hidden bg-ink-950 text-slate-100">
-      <HomeHero />
+      <HomeHero initial={planner ? mapPreview(planner) : null} />
       <StatsStrip stats={stats} />
-      <DestinationGallery data={await gallerySummary()} />
       <RideModes />
       <HowItWorksSteps />
       <SafetyBento />

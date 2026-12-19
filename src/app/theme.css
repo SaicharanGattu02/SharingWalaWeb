@@ -216,3 +216,37 @@ html.light .departure .service-grid a:first-child {background:#ffffffda}
   .hero-earth .map-actions {bottom:27px}
   .hero-earth .maplibregl-ctrl-attrib {margin:0}
 }
+
+.travel-pin.trip-point {
+  width:13px;height:13px;padding:0;font-size:0;border:2px solid white;
+  border-radius:50%;background:#0e7180;box-shadow:0 1px 4px #04263499;
+}
+.dark .travel-pin.trip-point {background:#67e5d1;border-color:#123441}
+.travel-pin.trip-point::after {display:none}
+.travel-pin.trip-point:is(:hover,:focus-visible) {z-index:5;background:#ffbc3d;border-color:#122f39}
+.travel-pin.trip-point:is(:hover,:focus-visible)::before {
+  content:attr(title);position:absolute;left:50%;bottom:17px;transform:translateX(-50%);
+  font-size:13px;padding:5px 10px;white-space:nowrap;border-radius:14px;
+  background:#122f39;color:white;pointer-events:none;
+}
+.travel-pin.departure-point {pointer-events:none;z-index:1}
+.map-result {display:flex;justify-content:center;min-height:34px;align-items:center;font-size:14px}
+.map-result a {display:flex;align-items:center;gap:5px;text-decoration:underline;text-underline-offset:4px}
+.departure .plan-start {margin-top:6px}
+@media(max-width:760px){
+  html .departure .hero-earth {height:clamp(188px,29svh,265px)}
+  .departure .intro h1 + p {display:none}
+  .departure .plan-start > div:first-child {justify-content:center}
+  .departure .poster {gap:4px}
+  .map-result {min-height:28px}
+}
+
+.map-result {margin-top:5px;gap:10px}
+.map-result select {max-width:70%;min-width:0;cursor:pointer;border-radius:12px;background:rgb(var(--ink900));color:inherit;padding:8px;border:1px solid #879aa64d;font-weight:700}
+.map-result a {flex-shrink:0}
+@media(max-width:760px){
+  .travel-pin.trip-point {width:10px;height:10px}
+  .travel-pin.departure-point {font-size:10px;padding:2px 6px}
+  .map-result {margin-top:0;gap:5px}
+  #main .map-result select {font-size:13px;max-width:72%}
+}

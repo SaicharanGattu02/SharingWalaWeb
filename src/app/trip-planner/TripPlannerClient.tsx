@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { LocateOrigin } from '@/components/trip/LocateOrigin';
 import {Globe} from '@/components/trip/Globe';
 import {BudgetEditor,DayEditor,useBudget} from '@/components/trip/BudgetEditor';
 import {dayLabel} from '@/lib/budget';
@@ -150,6 +151,7 @@ export function TripPlannerClient() {
     <div className="planner container-x pb-24 pt-10">
       {/* ---------------- Filters ---------------- */}
       <section aria-label="Trip filters" className="rounded-3xl border border-white/[0.08] bg-ink-850 p-4 shadow-card sm:p-6">
+        <LocateOrigin cities={data?.origins || []} value={query.origin} onChange={id => update('origin', id)} />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.6fr]">
           <Field label="Travelling from">
             <div className="relative">

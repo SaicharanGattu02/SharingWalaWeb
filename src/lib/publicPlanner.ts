@@ -42,17 +42,32 @@ export function summaryOf(data: PlannerResult) {
   return { origins, origin: { name: data.origin.name }, destinations };
 }
 
-export const homeSummary = cache(async () => {
+export function mapPreview(data: PlannerResult) {
+  const point = ({ id, name, lat, lon }: PlannerResult['origins'][number]) => ({ id, name, lat, lon });
+  return {
+    origin: point(data.origin),
+    origins: data.origins.map(point),
+    destinations: data.destinations.map(d => ({
+      ...point(d), vibe: d.vibe, distanceKm: d.distanceKm, pricePerPerson: d.pricePerPerson,
+      activeTripsCount: d.activeTripsCount || 0,
+    })),
+  };
+}
+
+export type MapPreview = ReturnType<typeof mapPreview>;
+
+export const homePlanner = cache(async () => {
   try {
     const data = await fetchPlanner(DEFAULT_QUERY);
-    return data ? summaryOf(data) : null;
+    return data;
   } catch {
     return null;
   }
 });
 
 export async function gallerySummary() {
-  const data = await homeSummary();
+  const planner = await homePlanner();
+  const data = planner && summaryOf(planner);
   return data ? { origin: data.origin, destinations: data.destinations } : null;
 }
 

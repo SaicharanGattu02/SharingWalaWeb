@@ -14,11 +14,17 @@ function globeZoom(el: HTMLElement) {
   return Math.max(0, Math.log2(diameter * Math.PI / 512));
 }
 
+function previewZoom(el: HTMLElement) {
+  return Math.max(2.35, globeZoom(el) + 0.5);
+}
+
 const coords = (place: Place): [number, number] => [place.lon, place.lat];
 
 export default function TravelGlobe(props: Props) {
   const { resolved } = useTheme();
   const hero = Boolean(props.hero);
+  const hasOrigin = useRef(false);
+  hasOrigin.current = Boolean(props.origin);
   const host = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<TravelMap>();
   const [failed, setFailed] = useState(false);
@@ -47,7 +53,7 @@ export default function TravelGlobe(props: Props) {
     view.on('zoomstart', e => { if (e.originalEvent) interacted = true; });
     const observer = new ResizeObserver(() => {
       view.resize();
-      if (hero && !interacted) view.setZoom(globeZoom(view.getContainer()));
+      if (hero && !interacted) view.setZoom(hasOrigin.current ? previewZoom(view.getContainer()) : globeZoom(view.getContainer()));
     });
     observer.observe(host.current);
     view.on('error', () => {
@@ -97,12 +103,12 @@ export default function TravelGlobe(props: Props) {
     if (selected) {
       view.fitBounds([coords(origin), coords(selected)], { padding: 72, maxZoom: 8, duration: 500 });
     } else {
-      view.easeTo({ center: hero ? [48, 18] : coords(origin), zoom: hero ? globeZoom(view.getContainer()) : 2.5, duration: 450 });
+      view.easeTo({ center: coords(origin), zoom: hero ? previewZoom(view.getContainer()) : 2.5, duration: 450 });
     }
   }
 
   useEffect(() => {
-    if (!map || hero) return;
+    if (!map || (hero && !props.origin)) return;
     let removed = false;
     const markRemoved = () => { removed = true; };
     map.on("remove", markRemoved);
@@ -111,13 +117,27 @@ export default function TravelGlobe(props: Props) {
       const el = document.createElement(id ? 'button' : 'span');
       el.className = 'travel-pin' + (id && id !== selected?.id ? ' destination-pin' : '');
       el.textContent = place.name;
+      if (hero) {
+        el.classList.add(id ? 'trip-point' : 'departure-point');
+        el.title = place.name;
+        if (id) el.setAttribute('aria-label', 'Plan a trip to ' + place.name);
+      }
       if (id && el instanceof HTMLButtonElement) {
         el.type = 'button';
         el.addEventListener('click', () => select.current?.(id));
       }
-      pins.push(new Marker({ element: el, anchor: 'bottom' }).setLngLat(coords(place)).addTo(map!));
+      pins.push(new Marker({ element: el, anchor: hero && id ? 'center' : 'bottom' }).setLngLat(coords(place)).addTo(map!));
     }
     const cities = selected ? [selected] : destinations || [];
+    if (hero && !cities.length) {
+      addPin(origin);
+      recenter(map);
+      return () => {
+        if (removed) return;
+        map.off("remove", markRemoved);
+        pins.forEach(pin => pin.remove());
+      };
+    }
     for (const city of cities) addPin(city, city.id);
     addPin(origin);
     map.addSource('connections', { type: 'geojson', data: {
@@ -128,7 +148,7 @@ export default function TravelGlobe(props: Props) {
     } });
     map.addLayer({ id: 'routes', type: 'line', source: 'connections', paint: {
       'line-color': selected ? '#db9200' : resolved === 'dark' ? '#7de3de' : '#207787',
-      'line-width': selected ? 3 : 1.5, 'line-dasharray': [3, 2],
+      'line-opacity': hero ? 0.55 : 1, 'line-width': hero ? 1 : selected ? 3 : 1.5, 'line-dasharray': [3, 2],
     } });
     recenter(map);
     return () => {

@@ -94,16 +94,20 @@ function Postcard({ vibe, name }: { vibe: string; name: string }) {
   );
 }
 
-export function DestinationGallery({ data }: { data: Omit<Summary, 'origins'> | null }) {
+export function DestinationGallery({ data, query = '' }: { data: Omit<Summary, 'origins'> | null; query?: string }) {
   const [page, setPage] = useState(0);
   if (!data?.destinations.length) return null;
+  const params = new URLSearchParams(query);
+  const days = params.get('days') || '3';
+  const group = params.get('travelers') || '2';
+  const planner = '/trip-planner?' + query;
   const pages = Math.ceil(data.destinations.length / 3);
   return (
     <section className="gallery container-x" aria-label="Trip inspiration">
       <div className="gallery-top">
         <div>
           <p className="eyebrow">A change of scene</p>
-          <h2>Three days from {data.origin.name}</h2>
+          <h2>{days} days from {data.origin.name}</h2>
         </div>
         {pages > 1 && (
           <div className="deck-control">
@@ -118,7 +122,7 @@ export function DestinationGallery({ data }: { data: Omit<Summary, 'origins'> | 
       </div>
       <div className="postcards" aria-live="polite">
         {data.destinations.slice(page * 3, page * 3 + 3).map((d) => (
-          <Link key={d.id} href={'/trip-planner?to=' + encodeURIComponent(d.id)} className="trip-card">
+          <Link key={d.id} href={planner + (query ? '&' : '') + 'to=' + encodeURIComponent(d.id)} className="trip-card">
             <Postcard vibe={d.vibe} name={d.name} />
             <div>
               <small>
@@ -135,8 +139,8 @@ export function DestinationGallery({ data }: { data: Omit<Summary, 'origins'> | 
         ))}
       </div>
       <p className="mt-4 text-sm text-slate-400">
-        Estimates for two travellers sharing a budget stay.{' '}
-        <Link className="text-brand-gold-400 underline underline-offset-4" href="/trip-planner">
+        Estimates for {group} {group === '1' ? 'traveller' : 'travellers'} with a budget stay.{' '}
+        <Link className="text-brand-gold-400 underline underline-offset-4" href={planner}>
           Change city or dates
         </Link>
       </p>

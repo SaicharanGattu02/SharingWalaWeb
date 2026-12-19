@@ -14,8 +14,8 @@ const grid = geoGraticule10();
 type Point = [number, number];
 export type Props = {
   hero?: boolean;
-  origin?: PlannerResult["origin"];
-  destinations?: Destination[];
+  origin?: PlannerResult["origins"][number];
+  destinations?: Pick<Destination, "id" | "name" | "lat" | "lon">[];
   selected?: Destination | null;
   onSelect?: (id: string) => void;
   focusKey?: number;
@@ -150,7 +150,7 @@ export default function Earth(props: Props) {
       }
       const a = project(start);
       if (a) {
-        if (latest.current.hero && !spin && !target && a[0] > 50 && a[0] < w - 50 && a[1] > 48 && a[1] < h) {
+        if (latest.current.hero && !origin && !spin && !target && a[0] > 50 && a[0] < w - 50 && a[1] > 48 && a[1] < h) {
           ctx.save();
           ctx.font = "bold 12px system-ui";
           ctx.textAlign = "center";

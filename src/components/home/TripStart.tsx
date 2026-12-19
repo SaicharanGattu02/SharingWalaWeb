@@ -1,17 +1,29 @@
-import { homeSummary } from '@/lib/publicPlanner';
+import type { MapPreview } from '@/lib/publicPlanner';
+import { LocateOrigin } from '../trip/LocateOrigin';
 import { ArrowRight, MapPin, CalendarDays, Users, Wallet } from 'lucide-react';
 import Link from 'next/link';
 import { formatINR } from '@/lib/utils';
-export async function TripStart() {
-  const data = await homeSummary();
+export function TripStart({ data, origin, setOrigin, setFilters }: {
+  data: MapPreview | null;
+  origin: string;
+  setOrigin: (city: string) => void;
+  setFilters: (values: string) => void;
+}) {
   return (
     <div id="plan" className="plan-start anim-rise">
 
-      <form action="/trip-planner" method="get" className="trip-dock">
+      <LocateOrigin cities={data?.origins || []} value={origin} onChange={setOrigin} />
+      <form action="/trip-planner" method="get" className="trip-dock" onChange={e => {
+        const fields = new FormData(e.currentTarget);
+        fields.delete('origin');
+        const params = new URLSearchParams();
+        fields.forEach((v, k) => params.set(k, String(v)));
+        setFilters(params.toString());
+      }}>
         <label>
           <MapPin />
           <span>Leaving from</span>
-          <select name="origin" defaultValue="hyderabad">
+          <select name="origin" value={origin} onChange={e => setOrigin(e.target.value)}>
             {(data?.origins.length ? data.origins : [{ id: 'hyderabad', name: 'Hyderabad' }]).map((o) => (
               <option key={o.id} value={o.id}>
                 {o.name}

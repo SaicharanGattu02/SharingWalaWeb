@@ -1,0 +1,56 @@
+/* Keep service controls within thumb reach on narrow displays. */
+.service-page { --service-color: #52d6bd; }
+.service-page[data-service="stays"] { --service-color: #f5ae72; }
+.service-page[data-service="parking"] { --service-color: #8ebcfa; }
+.service-tools { margin-bottom: 1.5rem; position: relative; z-index: 1; }
+.service-tools nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem;
+  padding: .3rem;
+  width: fit-content;
+  border-radius: 1rem;
+  background: rgb(var(--ink900));
+  border: 1px solid color-mix(in srgb,currentColor 12%,transparent);
+}
+.service-tools :is(a,button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  font-size: .9rem;
+  font-weight: 700;
+  border-radius: .75rem;
+}
+.service-tools a[aria-current] { background: var(--service-color); color: #102225; }
+.service-tools :is(a,button):hover { box-shadow: inset 0 0 0 1px var(--service-color); }
+.service-search > .container-x:first-of-type,
+.service-search > .container-x.relative {
+  padding-block: clamp(1.25rem,3vw,2.5rem);
+  background: linear-gradient(115deg,color-mix(in srgb,var(--service-color) 12%,transparent),transparent 80%);
+  border-radius: 1.75rem;
+}
+.service-search h1 { font-size: clamp(2rem,4vw,3.6rem); letter-spacing: -.045em; margin-top: .55rem; }
+.service-search form { margin-top: 1.6rem; border-radius: 1.35rem; padding: .8rem; }
+.service-search .eyebrow { font-weight: 750; }
+.service-page .rounded-3xl.border, .account-panel > .rounded-3xl {
+  box-shadow: 0 12px 36px -24px #0006;
+}
+.account-panel > div:first-child {
+  background-image: linear-gradient(120deg,color-mix(in srgb,var(--accent) 13%,transparent),transparent);
+}
+.account-panel a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.planner.container-x { padding-top: 1.5rem; }
+.inner-mast h1 { letter-spacing: -.04em; }
+@media(max-width:640px) {
+  .service-tools { margin-bottom: 1rem; }
+  .service-tools nav { width: 100%; }
+  .service-tools :is(a,button) { flex: 1 auto; gap: .3rem; font-size: .82rem; padding-inline: .4rem; }
+  .service-search form { padding: .5rem; margin-top: 1rem; }
+  .service-search h1 { font-size: 1.95rem; }
+  #main :is(input,textarea,select) { font-size: 16px; }
+  .inner-mast h1 { font-size: 2rem; }
+}

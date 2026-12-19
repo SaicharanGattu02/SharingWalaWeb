@@ -1,5 +1,6 @@
 'use client';
 
+import { usePushState } from '@/lib/sw/usePushState';
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -7,7 +8,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Bell, CalendarCheck, Car, CircleParking, Home, LogIn, LogOut, MessageCircle, User, Warehouse } from 'lucide-react';
 import { useAuth } from '@/lib/sw/auth';
 import { cn } from '@/lib/utils';
-import { disablePush, enablePush, pushState, type PushState } from '@/lib/sw/push';
+import { useToast } from '@/components/sw/ui';
+import { disablePush, enablePush, pushState } from '@/lib/sw/push';
 
 function initials(name?: string | null) {
   const parts = (name || '').trim().split(/\s+/).filter(Boolean);
@@ -25,25 +27,33 @@ export function Avatar({ name, url, className }: { name?: string | null; url?: s
   );
 }
 
-/** On/off switch for this browser's HomelyStay notifications. Hidden where unsupported. */
-export function PushToggle({ className }: { className?: string }) {
+/** On/off switch for this browser's notifications. Hidden where unsupported. */
+export function PushToggle({ className, explain = false }: { className?: string; explain?: boolean }) {
+  const toast = useToast();
   const { user } = useAuth();
-  const [state, setState] = useState<PushState>('unsupported');
+  const [state, setState] = usePushState(user?.id);
   const [busy, setBusy] = useState(false);
-  useEffect(() => setState(pushState(user?.id)), [user?.id]);
-  if (!user || state === 'unsupported') return null;
+
+  if (!user) return null;
+  if (state === 'unsupported') return explain ? (
+    <p className="px-3 py-2 text-sm text-slate-400">Browser alerts are unavailable here. Try a supported browser over HTTPS.</p>
+  ) : null;
   const on = state === 'on';
   const toggle = async () => {
-    if (busy || state === 'blocked') return;
+    if (busy) return;
+    if (state === 'blocked') return toast('Allow notifications in your browser site settings, then try again.');
     setBusy(true);
     try {
       if (on) {
         await disablePush();
         setState('off');
       } else {
-        setState(await enablePush(user.id));
+        const result = await enablePush(user.id);
+        setState(result);
+        toast(result === 'on' ? 'Browser alerts enabled.' : result === 'blocked' ? 'Notifications are blocked in site settings.' : 'Permission was not granted.');
       }
     } catch {
+      toast('Could not update alerts. Please retry.');
       setState(pushState(user.id));
     } finally {
       setBusy(false);
@@ -52,7 +62,7 @@ export function PushToggle({ className }: { className?: string }) {
   return (
     <button
       type="button"
-      role="menuitemcheckbox"
+      role={explain ? 'switch' : 'menuitemcheckbox'}
       aria-checked={on}
       onClick={toggle}
       disabled={busy}
@@ -63,7 +73,7 @@ export function PushToggle({ className }: { className?: string }) {
       )}
     >
       <Bell className="h-4 w-4 text-slate-500" aria-hidden="true" />
-      <span className="flex-1">{state === 'blocked' ? 'Alerts blocked' : 'Booking alerts'}</span>
+      <span className="flex-1">{state === 'blocked' ? 'Alerts blocked' : 'Browser alerts'}</span>
       <span
         aria-hidden="true"
         className={cn('relative h-5 w-9 rounded-full transition-colors', on ? 'bg-brand-gold-500' : 'bg-white/15')}
@@ -75,6 +85,7 @@ export function PushToggle({ className }: { className?: string }) {
 }
 
 export const LINKS = [
+  { href: '/notifications', label: 'Notifications', Icon: Bell },
   { href: '/rides/my', label: 'My rides', Icon: Car },
   { href: '/stays/trips', label: 'My stays', Icon: CalendarCheck },
   { href: '/parking/bookings', label: 'My parking', Icon: CircleParking },

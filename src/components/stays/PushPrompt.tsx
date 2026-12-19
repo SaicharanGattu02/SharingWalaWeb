@@ -1,44 +1,46 @@
 'use client';
 
+import { usePushState } from '@/lib/sw/usePushState';
 import React, { useEffect, useState } from 'react';
 import { BellRing, BellOff, X } from 'lucide-react';
 import { useAuth } from '@/lib/sw/auth';
-import { enablePush, pushState, type PushState } from '@/lib/sw/push';
+import { enablePush, pushState } from '@/lib/sw/push';
 import { useToast } from '@/components/sw/ui';
 import { cn } from '@/lib/utils';
 
-const DISMISS_KEY = 'sw-push-dismissed';
+
 
 /**
- * "Get booking updates in this browser" card for HomelyStay pages.
+ * "Get alerts in this browser" card for signed-in users.
  * Hidden when unsupported, already on, or dismissed (for a week).
  * `role` only changes the wording.
  */
 export function PushPrompt({ role = 'guest', className }: { role?: 'guest' | 'host'; className?: string }) {
   const { user } = useAuth();
+  const DISMISS_KEY = 'sw-push-dismissed:' + user?.id;
   const toast = useToast();
-  const [state, setState] = useState<PushState>('unsupported');
+  const [state, setState] = usePushState(user?.id);
   const [dismissed, setDismissed] = useState(true);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    setState(pushState(user?.id));
     try {
       const at = Number(localStorage.getItem(DISMISS_KEY) || 0);
       setDismissed(Date.now() - at < 7 * 24 * 60 * 60 * 1000);
     } catch {
       setDismissed(false);
     }
-  }, [user?.id]);
+  }, [DISMISS_KEY]);
 
-  if (!user || state === 'unsupported' || state === 'on' || (dismissed && state === 'off')) return null;
+  if (!user || state === 'unsupported' || state === 'on' || dismissed) return null;
 
   const turnOn = async () => {
     setBusy(true);
     try {
       const next = await enablePush(user.id);
       setState(next);
-      if (next === 'on') toast('Notifications on. We’ll alert you here about your bookings.');
+      if (next === 'on') toast('Notifications on. We’ll alert you here about bookings and messages.');
+      else if (next === 'off') toast('Permission dismissed. Tap Turn on to try again.');
       else if (next === 'blocked') toast('Notifications are blocked for this site in your browser settings.');
     } catch {
       toast('Couldn’t turn on notifications. Please try again.');
@@ -61,6 +63,7 @@ export function PushPrompt({ role = 'guest', className }: { role?: 'guest' | 'ho
         <p className="text-slate-400">
           Browser notifications are blocked for this site. To get booking updates here, allow notifications in your browser&apos;s site settings.
         </p>
+        <button type="button" aria-label="Dismiss" onClick={dismiss} className="ml-auto p-2"><X size={18} /></button>
       </div>
     );
   }
@@ -76,11 +79,9 @@ export function PushPrompt({ role = 'guest', className }: { role?: 'guest' | 'ho
         <BellRing className="h-5 w-5" aria-hidden="true" />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="font-semibold text-white">Get booking updates in this browser</p>
+        <p className="font-semibold text-white">Get alerts in this browser</p>
         <p className="mt-0.5 text-sm text-slate-400">
-          {role === 'host'
-            ? 'Know the moment a guest requests your stay, even when this tab is closed.'
-            : 'Know as soon as the host accepts or replies, even when this tab is closed.'}
+          {role === 'host' ? 'Get guest requests, booking updates and messages.' : 'Get ride, stay and parking updates and new message alerts.'}
         </p>
       </div>
       <div className="flex items-center gap-2">

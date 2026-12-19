@@ -34,7 +34,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return onSessionChange(setSession);
   }, []);
 
-  // Keep this browser's HomelyStay alerts registered to whoever is signed in.
+  // Keep this browser's alerts registered for the account that opted in.
   const userId = session?.user?.id;
   useEffect(() => {
     if (userId) void syncPush(userId);

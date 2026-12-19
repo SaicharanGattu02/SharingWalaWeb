@@ -968,3 +968,34 @@ select option {
 .poster .print{align-self:center}
 .poster .stamp{bottom:1%;right:2%}
 @media(max-width:760px){.poster .print{order:-1;width:min(100%,390px)}.hero-earth{aspect-ratio:1.2}.poster .stamp{font-size:12px}.earth-view{top:5px;left:5px}.earth-tools{right:3px}}
+
+.service-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:24px;
+  text-align:left;
+}
+.service-grid a {
+  padding:clamp(13px,1.5vw,21px);
+  border:1px solid color-mix(in srgb,currentColor 18%,transparent);
+  border-radius:20px;
+  background:color-mix(in srgb,currentColor 5%,transparent);
+  transition:background .18s,border-color .18s;
+}
+.service-grid a:first-child {background:var(--accent);color:#101923}
+.service-grid a:is(:hover,:focus-visible) {border-color:currentColor;box-shadow:0 5px 18px #0002}
+.service-grid strong,.service-grid small {display:block}
+.service-grid strong {margin-top:14px;font-size:clamp(16px,1.4vw,21px)}
+.service-grid small {opacity:.82;line-height:1.4;margin-top:3px}
+@media(max-width:900px){
+  .departure .poster .print {order:1}
+  .departure .poster .intro {width:100%}
+  .departure .poster {gap:18px}
+}
+@media(max-width:600px){
+  .departure .poster .print {display:none}
+  .departure .intro h1 {font-size:clamp(38px,10vw,56px)}
+  .service-grid {gap:9px;margin-top:16px}
+}
+#main :where(a,button,input,select,textarea):focus-visible {outline:3px solid var(--accent);outline-offset:3px}

@@ -30,8 +30,8 @@ export default function TripPlannerPage() {
       <JsonLd type="Breadcrumbs" data={breadcrumbsData} />
       <PageHeader
         badge="Budget trip planner"
-        title="Where can your budget take you?"
-        description="Compare return fares, stays and daily expenses. Choose a destination to edit your budget and itinerary."
+        title="Plan a trip within your budget"
+        description="Choose a destination to compare fares, estimate costs per person and build a daily itinerary."
         breadcrumbs={[{ label: 'Trip planner' }]}
       />
       <Suspense

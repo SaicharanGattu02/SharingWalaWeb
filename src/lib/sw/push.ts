@@ -3,12 +3,7 @@
 import { api } from './api';
 import { firebaseApp } from '@/lib/firebase';
 
-/**
- * Browser notifications for HomelyStay (booking requests, confirmations …).
- * The browser gets a Firebase Cloud Messaging token, which we register with
- * the backend as a WEB device. The backend only sends HomelyStay updates to
- * web tokens; public/sw-push.js shows them.
- */
+/** Browser alerts for rides, stays, parking and chat. */
 
 // Firebase console → Project settings → Cloud Messaging → Web Push certificates → Key pair.
 // This is the public half of the key pair; it is safe to ship to browsers.
@@ -35,6 +30,7 @@ function writeStored(v: Stored | null) {
     if (v) localStorage.setItem(STORE, JSON.stringify(v));
     else localStorage.removeItem(STORE);
   } catch {}
+  window.dispatchEvent(new Event('sw-push-change'));
 }
 
 export function pushSupported(): boolean {
@@ -58,7 +54,12 @@ export function pushState(userId?: string | null): PushState {
 
 async function messagingToken(): Promise<string> {
   const reg = await navigator.serviceWorker.register(SW_URL, { scope: '/' });
-  await navigator.serviceWorker.ready;
+  if (!reg.active) {
+    await new Promise<void>((resolve, reject) => {
+      const timer = window.setTimeout(() => reject(new Error('Push worker failed to activate')), 15000);
+      navigator.serviceWorker.ready.then(() => { clearTimeout(timer); resolve(); });
+    });
+  }
   const { getMessaging, getToken } = await import('firebase/messaging');
   return getToken(getMessaging(firebaseApp()), { vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
 }
@@ -91,12 +92,12 @@ export async function disablePush(): Promise<void> {
 
 /**
  * After sign-in: if this browser already allowed notifications, keep the
- * backend in step quietly (tokens can rotate, or a different user signed in).
+ * backend in step quietly (tokens can rotate).
  */
 export async function syncPush(userId: string): Promise<void> {
   if (!pushSupported() || Notification.permission !== 'granted') return;
   const s = readStored();
-  if (!s) return; // the user never turned alerts on here
+  if (!s || s.userId !== userId) return;
   try {
     const token = await messagingToken();
     if (token === s.token && s.userId === userId) return;

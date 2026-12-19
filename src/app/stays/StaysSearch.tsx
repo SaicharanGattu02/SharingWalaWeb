@@ -157,17 +157,13 @@ export function StaysSearch() {
   return (
     <>
       {/* ------------------------------ Hero + search ------------------------------ */}
-      <section className="relative">
+      <section className="service-search relative">
         <div className="aurora" aria-hidden="true" />
         <div className="container-x relative">
           <div className="max-w-3xl">
             <span className="eyebrow">HomelyStay</span>
-            <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl lg:text-6xl">
-              Stay like a local, <span className="text-gradient-gold">feel at home.</span>
-            </h1>
-            <p className="mt-4 max-w-xl text-base text-slate-400 sm:text-lg">
-              Homestays run by ID-verified hosts. Send a request, the host confirms, and you pay them directly at check-in.
-            </p>
+            <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl lg:text-6xl">Find a place to stay</h1>
+            <p className="mt-3 text-base text-slate-400">Choose a destination, dates and guest count to see available homes.</p>
           </div>
 
           <form

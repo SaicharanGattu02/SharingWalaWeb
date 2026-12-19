@@ -1,41 +1,33 @@
 import Link from 'next/link';
-import { ArrowUpRight, MapPinned, Smartphone, Bike, Car } from 'lucide-react';
+import { ArrowUpRight, MapPinned, House, CircleParking, Car, Route } from 'lucide-react';
 import { HeroGlobe } from '../trip/Globe';
+import { PushPrompt } from '@/components/stays/PushPrompt';
 import { TripStart } from './TripStart';
 
 export function HomeHero() {
   return (
     <section aria-labelledby="hero-title" className="departure">
       <div className="container-x">
+        <PushPrompt className="mb-5" />
         <div className="poster">
           <div className="intro anim-rise">
-            <p className="eyebrow">Shared rides &nbsp; / &nbsp; India</p>
-            <h1 id="hero-title">
-              Go further.
-              <br />
-              <em>Spend less.</em>
-            </h1>
-            <p>
-              Share your daily commute or plan a weekend away. See the route, split the costs and find your
-              travel crew with SharingWala.
-            </p>
-            <div className="links">
-              <Link href="/download" className="action">
-                <Smartphone size={19} /> Get the app
-              </Link>
-              <Link href="/how-it-works">
-                How it works <ArrowUpRight size={17} />
-              </Link>
-            </div>
-            <div className="modes">
-              <a href="#ride-modes">
-                <Car /> Carpool
-              </a>
-              <a href="#ride-modes">
-                <Bike /> Bikepool
-              </a>
-              <Link href="/features">Safety features</Link>
-            </div>
+            <p className="eyebrow">SharingWala &nbsp; / &nbsp; India</p>
+            <h1 id="hero-title">Where to <em>next?</em></h1>
+            <p>Share a commute, book a place to stay or plan your whole trip.</p>
+            <nav aria-label="Travel services" className="service-grid">
+              {[
+                { href: '/rides', label: 'Find a ride', hint: 'Carpool or bikepool', Icon: Car },
+                { href: '/stays', label: 'Find a stay', hint: 'Homes and rooms', Icon: House },
+                { href: '/parking', label: 'Book parking', hint: 'Nearby spaces', Icon: CircleParking },
+                { href: '/trip-planner', label: 'Plan a trip', hint: 'Budget and itinerary', Icon: Route },
+              ].map(({href, label, hint, Icon}) => (
+                <Link key={href} href={href}>
+                  <span className="flex items-center justify-between"><Icon size={23}/><ArrowUpRight size={17}/></span>
+                  <strong>{label}</strong>
+                  <small>{hint}</small>
+                </Link>
+              ))}
+            </nav>
           </div>
           <div className="print">
             <HeroGlobe />

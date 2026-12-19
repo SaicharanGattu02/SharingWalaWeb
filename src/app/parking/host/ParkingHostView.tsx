@@ -8,7 +8,6 @@ import { EmptyState, Modal, Skeleton, Tabs, inputClass, useToast } from '@/compo
 import { PageTitle, SignedIn } from '@/components/stays/Gate';
 import { Photo } from '@/components/stays/kit';
 import { ParkingBookingRow, ParkingIcon, VehicleTags } from '@/components/parking/kit';
-import { PushPrompt } from '@/components/stays/PushPrompt';
 import { errorMessage } from '@/lib/sw/api';
 import { inr } from '@/lib/sw/homestay';
 import { parkingApi, type MySlot, type ParkingBooking } from '@/lib/sw/parking';
@@ -79,7 +78,6 @@ function Inner() {
         </Button>
       </PageTitle>
 
-      <PushPrompt role="host" className="mt-6" />
 
       <div className="mt-8 grid grid-cols-3 gap-3">
         {[

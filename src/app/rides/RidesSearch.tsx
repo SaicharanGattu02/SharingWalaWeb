@@ -108,17 +108,13 @@ export function RidesSearch() {
   return (
     <>
       {/* Hero + search */}
-      <section className="relative">
+      <section className="service-search relative">
         <div className="aurora" aria-hidden="true" />
         <div className="container-x relative">
           <div className="max-w-3xl">
             <span className="eyebrow">Carpool &amp; bikepool</span>
-            <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl lg:text-6xl">
-              Going the same way? <span className="text-gradient-gold">Ride together.</span>
-            </h1>
-            <p className="mt-4 max-w-xl text-base text-slate-400 sm:text-lg">
-              Find a seat with verified commuters on your route. Request a seat, the driver confirms, and you only share the fuel cost.
-            </p>
+            <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl lg:text-6xl">Find a shared ride</h1>
+            <p className="mt-3 text-base text-slate-400">Enter your route to see available seats and your share of the fuel cost.</p>
           </div>
 
           <form

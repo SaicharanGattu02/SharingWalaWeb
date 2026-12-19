@@ -1,3 +1,4 @@
+import { ServiceNav } from '@/components/layout/ServiceNav';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -8,5 +9,8 @@ export const metadata: Metadata = {
 };
 
 export default function RidesLayout({ children }: { children: React.ReactNode }) {
-  return <div className="min-h-[70vh] pb-24 pt-24 lg:pt-28">{children}</div>;
+  return <div className="service-page min-h-[70vh] pb-24 pt-20 lg:pt-24" data-service="rides">
+    <ServiceNav service="rides" />
+    {children}
+  </div>;
 }

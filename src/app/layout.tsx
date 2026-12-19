@@ -5,6 +5,7 @@ import { Season } from '@/components/layout/Season';
 import {getFestival} from '@/lib/festivalServer';
 import {activeFestival,palette} from '@/lib/festival';
 import './globals.css';
+import { TravelShortcuts } from '@/components/layout/TravelShortcuts';
 import { Navbar } from '@/components/layout/Navbar';
 import { Splash } from '@/components/layout/Splash';
 import { Footer } from '@/components/layout/Footer';
@@ -13,6 +14,7 @@ import { SITE_CONFIG } from '@/lib/constants';
 
 import './journey.css';
 import './theme.css';
+import './services.css';
 import { Providers } from '@/components/layout/Providers';
 import { MobileTabBar } from '@/components/layout/MobileTabBar';
 
@@ -163,6 +165,7 @@ export default async function RootLayout({
         <Navbar />
         <Season initial={initial} at={at}/>
         <main id="main" className="flex-grow">{children}</main>
+        <TravelShortcuts />
         <Footer />
         <MobileTabBar />
         </Providers>

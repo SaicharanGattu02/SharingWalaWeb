@@ -70,6 +70,13 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return ['ride', 'trip'].map(kind => ({
+      source: '/r/' + kind + '/:id([A-Za-z0-9_-]+)',
+      destination: '/rides/:id',
+      permanent: false,
+    }));
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

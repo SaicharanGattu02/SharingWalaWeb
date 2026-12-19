@@ -42,6 +42,8 @@ export function MessagesShell({ activeId }: { activeId?: string }) {
 }
 
 function Inner({ activeId }: { activeId?: string }) {
+  const [filter, setFilter] = useState('');
+  const [unread, setUnread] = useState(false);
   const [convs, setConvs] = useState<Conversation[] | null>(null);
   const [error, setError] = useState('');
 
@@ -55,15 +57,24 @@ function Inner({ activeId }: { activeId?: string }) {
   useEffect(loadList, [loadList]);
   usePoll(loadList, LIST_POLL_MS, [loadList]);
 
+  const matches = convs?.filter(c => (!unread || c.unreadCount > 0) &&
+    c.title.toLowerCase().includes(filter.trim().toLowerCase()));
   const active = convs?.find((c) => c.id === activeId);
 
   return (
     <div className="container-x max-w-6xl">
-      <div className="grid h-[calc(100dvh-8.5rem)] min-h-[480px] overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-850 lg:h-[calc(100dvh-10rem)] lg:grid-cols-[340px_1fr]">
+      <div className="grid h-[calc(100dvh-8.5rem)] min-h-[320px] overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-850 lg:h-[calc(100dvh-10rem)] lg:grid-cols-[340px_1fr]">
         {/* Conversation list: full width on mobile when no chat is open */}
         <aside className={cn('flex min-h-0 flex-col border-white/[0.08] lg:border-r', activeId ? 'hidden lg:flex' : 'flex')}>
           <div className="border-b border-white/[0.08] px-5 py-4">
             <h1 className="font-display text-xl font-extrabold text-white">Messages</h1>
+            <div className="mt-3 flex items-center gap-2">
+              <input aria-label="Search conversations" type="search" placeholder="Search by name" value={filter}
+                onChange={e => setFilter(e.target.value)}
+                className="min-w-0 flex-1 rounded-xl border border-white/10 bg-ink-950 p-2 text-base text-white" />
+              <button type="button" aria-pressed={unread} onClick={() => setUnread(!unread)}
+                className="rounded-xl border border-white/10 px-3 py-2 text-sm aria-pressed:bg-brand-gold-500 aria-pressed:text-ink-950">Unread</button>
+            </div>
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto p-2">
             {convs === null ? (
@@ -82,7 +93,8 @@ function Inner({ activeId }: { activeId?: string }) {
               </div>
             ) : (
               <ul>
-                {convs.map((c) => (
+                {!matches?.length && <li className="p-4 text-sm text-slate-400">No matching conversations. <button className="underline" onClick={() => { setFilter(''); setUnread(false); }}>Clear filters</button></li>}
+                {matches?.map((c) => (
                   <li key={c.id}>
                     <Link
                       href={`/messages/${encodeURIComponent(c.id)}`}

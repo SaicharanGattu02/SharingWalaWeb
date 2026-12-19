@@ -140,6 +140,22 @@ export function RideDetailsView({ id }: { id: string }) {
               {ride.rideType === 'recurring' && <span className="rounded-full bg-sky-400/10 px-2.5 py-1 text-sky-300">Daily route</span>}
               {ride.isWomenOnly && <span className="rounded-full bg-pink-500/10 px-2.5 py-1 text-pink-300">Women only</span>}
             </div>
+            <div className="mb-4 flex flex-wrap gap-3 text-sm font-bold">
+              <a className="rounded-full bg-brand-gold-500 px-4 py-3 text-ink-950" href={'sharingwala://open/r/ride/' + encodeURIComponent(id)}>Open in app</a>
+              <button type="button" className="rounded-full border border-current px-4 py-3" onClick={async () => {
+                const url = new URL('/r/ride/' + encodeURIComponent(id), window.location.origin).href;
+                try {
+                  if (navigator.share) await navigator.share({ title: 'SharingWala ride', url });
+                  else {
+                    await navigator.clipboard.writeText(url);
+                    toast('Ride link copied.');
+                  }
+                } catch (error) {
+                  if (!(error instanceof DOMException && error.name === 'AbortError')) window.prompt('Copy ride link', url);
+                }
+              }}>Share ride</button>
+              <a className="rounded-full border border-current px-4 py-3" href="/download">Get the app</a>
+            </div>
             <h1 className="sr-only">
               {ride.origin} to {ride.destination}
             </h1>

@@ -83,17 +83,13 @@ export function ParkingSearch() {
 
   return (
     <>
-      <section className="relative">
+      <section className="service-search relative">
         <div className="aurora" aria-hidden="true" />
         <div className="container-x relative">
           <div className="max-w-3xl">
             <span className="eyebrow">Parking</span>
-            <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl lg:text-6xl">
-              Park close, <span className="text-gradient-gold">stress less.</span>
-            </h1>
-            <p className="mt-4 max-w-xl text-base text-slate-400 sm:text-lg">
-              Private parking spaces from verified neighbours, by the hour, week or month. Request a slot and pay the owner directly.
-            </p>
+            <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl lg:text-6xl">Find parking nearby</h1>
+            <p className="mt-3 text-base text-slate-400">Search by location and choose an hourly, weekly or monthly space.</p>
           </div>
 
           <form

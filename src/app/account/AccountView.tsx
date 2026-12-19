@@ -62,7 +62,7 @@ function Inner() {
   const group = 'overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-850 divide-y divide-white/[0.06]';
 
   return (
-    <div className="container-x max-w-2xl space-y-6">
+    <div className="account-panel container-x max-w-2xl space-y-6">
       <div className="flex items-center gap-4 rounded-3xl border border-white/[0.08] bg-ink-850 p-5">
         <Avatar name={user.displayName} url={user.avatarUrl} className="h-16 w-16 text-xl" />
         <div className="min-w-0 flex-1">
@@ -95,7 +95,11 @@ function Inner() {
       <section>
         <h2 className="mb-2 px-1 text-xs font-bold uppercase tracking-wider text-slate-500">Settings</h2>
         <div className="space-y-3 rounded-3xl border border-white/[0.08] bg-ink-850 p-3">
-          <PushToggle className="min-h-[52px] text-[15px]" />
+          <div className="px-3 pt-4">
+            <h2 className="font-bold text-white">Notifications</h2>
+            <p className="mt-1 text-sm text-slate-400">Manage ride, stay, parking and message alerts for this browser. If blocked, allow notifications in site settings.</p>
+          </div>
+          <PushToggle explain className="min-h-[52px] text-[15px]" />
           <ThemeSwitch />
         </div>
       </section>

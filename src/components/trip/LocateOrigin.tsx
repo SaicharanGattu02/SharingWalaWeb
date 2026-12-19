@@ -14,10 +14,12 @@ export function LocateOrigin({ cities, value, onChange }: {
 }) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  const [locatedCity, setLocatedCity] = useState('');
   const request = useRef(0);
   const change = useRef(onChange);
   useEffect(() => { change.current = onChange; }, [onChange]);
   useEffect(() => {
+    if (value !== locatedCity) setMessage('');
     setBusy(false);
     return () => { request.current++; };
   }, [value]);
@@ -35,6 +37,7 @@ export function LocateOrigin({ cities, value, onChange }: {
       setBusy(false);
       const distance = (city: City) => geoDistance([coords.longitude, coords.latitude], [city.lon, city.lat]);
       const nearest = cities.reduce((best, city) => distance(city) < distance(best) ? city : best);
+      setLocatedCity(nearest.id);
       change.current(nearest.id);
       setMessage('Nearest departure: ' + nearest.name + ' (' + Math.round(distance(nearest) * 6371) + ' km away)');
     }, error => {

@@ -78,7 +78,7 @@ export function TripPlannerClient() {
 
   // Keep the URL in sync so any plan can be shared or bookmarked.
   useEffect(() => {
-    const qs = toSearchParams(query, { to: selectedId ?? undefined }).toString();
+    const qs = toSearchParams(query, { origin: query.origin, to: selectedId ?? undefined }).toString();
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   }, [query, selectedId, pathname, router]);
 
@@ -103,9 +103,9 @@ export function TripPlannerClient() {
         if (ctrl.signal.aborted) return;
         setData(result);
         setStatus('ready');
-        // Keep the selection if it is still in the results, otherwise pick the first.
+        // Never silently replace an explicit destination when filters exclude it.
         setSelectedId((id) =>
-          id && result.destinations.some((d) => d.id === id) ? id : result.destinations[0]?.id ?? null
+          id ?? result.destinations[0]?.id ?? null
         );
       })
       .catch((e: unknown) => {
@@ -150,6 +150,12 @@ export function TripPlannerClient() {
   return (
     <div className="planner container-x pb-24 pt-10">
       {/* ---------------- Filters ---------------- */}
+      {status === 'ready' && data && selectedId && !selected && (
+        <p role="status" className="mb-4 rounded-xl border border-amber-500/40 p-4">
+          Your selected destination is unavailable from {data.origin.name} with these filters.
+          Choose another destination or change the filters.
+        </p>
+      )}
       <section aria-label="Trip filters" className="rounded-3xl border border-white/[0.08] bg-ink-850 p-4 shadow-card sm:p-6">
         <LocateOrigin cities={data?.origins || []} value={query.origin} onChange={id => update('origin', id)} />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.6fr]">

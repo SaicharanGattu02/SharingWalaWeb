@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Map as TravelMap, Marker, AttributionControl } from 'maplibre-gl';
 import { LocateFixed, Minus, Plus } from 'lucide-react';
+import { routeBounds } from '@/lib/routeBounds';
 import { geoInterpolate } from 'd3-geo';
 import { useTheme } from '@/lib/sw/theme';
 import Earth, { type Props } from './Earth';
@@ -101,7 +102,10 @@ export default function TravelGlobe(props: Props) {
 
   function recenter(view: TravelMap) {
     if (selected) {
-      view.fitBounds([coords(origin), coords(selected)], { padding: 72, maxZoom: 8, duration: 500 });
+      view.stop();
+      view.fitBounds(routeBounds(coords(origin), coords(selected)), {
+        padding: 72, maxZoom: 8, bearing: 0, pitch: 0, duration: 0,
+      });
     } else {
       view.easeTo({ center: coords(origin), zoom: hero ? previewZoom(view.getContainer()) : 2.5, duration: 450 });
     }

@@ -9,10 +9,16 @@ import Earth, { type Props } from './Earth';
 
 type Place = { name: string; lon: number; lat: number };
 const home = { name: 'Hyderabad', lon: 78.49, lat: 17.39 };
+function globeZoom(el: HTMLElement) {
+  const diameter = Math.min(el.clientHeight, el.clientWidth) * 1.05;
+  return Math.max(0, Math.log2(diameter * Math.PI / 512));
+}
+
 const coords = (place: Place): [number, number] => [place.lon, place.lat];
 
 export default function TravelGlobe(props: Props) {
   const { resolved } = useTheme();
+  const hero = Boolean(props.hero);
   const host = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<TravelMap>();
   const [failed, setFailed] = useState(false);
@@ -26,8 +32,8 @@ export default function TravelGlobe(props: Props) {
     try {
       view = new TravelMap({
         container: host.current,
-        style: 'https://tiles.openfreemap.org/styles/' + (resolved === 'dark' ? 'dark' : 'liberty'),
-        center: [79, 22], zoom: 1.6, minZoom: 0, maxZoom: 16,
+        style: 'https://tiles.openfreemap.org/styles/' + (resolved === 'dark' ? 'dark' : hero ? 'positron' : 'liberty'),
+        center: hero ? [48, 18] : [79, 22], zoom: hero ? globeZoom(host.current) : 1.6, minZoom: 0, maxZoom: 16,
         attributionControl: false, scrollZoom: false, renderWorldCopies: false,
       });
     } catch {
@@ -36,7 +42,13 @@ export default function TravelGlobe(props: Props) {
     }
     view.addControl(new AttributionControl({ compact: true }), 'bottom-right');
     const timeout = window.setTimeout(() => setFailed(true), 15000);
-    const observer = new ResizeObserver(() => view.resize());
+    let interacted = false;
+    view.on('dragstart', () => { interacted = true; });
+    view.on('zoomstart', e => { if (e.originalEvent) interacted = true; });
+    const observer = new ResizeObserver(() => {
+      view.resize();
+      if (hero && !interacted) view.setZoom(globeZoom(view.getContainer()));
+    });
     observer.observe(host.current);
     view.on('error', () => {
       if (!view.getStyle()?.version) setFailed(true);
@@ -46,20 +58,28 @@ export default function TravelGlobe(props: Props) {
       const dark = resolved === 'dark';
       view.setSky({
         'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.85, 5, 0.4, 7, 0],
-        'sky-color': dark ? '#0a1c2b' : '#d6f1fa',
+        'sky-color': hero ? (dark ? '#0c2029' : '#edf3f7') : dark ? '#0a1c2b' : '#d6f1fa',
         'horizon-color': dark ? '#71c9e2' : '#ffffff',
         'sky-horizon-blend': 0.4,
       });
       for (const layer of view.getStyle().layers) {
+        if (hero && layer.type === 'fill' && layer['source-layer'] === 'water') {
+          view.setPaintProperty(layer.id, 'fill-color', dark ? '#112f43' : '#b8cbd1');
+        }
         if (layer.type === 'symbol' && layer.layout?.['text-field']) {
+          if (hero) {
+            view.setLayoutProperty(layer.id, 'text-size', ['interpolate', ['linear'], ['zoom'], 0, 9, 2, 11, 6, 14]);
+          }
           view.setPaintProperty(layer.id, 'text-color', dark ? '#edf6ff' : '#1e3543');
           view.setPaintProperty(layer.id, 'text-halo-color', dark ? '#112332' : '#ffffff');
           view.setPaintProperty(layer.id, 'text-halo-width', 1);
         }
       }
       view.addSource('india', { type: 'geojson', data: '/india-border.geojson' });
+      if (hero) view.addLayer({ id: 'india-highlight', type: 'fill', source: 'india',
+        paint: { 'fill-color': '#ffb338', 'fill-opacity': dark ? 0.23 : 0.17 } });
       view.addLayer({ id: 'india-line', type: 'line', source: 'india',
-        paint: { 'line-color': resolved === 'dark' ? '#ffc107' : '#bc7000', 'line-width': 1.5 } });
+        paint: { 'line-color': resolved === 'dark' ? '#ffc107' : '#e48417', 'line-width': 1.5 } });
     });
     view.once('load', () => {
       clearTimeout(timeout);
@@ -71,18 +91,18 @@ export default function TravelGlobe(props: Props) {
       view.remove();
       setMap(undefined);
     };
-  }, [resolved, failed]);
+  }, [resolved, failed, hero]);
 
   function recenter(view: TravelMap) {
     if (selected) {
       view.fitBounds([coords(origin), coords(selected)], { padding: 72, maxZoom: 8, duration: 500 });
     } else {
-      view.easeTo({ center: props.hero ? [79, 22] : coords(origin), zoom: props.hero ? 1.6 : 2.5, duration: 450 });
+      view.easeTo({ center: hero ? [48, 18] : coords(origin), zoom: hero ? globeZoom(view.getContainer()) : 2.5, duration: 450 });
     }
   }
 
   useEffect(() => {
-    if (!map) return;
+    if (!map || hero) return;
     let removed = false;
     const markRemoved = () => { removed = true; };
     map.on("remove", markRemoved);
@@ -120,7 +140,7 @@ export default function TravelGlobe(props: Props) {
         map.removeSource('connections');
       }
     };
-  }, [map, origin, destinations, selected, focusKey]);
+  }, [map, origin, destinations, selected, focusKey, hero]);
 
   if (failed) return <Earth {...props} />;
   return (

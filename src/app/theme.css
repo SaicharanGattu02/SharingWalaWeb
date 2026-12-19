@@ -142,7 +142,7 @@ html.light .palette-button {color:#944f00;background:#fff5d8;border-color:#e4c67
 html .palette-button svg {width:21px;height:21px;stroke-width:2.2}
 html .palette-button:hover {color:#0a2229;background:#ffcf69}
 html .departure .hero-earth {background:#0e2531;box-shadow:0 14px 32px -20px #05192077;border-color:#607b854d}
-html.light .departure .hero-earth {background:#e5f3fa;border-color:#bccfd5;color:#123341}
+html.light .departure .hero-earth {color:#123341}
 .hero-earth[data-view="globe"]::before {display:none}
 .travel-map,.travel-map-host {position:absolute;inset:0}
 .travel-map {overflow:hidden;background:radial-gradient(ellipse,#255271,#0a1c2b)}
@@ -166,3 +166,53 @@ html .hero-earth .map-plan {right:14px;top:14px;bottom:auto}
 .travel-map .maplibregl-ctrl-attrib.maplibregl-compact {background:#ffffffed}
 html .hero-earth .earth-stage + .map-plan {right:12px}
 @media(max-width:960px){html .hero-earth .map-plan {padding-inline:10px;right:12px}}
+
+/* A freestanding globe shares the hero surface with the booking controls. */
+html .home-story .departure {background:#0c2029;padding-top:96px}
+html.light .home-story .departure {background:#edf3f7}
+html .departure .hero-earth,html .departure .hero-earth .travel-map {
+  background:transparent;border:0;box-shadow:none;border-radius:0;
+}
+html .departure .hero-earth {height:clamp(380px,39vw,570px)}
+.hero-earth .travel-map-host {inset:0 0 22px}
+.hero-earth .maplibregl-ctrl-bottom-right {bottom:-22px;right:0}
+.hero-earth .maplibregl-canvas {mask-image:radial-gradient(ellipse closest-side,#000 93%,transparent 100%)}
+.hero-earth .travel-map {overflow:visible}
+.hero-earth .maplibregl-map {overflow:visible}
+.hero-earth .maplibregl-canvas-container {overflow:hidden;height:100%}
+.scene-switch,.hero-earth .map-actions {
+  position:absolute;z-index:3;background:rgb(var(--ink900));color:inherit;
+  border:1px solid #849dac45;box-shadow:0 4px 18px #0018200c;border-radius:24px
+}
+html.light .scene-switch,html.light .hero-earth .map-actions {background:white;color:#123644}
+.scene-switch {display:grid;place-items:center;right:1px;top:5px;width:38px;height:38px}
+.hero-earth .map-actions {display:grid;bottom:32px;left:0;padding:1px}
+.hero-earth .map-actions button {width:36px;height:36px}
+.departure .plan-start {margin:18px 0 12px;padding:0}
+.departure .trip-dock {box-shadow:0 6px 20px #0e354012;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:8px;border-radius:20px}
+.departure .trip-dock label {min-width:0;border:0;padding:6px 10px}
+.departure .trip-dock button {grid-column:1/-1;width:100%;height:44px;border-radius:13px}
+.departure .service-grid {margin-top:12px;gap:8px}
+.departure .service-grid a {display:flex;align-items:center;gap:10px;padding:13px 12px;border-radius:14px}
+.departure .service-grid strong {font-size:15px;margin:0}
+.departure .service-grid small,.departure .service-grid a svg:last-child {display:none}
+.departure .service-grid a svg {width:19px;height:19px}
+.departure .service-grid a:first-child {background:color-mix(in srgb,currentColor 5%,transparent);color:inherit}
+html.light .departure .service-grid a:first-child {background:#ffffffda}
+@media(max-width:760px){
+  html .home-story .departure {padding-top:69px}
+  .departure .poster .print {order:-1;display:block;width:100%;max-width:460px;margin:0}
+  html .departure .hero-earth {height:clamp(207px,33svh,300px)}
+  .departure .poster {gap:10px}
+  .departure .intro .eyebrow {display:none}
+  .departure .intro h1 {font-size:clamp(32px,9vw,42px);margin:0 0 6px}
+  .departure .intro h1 + p {margin:0 auto;line-height:1.35;font-size:14px;max-width:28em}
+  .departure .plan-start {margin-top:12px;text-align:left}
+  .departure .trip-dock {padding:7px;gap:4px}
+  .departure .trip-dock label {padding:4px 6px}
+  .departure .trip-dock select {max-width:100%}
+  .departure .service-grid a {gap:7px;padding:12px 9px}
+  .departure .service-grid strong {font-size:14px}
+  .hero-earth .map-actions {bottom:27px}
+  .hero-earth .maplibregl-ctrl-attrib {margin:0}
+}

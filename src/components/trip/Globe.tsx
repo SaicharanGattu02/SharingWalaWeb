@@ -1,5 +1,5 @@
 "use client";
-import { Globe2, TrainFront, ArrowDown } from "lucide-react";
+import { Globe2, TrainFront } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { Landscape } from "../home/Landscape";
@@ -13,16 +13,11 @@ export function HeroGlobe() {
   const [rail, setRail] = useState(false);
   return (
     <div className="hero-earth" data-view={rail ? "rail" : "globe"}>
-      <div className="map-switch" role="group" aria-label="Travel illustration">
-        <button type="button" aria-pressed={!rail} onClick={() => setRail(false)}>
-          <Globe2 size={15} /> Globe
-        </button>
-        <button type="button" aria-pressed={rail} onClick={() => setRail(true)}>
-          <TrainFront size={15} /> Train
-        </button>
-      </div>
+      <button type="button" className="scene-switch" onClick={() => setRail(!rail)}
+        aria-label={rail ? 'Show globe' : 'Show train illustration'} title={rail ? 'Show globe' : 'Show train illustration'}>
+        {rail ? <Globe2 size={18} /> : <TrainFront size={18} />}
+      </button>
       {rail ? <Landscape /> : <Globe hero />}
-      <a href="#plan" className="map-plan">Plan a trip <ArrowDown size={15} /></a>
     </div>
   );
 }

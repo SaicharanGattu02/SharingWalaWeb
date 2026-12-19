@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { ArrowUpRight, ArrowLeft, ArrowRight } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { formatINR } from '@/lib/utils';
 import type { PlannerResult } from '@/lib/tripPlanner';
 
@@ -94,18 +94,8 @@ function Postcard({ vibe, name }: { vibe: string; name: string }) {
   );
 }
 
-export function DestinationGallery() {
-  const [data, setData] = useState<Summary | null>(null);
+export function DestinationGallery({ data }: { data: Omit<Summary, 'origins'> | null }) {
   const [page, setPage] = useState(0);
-  useEffect(() => {
-    const ctrl = new AbortController();
-    fetch('/api/trip-planner?summary=1', { signal: ctrl.signal })
-      .then(async (res) => {
-        if (res.ok) setData(await res.json());
-      })
-      .catch(() => {});
-    return () => ctrl.abort();
-  }, []);
   if (!data?.destinations.length) return null;
   const pages = Math.ceil(data.destinations.length / 3);
   return (

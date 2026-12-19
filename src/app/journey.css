@@ -994,7 +994,7 @@ select option {
   .departure .poster {gap:18px}
 }
 @media(max-width:600px){
-  .departure .poster .print {display:none}
+
   .departure .intro h1 {font-size:clamp(38px,10vw,56px)}
   .service-grid {gap:9px;margin-top:16px}
 }

@@ -14,6 +14,7 @@ export function HomeHero() {
             <p className="eyebrow">SharingWala &nbsp; / &nbsp; India</p>
             <h1 id="hero-title">Where to <em>next?</em></h1>
             <p>Share a commute, book a place to stay or plan your whole trip.</p>
+            <TripStart />
             <nav aria-label="Travel services" className="service-grid">
               {[
                 { href: '/rides', label: 'Find a ride', hint: 'Carpool or bikepool', Icon: Car },
@@ -33,7 +34,7 @@ export function HomeHero() {
             <HeroGlobe />
           </div>
         </div>
-        <TripStart />
+
       </div>
     </section>
   );

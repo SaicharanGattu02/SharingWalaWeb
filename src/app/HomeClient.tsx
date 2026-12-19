@@ -1,3 +1,4 @@
+import { gallerySummary } from '@/lib/publicPlanner';
 import {DestinationGallery} from '@/components/trip/DestinationGallery';
 import React from 'react';
 import type { PublicStats } from '@/lib/api';
@@ -19,12 +20,12 @@ import { FinalCta } from '@/components/home/FinalCta';
  * safety → why it beats the alternatives → real savings → questions → download.
  * Interactive parts are small client components under components/home.
  */
-export function HomeClient({ stats, faqs }: { stats: PublicStats | null; faqs: HomeFaqItem[] }) {
+export async function HomeClient({ stats, faqs }: { stats: PublicStats | null; faqs: HomeFaqItem[] }) {
   return (
     <div className="home-story relative overflow-hidden bg-ink-950 text-slate-100">
       <HomeHero />
       <StatsStrip stats={stats} />
-      <DestinationGallery />
+      <DestinationGallery data={await gallerySummary()} />
       <RideModes />
       <HowItWorksSteps />
       <SafetyBento />

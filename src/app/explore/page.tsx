@@ -1,3 +1,4 @@
+import { gallerySummary } from '@/lib/publicPlanner';
 import {DestinationGallery} from '@/components/trip/DestinationGallery';
 import React from 'react';
 import type { Metadata } from 'next';
@@ -113,7 +114,7 @@ export default async function ExplorePage() {
           Browse ideas
         </Button>
       </PageHeader>
-      <DestinationGallery/>
+      <DestinationGallery data={await gallerySummary()} />
 
       {hasLiveStats(stats) && (
         <section className="container-x pt-14">

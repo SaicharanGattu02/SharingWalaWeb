@@ -4,6 +4,7 @@ import '@fontsource-variable/plus-jakarta-sans';
 import { Season } from '@/components/layout/Season';
 import {getFestival} from '@/lib/festivalServer';
 import {activeFestival,palette} from '@/lib/festival';
+import 'maplibre-gl/dist/maplibre-gl.css';
 import './globals.css';
 import { TravelShortcuts } from '@/components/layout/TravelShortcuts';
 import { Navbar } from '@/components/layout/Navbar';

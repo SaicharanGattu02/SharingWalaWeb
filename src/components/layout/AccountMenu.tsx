@@ -17,9 +17,10 @@ function initials(name?: string | null) {
 }
 
 export function Avatar({ name, url, className }: { name?: string | null; url?: string | null; className?: string }) {
-  return url ? (
+  const [broken, setBroken] = useState<string | null>(null);
+  return url && url !== broken ? (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={url} alt="" className={cn('rounded-full object-cover', className)} />
+    <img src={url} onError={() => setBroken(url)} alt="" className={cn('rounded-full object-cover', className)} />
   ) : (
     <span className={cn('grid place-items-center rounded-full bg-brand-gold-500 font-bold uppercase text-ink-950', className)}>
       {initials(name)}

@@ -5,20 +5,20 @@ import { Monitor, Moon, Sun } from 'lucide-react';
 import { useTheme, type ThemeChoice } from '@/lib/sw/theme';
 import { cn } from '@/lib/utils';
 
-/** Compact icon button: cycles dark → light → system. */
+/** Show the active palette. System preference is available in settings. */
 export function ThemeToggle({ className }: { className?: string }) {
-  const { choice, resolved, setChoice } = useTheme();
-  const next: Record<ThemeChoice, ThemeChoice> = { dark: 'light', light: 'system', system: resolved === 'dark' ? 'light' : 'dark' };
-  const label = choice === 'system' ? `Theme: system (${resolved})` : `Theme: ${choice}`;
-  const Icon = choice === 'system' ? Monitor : resolved === 'light' ? Sun : Moon;
+  const { resolved, setChoice } = useTheme();
+  const light = resolved === 'light';
+  const label = light ? 'Switch to dark mode' : 'Switch to light mode';
+  const Icon = light ? Sun : Moon;
   return (
     <button
       type="button"
-      onClick={() => setChoice(next[choice])}
-      aria-label={`${label}. Change theme`}
+      onClick={() => setChoice(light ? 'dark' : 'light')}
+      aria-label={label}
       title={label}
       className={cn(
-        'relative grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-slate-300 transition-colors hover:bg-white/[0.08] hover:text-white',
+        'palette-button relative grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-slate-300 transition-colors hover:bg-white/[0.08] hover:text-white',
         className
       )}
     >

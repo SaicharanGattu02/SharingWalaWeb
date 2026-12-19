@@ -32,10 +32,11 @@ const firebaseOrigins = [
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${isDev ? " 'unsafe-eval'" : ''}`,
+  "worker-src 'self' blob:",
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: https://tile.openstreetmap.org https://api.sharingwala.com https://images.unsplash.com ${apiOrigin} ${firebaseOrigins}`,
   "font-src 'self' data:",
-  `connect-src 'self' ${apiOrigin} ${firebaseOrigins}${isDev ? ' ws: wss:' : ''}`,
+  `connect-src 'self' https://tiles.openfreemap.org ${apiOrigin} ${firebaseOrigins}${isDev ? ' ws: wss:' : ''}`,
   'frame-src https://www.openstreetmap.org',
   "frame-ancestors 'none'",
   "base-uri 'self'",

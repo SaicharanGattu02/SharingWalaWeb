@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, MapPinned, House, CircleParking, Car, Route } from 'lucide-react';
+import { ArrowUpRight, House, CircleParking, Car, Route } from 'lucide-react';
 import { HeroGlobe } from '../trip/Globe';
 import { PushPrompt } from '@/components/stays/PushPrompt';
 import { TripStart } from './TripStart';
@@ -31,9 +31,6 @@ export function HomeHero() {
           </div>
           <div className="print">
             <HeroGlobe />
-            <a href="#plan" className="stamp">
-              <MapPinned size={18} /> Plan your escape <span>↓</span>
-            </a>
           </div>
         </div>
         <TripStart />

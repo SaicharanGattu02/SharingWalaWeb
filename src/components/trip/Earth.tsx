@@ -12,7 +12,8 @@ const land = feature(world, world.objects.land);
 const borders = mesh(world, world.objects.countries, (a, b) => a !== b);
 const grid = geoGraticule10();
 type Point = [number, number];
-type Props = {
+export type Props = {
+  hero?: boolean;
   origin?: PlannerResult["origin"];
   destinations?: Destination[];
   selected?: Destination | null;
@@ -42,7 +43,7 @@ export default function Earth(props: Props) {
       visible = false,
       frame = 0,
       last = 0,
-      spin = !reduced.matches && !latest.current.origin;
+      spin = !reduced.matches && !latest.current.origin && !latest.current.hero;
     let target: number[] | null = null;
     let hits: { id: string; x: number; y: number }[] = [];
     const fingers = new Map<number, Point>();
@@ -52,7 +53,7 @@ export default function Earth(props: Props) {
       const { origin, selected, destinations } = latest.current;
       const x = w / 2,
         y = h / 2;
-      r = Math.min(w, h) * 0.445 * zoom;
+      r = Math.min(w, h) * (latest.current.hero ? 0.47 : 0.445) * zoom;
       if (!r) return;
       projection.translate([x, y]).scale(r).rotate([-lon, -lat]);
       ctx.clearRect(0, 0, w, h);
@@ -149,6 +150,18 @@ export default function Earth(props: Props) {
       }
       const a = project(start);
       if (a) {
+        if (latest.current.hero && !spin && !target && a[0] > 50 && a[0] < w - 50 && a[1] > 48 && a[1] < h) {
+          ctx.save();
+          ctx.font = "bold 12px system-ui";
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#ffcf68";
+          ctx.beginPath();
+          ctx.roundRect(a[0] - 45, a[1] - 42, 90, 25, 12);
+          ctx.fill();
+          ctx.fillStyle = "#102634";
+          ctx.fillText("Hyderabad", a[0], a[1] - 25);
+          ctx.restore();
+        }
         disc(...a, 7, "white");
         disc(...a, 4, "#133551");
       }

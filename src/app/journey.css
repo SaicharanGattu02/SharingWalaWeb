@@ -959,15 +959,15 @@ select option {
 .earth-stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse,#227b8636,transparent 69%)}
 .earth-stage canvas{width:100%;height:100%;touch-action:none;cursor:grab;display:block}
 .earth-stage canvas:active{cursor:grabbing}
-.earth-tools,.earth-view{position:absolute;z-index:401;border:1px solid #ffffff30;border-radius:22px;background:#071d29e8;color:white;box-shadow:0 6px 25px #00122040}
+.earth-tools{position:absolute;z-index:401;border:1px solid #ffffff30;border-radius:22px;background:#071d29e8;color:white;box-shadow:0 6px 25px #00122040}
 .earth-tools{right:10px;top:50%;transform:translateY(-50%);display:grid}
 .earth-tools button{display:grid;place-items:center;width:40px;height:40px;border-radius:50%}
-.earth-view{top:12px;left:12px;font-size:13px;font-weight:650;padding:9px 14px}
-.earth-tools button:hover,.earth-view:hover{background:var(--accent);color:#071d29}
+
+.earth-tools button:hover{background:var(--accent);color:#071d29}
 .hero-earth .earth-stage{background:none}
 .poster .print{align-self:center}
-.poster .stamp{bottom:1%;right:2%}
-@media(max-width:760px){.poster .print{order:-1;width:min(100%,390px)}.hero-earth{aspect-ratio:1.2}.poster .stamp{font-size:12px}.earth-view{top:5px;left:5px}.earth-tools{right:3px}}
+
+@media(max-width:760px){.poster .print{order:-1;width:min(100%,390px)}.hero-earth{aspect-ratio:1.2}.earth-tools{right:3px}}
 
 .service-grid {
   display:grid;
@@ -999,3 +999,78 @@ select option {
   .service-grid {gap:9px;margin-top:16px}
 }
 #main :where(a,button,input,select,textarea):focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+
+/* Keep the homepage illustration independent of the planner's full-size globe. */
+.departure .hero-earth {
+  isolation:isolate;
+  overflow:hidden;
+  aspect-ratio:auto;
+  height:clamp(400px,34vw,510px);
+  border-radius:28px;
+  color:#f3ffff;
+  background:
+    radial-gradient(circle at 52% 49%,#155765 0%,transparent 66%),
+    radial-gradient(#9ddbd437 .8px,transparent 1px) 0 0/19px 19px,
+    linear-gradient(140deg,#113a45,#061725 78%);
+  border:1px solid #82d9d538;
+  box-shadow:0 18px 42px -22px #002c3980;
+}
+.hero-earth[data-view="globe"]::before {
+  content:"";
+  position:absolute;
+  width:85%;
+  aspect-ratio:1;
+  left:50%;
+  top:48%;
+  transform:translate(-50%,-50%);
+  border:1px solid #97e7ec22;
+  border-radius:50%;
+  box-shadow:0 0 0 40px #83fffd06,0 0 0 85px #83fffd05;
+  pointer-events:none;
+}
+.hero-earth .landscape {height:100%;object-fit:cover}
+.hero-earth .earth-stage {overflow:visible;inset:34px 0 53px}
+.hero-earth .earth-tools,.map-switch,.map-plan {
+  display:flex;
+  position:absolute;
+  z-index:2;
+  align-items:center;
+  border:1px solid #ffffff30;
+  background:#081d29ec;
+  padding:3px;
+  border-radius:30px;
+  color:#f6fcff;
+  font-size:13px;
+  font-weight:700;
+}
+.hero-earth .earth-tools {left:16px;bottom:-39px;right:auto;top:auto;transform:none}
+.hero-earth .earth-tools button {height:36px;width:39px}
+.map-switch {left:16px;top:14px}
+.map-switch button,.map-plan {display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:24px}
+.map-switch button[aria-pressed="true"] {background:#e2f7f3;color:#0c303a}
+.map-plan {right:16px;bottom:15px;padding:11px 16px;color:#ffd376}
+.map-plan:hover,.map-switch button:hover {background:#ffce69;color:#08202b}
+.hero-earth canvas:focus-visible {outline:2px solid #ffce69;outline-offset:-4px}
+@media(min-width:761px) {
+  .home-story .departure {padding-top:clamp(104px,8vw,128px);background:radial-gradient(ellipse at 80% 32%,color-mix(in srgb,var(--brand) 16%,transparent),transparent 60%)}
+  .departure .poster {grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,60px)}
+  .departure .poster .print {width:100%;margin:0;align-self:center;transform:none}
+  .departure .intro {padding:0}
+  .departure .intro h1 {font-size:clamp(43px,5.1vw,76px);line-height:1.08;margin:14px 0 15px;letter-spacing:-.05em}
+  .departure .intro h1 em {display:inline;font-size:1.02em}
+  .departure .intro h1 + p {font-size:clamp(16px,1.25vw,19px);line-height:1.45;max-width:25em}
+  .departure .service-grid {margin-top:22px}
+  .departure .service-grid a {padding:clamp(13px,1.15vw,18px);border-radius:17px}
+  .departure .service-grid strong {margin-top:8px;font-size:clamp(16px,1.35vw,20px)}
+  .departure .service-grid a:hover {border-color:var(--accent);box-shadow:0 6px 18px #062f3915}
+  html.light .departure .service-grid a:not(:first-child) {background:#ffffffda}
+  .departure .plan-start {margin-top:32px;scroll-margin-top:90px}
+}
+@media(min-width:601px) and (max-width:760px) {
+  .departure .poster .print {width:100%;max-width:520px;margin:0}
+}
+@media(min-width:761px) and (max-width:960px) {
+  .hero-earth .earth-tools button {width:34px}
+  .hero-earth .earth-tools {left:9px}
+  .map-plan {right:9px}
+}

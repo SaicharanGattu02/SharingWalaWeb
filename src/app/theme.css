@@ -1,0 +1,134 @@
+/* ==========================================================================
+   Light / dark theme layer
+   The site was designed dark-first with literal classes (text-white,
+   border-white/10, text-slate-400 …). Rather than rewrite ~600 class names,
+   light mode remaps those tokens here. Anything that must stay light-on-dark
+   in both themes (photo overlays, dark bands) gets the `on-dark` class.
+   ========================================================================== */
+
+/* Dark mode contrast: journey.css already lifts text-slate-500; lift 400 a touch too. */
+html.dark .text-slate-400 { color: #a7b5c4; }
+
+/* ---- Light palette (beats the inline festival palette on <html>) ---- */
+html.light {
+  --ink950: 247 249 248 !important;
+  --ink900: 238 243 242 !important;
+  --ink850: 255 255 255 !important;
+  --ink800: 243 246 246 !important;
+  --ink700: 228 235 234 !important;
+  --ink600: 203 213 212 !important;
+  --light: 180 111 9 !important;
+  --foreground: #0f1f24;
+  color-scheme: light;
+}
+html.dark { color-scheme: dark; }
+
+html.light body { color: #0f1f24; }
+html.light ::selection { color: #0f1f24; }
+
+/* Text: the dark-first light greys become readable dark greys. */
+html.light :where(:not(.on-dark, .on-dark *)).text-white,
+html.light :where(:not(.on-dark, .on-dark *)).text-slate-50,
+html.light :where(:not(.on-dark, .on-dark *)).text-slate-100 { color: #0f1f24; }
+html.light :where(:not(.on-dark, .on-dark *)).text-slate-200 { color: #1e2f35; }
+html.light :where(:not(.on-dark, .on-dark *)).text-slate-300 { color: #33454c; }
+html.light :where(:not(.on-dark, .on-dark *)).text-slate-400 { color: #4a5c63; }
+html.light :where(:not(.on-dark, .on-dark *)).text-slate-500 { color: #5f6f76; }
+html.light :where(:not(.on-dark, .on-dark *)).hover\:text-white:hover,
+html.light :where(:not(.on-dark, .on-dark *)).group:hover .group-hover\:text-white { color: #0b181c; }
+html.light .placeholder\:text-slate-500::placeholder { color: #7b8a90; }
+/* Dark text on the amber buttons must stay dark. */
+html.light .text-ink-950 { color: #0b1f24; }
+
+/* Hairlines and translucent fills flip from white to ink. */
+html.light :where(:not(.on-dark, .on-dark *))[class*=' border-white/'],
+html.light :where(:not(.on-dark, .on-dark *))[class^='border-white/'],
+html.light :where(:not(.on-dark, .on-dark *)).border-white { border-color: rgb(15 31 36 / 0.11); }
+html.light :where(:not(.on-dark, .on-dark *))[class*='hover:border-white/']:hover { border-color: rgb(15 31 36 / 0.22); }
+html.light :where(:not(.on-dark, .on-dark *))[class*=' divide-white/'] > * + * { border-color: rgb(15 31 36 / 0.09); }
+html.light :where(:not(.on-dark, .on-dark *))[class*=' bg-white/'],
+html.light :where(:not(.on-dark, .on-dark *))[class^='bg-white/'] { background-color: rgb(15 31 36 / 0.04); }
+html.light :where(:not(.on-dark, .on-dark *))[class*='hover:bg-white/']:hover { background-color: rgb(15 31 36 / 0.07); }
+html.light .bg-slate-950 { background-color: rgb(var(--ink900)); }
+
+/* Cards get a soft shadow instead of relying on a dark background. */
+html.light .bg-ink-850,
+html.light .glass-card-elevated,
+html.light .glass-card-emerald { box-shadow: 0 1px 2px rgb(15 31 36 / 0.05), 0 12px 32px -20px rgb(15 31 36 / 0.18); }
+
+/* Utilities from globals.css that hard-code white-on-dark. */
+html.light .bg-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgb(15 31 36 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(15 31 36 / 0.04) 1px, transparent 1px);
+}
+html.light .bg-dot-matrix { background-image: radial-gradient(rgb(15 31 36 / 0.08) 1px, transparent 1px); }
+html.light .hairline { background: linear-gradient(90deg, transparent, rgb(15 31 36 / 0.12), transparent); }
+html.light .glass-panel { background: rgb(255 255 255 / 0.8); border-color: rgb(15 31 36 / 0.08); }
+html.light .glass-card-elevated,
+html.light .glass-card-emerald { border-color: rgb(15 31 36 / 0.08); }
+html.light .text-gradient-white {
+  background: linear-gradient(180deg, #0f1f24 30%, #4a5c63 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+html.light .skeleton { background: linear-gradient(90deg, rgb(15 31 36 / 0.05) 25%, rgb(15 31 36 / 0.09) 37%, rgb(15 31 36 / 0.05) 63%); background-size: 400% 100%; }
+html.light .spotlight::before { background: radial-gradient(360px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgb(var(--sun) / 0.08), transparent 50%); }
+html.light .trip-tiles { filter: none; }
+html.light .trip-map .leaflet-control-zoom a,
+html.light .trip-map .leaflet-tooltip { color: #0f1f24; }
+html.light .brand-loader__tile { border-color: rgb(15 31 36 / 0.08); box-shadow: 0 18px 40px -18px rgb(15 31 36 / 0.25); }
+html.light .brand-loader__track { stroke: rgb(15 31 36 / 0.1); }
+
+/* Smooth switch between themes (not on first paint). */
+html.theme-anim,
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), color 0.2s var(--ease) !important;
+}
+
+/* Status colours: the -300/-400 tints are made for dark backgrounds. */
+html.light :where(:not(.on-dark, .on-dark *)):is(.text-emerald-300, .text-emerald-400) { color: #047857; }
+html.light :where(:not(.on-dark, .on-dark *)):is(.text-rose-300, .text-rose-400) { color: #be123c; }
+html.light :where(:not(.on-dark, .on-dark *)):is(.text-amber-300, .text-amber-400) { color: #b45309; }
+html.light :where(:not(.on-dark, .on-dark *)):is(.text-sky-300, .text-sky-400) { color: #0369a1; }
+html.light :where(:not(.on-dark, .on-dark *)).text-slate-600 { color: #94a3b8; }
+html.light .fill-amber-400 { fill: #f59e0b; }
+html.light .text-amber-400.fill-amber-400 { color: #f59e0b; }
+html.light .bg-ink-950\/95 { background-color: rgb(var(--ink950) / 0.95); }
+
+/* journey.css accents tuned for light backgrounds */
+html.light [data-planner='true'],
+html.light .mobile-planner { color: #b46f09 !important; }
+html.light .topbar { border-color: rgb(15 31 36 / 0.07); }
+html.light .intro h1,
+html.light .gallery-top h2 { color: #0f1f24; }
+html.light :is(.intro h1 + p, .inner-mast p:not(.eyebrow), .budget-studio p, .trip-card p) { color: #4a5c63; }
+html.light :is(.modes, .trip-dock label span, .quick small, .expense-grid label, .day-editor label, .estimate small, .trip-card small) { color: #5f6f76; }
+html.light :is(.trip-dock select, select option, .expense-grid :is(input, select), .day-editor textarea) { color: #0f1f24; }
+html.light .expense-grid input::placeholder { color: #7b8a90; }
+html.light :is(.stamp, .trip-dock, .planner [aria-label='Trip filters'], .budget-studio, .deck-control button, .expense-grid :is(input, select), .day-editor textarea) { border-color: rgb(15 31 36 / 0.12); }
+html.light .trip-dock label + label { border-left-color: rgb(15 31 36 / 0.1); }
+html.light .estimate { border-color: rgb(15 31 36 / 0.1); }
+html.light :is(.studio-buttons :is(a, button), .day-editor summary, .day-editor button):hover { background: rgb(15 31 36 / 0.06); color: #0f1f24; }
+html.light .text-gradient-gold { filter: saturate(1.2) brightness(0.85); }
+html.light .intro h1 em { color: #e3a019; }
+
+/* Alternate section bands (bg-slate-950/40) become a soft tint instead of grey. */
+html.light .bg-slate-950\/40 { background-color: rgb(var(--ink900) / 0.7); }
+
+/* Shared .field inputs (contact form, trip planner) */
+html.light .field { color: #0f1f24; border-color: rgb(15 31 36 / 0.12); }
+html.light .field:hover { border-color: rgb(15 31 36 / 0.22); }
+html.light .field::placeholder { color: #7b8a90; }
+html.light .field option { color: #0f1f24; background: #fff; }
+
+/* Hard-coded near-black card gradients */
+html.light .from-brand-dark-card { --tw-gradient-from: rgb(255 255 255) var(--tw-gradient-from-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+html.light .to-\[\#0B0F17\] { --tw-gradient-to: rgb(var(--ink900)) var(--tw-gradient-to-position) !important; }
+html.light .bg-brand-dark-card { background-color: #fff; }
+
+/* Legal pages: prose strong text and info boxes */
+html.light .\[\&_strong\]\:text-slate-100 strong { color: #0f1f24; }
+html.light .border-brand-dark-border { border-color: rgb(15 31 36 / 0.11); }

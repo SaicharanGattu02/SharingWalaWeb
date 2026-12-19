@@ -5,12 +5,23 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
-import { LifeBuoy, Mail, Menu, Smartphone, X } from 'lucide-react';
-import { NAV_LINKS, SITE_CONFIG } from '@/lib/constants';
+import { Car, ChevronDown, CircleParking, Home as HomeIcon, LifeBuoy, Mail, Map, Menu, Smartphone, X } from 'lucide-react';
+import { NAV_MORE, NAV_PRIMARY, SITE_CONFIG } from '@/lib/constants';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
+import { ThemeSwitch, ThemeToggle } from '@/components/layout/ThemeToggle';
+import { AccountMenu, MobileAccount } from '@/components/layout/AccountMenu';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  '/rides': Car,
+  '/stays': HomeIcon,
+  '/parking': CircleParking,
+  '/trip-planner': Map,
+};
+// Desktop bar: the services, then How it works; everything else sits under More.
+const DESKTOP = [...NAV_PRIMARY, NAV_MORE[0]];
+const MORE = NAV_MORE.slice(1);
 
 function isActive(pathname: string, href: string) {
   return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
@@ -22,6 +33,8 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
+  const [more, setMore] = useState(false);
+  const moreRef = useRef<HTMLLIElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -44,8 +57,23 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close the menu whenever the page changes.
-  useEffect(() => setOpen(false), [pathname]);
+  // Close the menus whenever the page changes.
+  useEffect(() => {
+    setOpen(false);
+    setMore(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!more) return;
+    const onDown = (e: MouseEvent) => !moreRef.current?.contains(e.target as Node) && setMore(false);
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMore(false);
+    document.addEventListener('mousedown', onDown);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [more]);
 
   // Close the mobile menu if the window grows to desktop size.
   useEffect(() => {
@@ -74,7 +102,7 @@ export function Navbar() {
     };
   }, [open]);
 
-  const desktopLinks = NAV_LINKS.filter((l) => l.href !== '/');
+  const moreActive = MORE.some((l) => isActive(pathname, l.href));
 
   return (
     <>
@@ -100,7 +128,7 @@ export function Navbar() {
           {/* Desktop links */}
           <nav aria-label="Main" className="hidden xl:block">
             <ul className="flex items-center gap-0.5" onMouseLeave={() => setHovered(null)}>
-              {desktopLinks.map((link) => {
+              {DESKTOP.map((link) => {
                 const active = isActive(pathname, link.href);
                 return (
                   <li key={link.href}>
@@ -110,7 +138,7 @@ export function Navbar() {
                       onMouseEnter={() => setHovered(link.href)}
                       onFocus={() => setHovered(link.href)}
                       className={cn(
-                        'relative block rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-200',
+                        'relative block whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-colors duration-200',
                         active || hovered === link.href ? 'text-white' : 'text-slate-400'
                       )}
                     >
@@ -132,18 +160,64 @@ export function Navbar() {
                   </li>
                 );
               })}
+              <li ref={moreRef} className="relative">
+                <button
+                  type="button"
+                  aria-expanded={more}
+                  aria-haspopup="menu"
+                  onClick={() => setMore((v) => !v)}
+                  onMouseEnter={() => setHovered('more')}
+                  className={cn(
+                    'relative flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-colors duration-200',
+                    moreActive || more || hovered === 'more' ? 'text-white' : 'text-slate-400'
+                  )}
+                >
+                  {hovered === 'more' && (
+                    <motion.span
+                      layoutId={reduce ? undefined : 'nav-hover'}
+                      className="absolute inset-0 -z-10 rounded-full bg-white/[0.06]"
+                      transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                    />
+                  )}
+                  More <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', more && 'rotate-180')} aria-hidden="true" />
+                </button>
+                <AnimatePresence>
+                  {more && (
+                    <motion.ul
+                      role="menu"
+                      initial={{ opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.15 }}
+                      className="absolute left-1/2 top-11 w-56 -translate-x-1/2 rounded-2xl border border-white/10 bg-ink-850 p-1.5 shadow-2xl"
+                    >
+                      {MORE.map((l) => (
+                        <li key={l.href} role="none">
+                          <Link
+                            role="menuitem"
+                            href={l.href}
+                            aria-current={isActive(pathname, l.href) ? 'page' : undefined}
+                            className={cn(
+                              'flex min-h-[40px] items-center rounded-xl px-3 text-sm font-medium hover:bg-white/[0.06] hover:text-white',
+                              isActive(pathname, l.href) ? 'text-brand-gold-400' : 'text-slate-300'
+                            )}
+                          >
+                            {l.name}
+                          </Link>
+                        </li>
+                      ))}
+                    </motion.ul>
+                  )}
+                </AnimatePresence>
+              </li>
             </ul>
           </nav>
 
           <div className="flex items-center gap-2">
             <Link href="/trip-planner" className="mobile-planner xl:hidden">Plan a trip</Link>
-            <Link
-              href="/support"
-              className="hidden min-h-[40px] items-center rounded-full px-3.5 text-sm font-medium text-slate-400 transition-colors hover:text-white 2xl:inline-flex"
-            >
-              Help
-            </Link>
-            <Button href="/download" size="sm" className="hidden sm:inline-flex" leftIcon={<Smartphone className="h-4 w-4" />}>
+            <ThemeToggle className="hidden sm:grid" />
+            <AccountMenu />
+            <Button href="/download" size="sm" className="hidden md:inline-flex" leftIcon={<Smartphone className="h-4 w-4" />}>
               Get the app
             </Button>
             <button
@@ -194,13 +268,41 @@ export function Navbar() {
             transition={{ duration: 0.2 }}
           >
             <nav aria-label="Mobile" className="container-x flex min-h-full flex-col pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4">
+              <ul className="grid grid-cols-2 gap-2">
+                {NAV_PRIMARY.map((link, i) => {
+                  const Icon = ICONS[link.href] ?? Map;
+                  const active = isActive(pathname, link.href);
+                  return (
+                    <li key={link.href}>
+                      <Link
+                        ref={i === 0 ? firstLinkRef : undefined}
+                        href={link.href}
+                        aria-current={active ? 'page' : undefined}
+                        className={cn(
+                          'flex h-full flex-col gap-3 rounded-2xl border p-4 transition-colors',
+                          active ? 'border-brand-gold-500/50 bg-brand-gold-500/10' : 'border-white/[0.08] bg-ink-850 active:bg-white/[0.06]'
+                        )}
+                      >
+                        <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-gold-500/15 text-brand-gold-400">
+                          <Icon className="h-5 w-5" />
+                        </span>
+                        <span>
+                          <span className="block font-display text-lg font-bold text-white">{link.name}</span>
+                          <span className="text-xs text-slate-400">{link.blurb}</span>
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+
               <motion.ul
-                className="flex flex-col"
+                className="mt-4 flex flex-col"
                 initial="hidden"
                 animate="show"
-                variants={{ hidden: {}, show: { transition: { staggerChildren: reduce ? 0 : 0.035 } } }}
+                variants={{ hidden: {}, show: { transition: { staggerChildren: reduce ? 0 : 0.03 } } }}
               >
-                {NAV_LINKS.map((link, i) => {
+                {[{ name: 'Home', href: '/' }, ...NAV_MORE].map((link) => {
                   const active = isActive(pathname, link.href);
                   return (
                     <motion.li
@@ -212,12 +314,11 @@ export function Navbar() {
                       className="border-b border-white/[0.06]"
                     >
                       <Link
-                        ref={i === 0 ? firstLinkRef : undefined}
                         href={link.href}
                         aria-current={active ? 'page' : undefined}
                         className={cn(
-                          'flex min-h-[56px] items-center justify-between font-display text-xl font-semibold transition-colors',
-                          active ? 'text-brand-gold-400' : 'text-slate-100 active:text-white'
+                          'flex min-h-[52px] items-center justify-between text-base font-semibold transition-colors',
+                          active ? 'text-brand-gold-400' : 'text-slate-200 active:text-white'
                         )}
                       >
                         {link.name}
@@ -228,20 +329,18 @@ export function Navbar() {
                 })}
               </motion.ul>
 
-              <div className="mt-6 grid grid-cols-2 gap-2 text-sm">
-                <Link
-                  href="/support"
-                  className="flex min-h-[48px] items-center gap-2 rounded-xl border border-white/[0.08] bg-ink-850 px-4 font-medium text-slate-200"
-                >
-                  <LifeBuoy className="h-4 w-4 text-slate-400" aria-hidden="true" /> Help centre
-                </Link>
-                <a
-                  href={`mailto:${SITE_CONFIG.supportEmail}`}
-                  className="flex min-h-[48px] items-center gap-2 rounded-xl border border-white/[0.08] bg-ink-850 px-4 font-medium text-slate-200"
-                >
-                  <Mail className="h-4 w-4 text-slate-400" aria-hidden="true" /> Email us
-                </a>
+              <div className="mt-6 space-y-3">
+                <MobileAccount />
+                <ThemeSwitch />
               </div>
+
+              <a
+                href={`mailto:${SITE_CONFIG.supportEmail}`}
+                className="mt-3 flex min-h-[48px] items-center gap-2 rounded-xl border border-white/[0.08] bg-ink-850 px-4 text-sm font-medium text-slate-200"
+              >
+                <Mail className="h-4 w-4 text-slate-400" aria-hidden="true" /> {SITE_CONFIG.supportEmail}
+                <LifeBuoy className="ml-auto h-4 w-4 text-slate-500" aria-hidden="true" />
+              </a>
 
               <div className="mt-auto space-y-3 pt-8">
                 <Button href="/download" size="lg" className="w-full" leftIcon={<Smartphone className="h-5 w-5" />}>

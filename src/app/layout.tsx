@@ -12,10 +12,16 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { SITE_CONFIG } from '@/lib/constants';
 
 import './journey.css';
+import './theme.css';
+import { Providers } from '@/components/layout/Providers';
+import { MobileTabBar } from '@/components/layout/MobileTabBar';
 
 export const viewport: Viewport = {
-  themeColor: '#08181c',
-  colorScheme: 'dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#08181c' },
+    { media: '(prefers-color-scheme: light)', color: '#f7f9f8' },
+  ],
+  colorScheme: 'dark light',
   width: 'device-width',
   initialScale: 1,
 };
@@ -123,8 +129,10 @@ export default async function RootLayout({
   const at=Date.now();
   const theme=activeFestival(initial,at);
   return (
-    <html lang="en" suppressHydrationWarning className="dark scroll-smooth" data-festival={theme?.motif??"standard"} style={palette(theme) as React.CSSProperties}>
+    <html lang="en" suppressHydrationWarning className="scroll-smooth" data-festival={theme?.motif??"standard"} style={palette(theme) as React.CSSProperties}>
       <head>
+        {/* Applies the saved (or system) theme before first paint, so there is no flash. */}
+        <script dangerouslySetInnerHTML={{ __html: "(function(d){var t;try{t=localStorage.getItem('sw-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.classList.add(t);d.dataset.theme=t})(document.documentElement)" }} />
         {/*
           1) Enables scroll-reveal styles before first paint; if the app has not
              started within 4 s (blocked or failed scripts) it turns them off so
@@ -151,10 +159,13 @@ export default async function RootLayout({
         <JsonLd type="Organization" />
         <JsonLd type="SoftwareApplication" />
         <JsonLd type="Service" />
+        <Providers>
         <Navbar />
         <Season initial={initial} at={at}/>
         <main id="main" className="flex-grow">{children}</main>
         <Footer />
+        <MobileTabBar />
+        </Providers>
       </body>
     </html>
   );

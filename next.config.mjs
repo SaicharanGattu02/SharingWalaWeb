@@ -9,13 +9,34 @@ const isDev = process.env.NODE_ENV !== 'production';
  * 'unsafe-inline' scripts are needed for Next.js bootstrapping and the
  * small inline splash/reveal script in app/layout.tsx.
  */
+// The browser talks to the API directly for HomelyStay (sign-in, bookings, uploads).
+const apiOrigin = (() => {
+  try {
+    return new URL(process.env.NEXT_PUBLIC_API_URL || 'https://api.sharingwala.com/api/v1').origin;
+  } catch {
+    return 'https://api.sharingwala.com';
+  }
+})();
+
+// Firebase: Analytics (gtag script, event collection), installation IDs and
+// Cloud Messaging registration for website booking notifications.
+const firebaseOrigins = [
+  'https://www.googletagmanager.com',
+  'https://*.google-analytics.com',
+  'https://*.analytics.google.com',
+  'https://firebase.googleapis.com',
+  'https://firebaseinstallations.googleapis.com',
+  'https://fcmregistrations.googleapis.com',
+].join(' ');
+
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
+  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${isDev ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://tile.openstreetmap.org https://api.sharingwala.com https://images.unsplash.com",
+  `img-src 'self' data: blob: https://tile.openstreetmap.org https://api.sharingwala.com https://images.unsplash.com ${apiOrigin} ${firebaseOrigins}`,
   "font-src 'self' data:",
-  `connect-src 'self'${isDev ? ' ws: wss:' : ''}`,
+  `connect-src 'self' ${apiOrigin} ${firebaseOrigins}${isDev ? ' ws: wss:' : ''}`,
+  'frame-src https://www.openstreetmap.org',
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -28,7 +49,7 @@ const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(self), payment=(), usb=()' },
   ...(isDev ? [] : [{ key: 'Strict-Transport-Security', value: 'max-age=31536000' }]),
 ];
 

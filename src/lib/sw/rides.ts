@@ -1,6 +1,6 @@
 'use client';
 
-import { api } from './api';
+import { api, ApiError } from './api';
 
 /** Carpool / bikepool rides (backend /user/rides/*). Offering rides stays in the app. */
 
@@ -9,6 +9,8 @@ export type RequestStatus = 'none' | 'pending' | 'accepted' | 'rejected' | 'canc
 
 export type Ride = {
   id: string;
+  scheduleOnly?: boolean;
+  returnTime?: string | null;
   driverId: string;
   driverName: string;
   driverAvatar: string;
@@ -79,12 +81,28 @@ const asList = (d: unknown): Ride[] => {
   return (o.rides || o.items || o.results || []) as Ride[];
 };
 
+// Older APIs expose schedule IDs in search but only resolve dated rides by ID.
+function normalizeSchedule(ride: Ride): Ride {
+  if (ride.scheduleOnly || ride.rideType !== 'recurring' || !/^Recurring \(/i.test(ride.date)) return ride;
+  return { ...ride, scheduleOnly: true, status: 'scheduled', meetingPoint: '', notes: '' };
+}
+
 export const ridesApi = {
   search: async (q: RideSearch) => {
     const res = await api<unknown>(`/user/rides/search${qs({ ...q, mode: q.mode === 'all' ? undefined : q.mode })}`);
-    return asList(res.data);
+    return asList(res.data).map(normalizeSchedule);
   },
-  ride: (id: string) => api<RideDetails>(`/user/rides/${encodeURIComponent(id)}`),
+  ride: async (id: string): Promise<RideDetails> => {
+    try {
+      return (await api<RideDetails>(`/user/rides/${encodeURIComponent(id)}`)).data;
+    } catch (error) {
+      if (!(error instanceof ApiError) || error.status !== 404) throw error;
+      const schedules = await ridesApi.search({});
+      const schedule = schedules.find(item => item.id === id && item.scheduleOnly && !item.isExpired);
+      if (!schedule) throw error;
+      return { ...schedule, stopsTimeline: [], canSubmitFeedback: false, isFeedbackSubmitted: false, userFeedback: null };
+    }
+  },
   requestSeat: (id: string, body: { seats: number; pickupPoint?: string; dropoffPoint?: string; notes?: string }) =>
     api<unknown>(`/user/rides/${encodeURIComponent(id)}/request-seat`, { method: 'POST', body }),
   myRides: async () => {

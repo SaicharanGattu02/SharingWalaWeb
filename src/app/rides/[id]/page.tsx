@@ -6,5 +6,5 @@ export const metadata: Metadata = { title: 'Ride details', robots: { index: fals
 
 export default async function RidePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  return <RideDetailsView id={decodeURIComponent(id)} />;
+  return <RideDetailsView key={id} id={id} />;
 }

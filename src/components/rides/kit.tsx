@@ -56,7 +56,8 @@ export function RequestPill({ status, className }: { status?: string; className?
   return <span className={cn('inline-flex rounded-full border px-2.5 py-1 text-xs font-bold', s.tone, className)}>{s.label}</span>;
 }
 
-export function Price({ ride, className }: { ride: Pick<Ride, 'isFree' | 'pricePerSeat'>; className?: string }) {
+export function Price({ ride, className }: { ride: Pick<Ride, 'isFree' | 'pricePerSeat' | 'scheduleOnly'>; className?: string }) {
+  if (ride.scheduleOnly) return <span className="text-sm font-semibold text-slate-300">Recurring route</span>;
   return (
     <span className={cn('font-display font-extrabold text-white', className)}>
       {ride.isFree ? 'Free' : inr(ride.pricePerSeat)}
@@ -67,7 +68,7 @@ export function Price({ ride, className }: { ride: Pick<Ride, 'isFree' | 'priceP
 
 export function RideCard({ ride, href }: { ride: Ride; href: string }) {
   const full = ride.availableSeats <= 0;
-  const status = ride.bookingStatus || (ride.requestStatus !== 'none' ? ride.requestStatus : undefined);
+  const status = (ride.bookingStatus !== 'none' && ride.bookingStatus) || (ride.requestStatus !== 'none' ? ride.requestStatus : undefined);
   return (
     <Link
       href={href}
@@ -108,7 +109,7 @@ export function RideCard({ ride, href }: { ride: Ride; href: string }) {
         </div>
         <span className={cn('inline-flex flex-shrink-0 items-center gap-1.5 text-xs font-semibold', full ? 'text-rose-300' : 'text-slate-400')}>
           <Users className="h-3.5 w-3.5" aria-hidden="true" />
-          {full ? 'Full' : `${ride.availableSeats} seat${ride.availableSeats === 1 ? '' : 's'} left`}
+          {ride.scheduleOnly ? 'View schedule' : full ? 'Full' : `${ride.availableSeats} seat${ride.availableSeats === 1 ? '' : 's'} left`}
         </span>
       </div>
     </Link>

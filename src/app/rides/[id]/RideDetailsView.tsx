@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, BadgeCheck, CalendarDays, MapPin, MessageCircle, Minus, Plus, ShieldCheck, Smartphone, Star, Users } from 'lucide-react';
@@ -23,14 +23,21 @@ export function RideDetailsView({ id }: { id: string }) {
   const [error, setError] = useState('');
   const [sheet, setSheet] = useState<'request' | 'rate' | null>(null);
 
+  const request = useRef(0);
   const load = useCallback(() => {
-    ridesApi
-      .ride(id)
-      .then((r) => setRide(r.data))
-      .catch((e) => setError(errorMessage(e)));
+    const seq = ++request.current;
+    setError('');
+    ridesApi.ride(id)
+      .then(data => { if (seq === request.current) setRide(data); })
+      .catch(e => { if (seq === request.current) setError(errorMessage(e)); });
   }, [id]);
 
-  useEffect(load, [load, user?.id]);
+  useEffect(() => {
+    setRide(null);
+    setSheet(null);
+    load();
+    return () => { request.current++; };
+  }, [load, user?.id]);
 
   if (error && !ride) {
     return (
@@ -39,7 +46,10 @@ export function RideDetailsView({ id }: { id: string }) {
           icon={<MapPin className="h-7 w-7" />}
           title="This ride isn’t available"
           body={error}
-          action={<Button href="/rides">Find other rides</Button>}
+          action={<div className="flex flex-wrap justify-center gap-2">
+            <Button onClick={load}>Try again</Button>
+            <Button variant="secondary" href="/rides">Find other rides</Button>
+          </div>}
         />
       </div>
     );
@@ -57,7 +67,7 @@ export function RideDetailsView({ id }: { id: string }) {
   const isOwn = Boolean(user && ride.driverId === user.id);
   const reqStatus = ride.userBooking?.status ?? ride.requestStatus ?? 'none';
   const hasRequest = reqStatus !== 'none' && reqStatus !== 'cancelled' && reqStatus !== 'rejected';
-  const bookable = !isOwn && !ride.isExpired && ride.status === 'available' && ride.availableSeats > 0 && !hasRequest;
+  const bookable = !ride.scheduleOnly && !isOwn && !ride.isExpired && ride.status === 'available' && ride.availableSeats > 0 && !hasRequest;
 
   const openRequest = async () => {
     if (!(await requireLogin('Sign in to request a seat'))) return;
@@ -76,6 +86,13 @@ export function RideDetailsView({ id }: { id: string }) {
 
   const action = isOwn ? (
     <Notice tone="info">This is your ride. Manage requests and start the trip in the SharingWala app.</Notice>
+  ) : ride.scheduleOnly ? (
+    <div className="space-y-3">
+      <Notice tone="info">This is a recurring commute. Ask the driver about your travel date, available seats and cost before making plans.</Notice>
+      <Button className="w-full" leftIcon={<MessageCircle className="h-4 w-4" />} onClick={message}>
+        Ask the driver
+      </Button>
+    </div>
   ) : hasRequest ? (
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-3">
@@ -137,10 +154,10 @@ export function RideDetailsView({ id }: { id: string }) {
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.05] px-2.5 py-1">
                 <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" /> {ride.date}
               </span>
-              {ride.rideType === 'recurring' && <span className="rounded-full bg-sky-400/10 px-2.5 py-1 text-sky-300">Daily route</span>}
+              {ride.rideType === 'recurring' && <span className="rounded-full bg-sky-400/10 px-2.5 py-1 text-sky-300">Recurring route</span>}
               {ride.isWomenOnly && <span className="rounded-full bg-pink-500/10 px-2.5 py-1 text-pink-300">Women only</span>}
             </div>
-            <div className="mb-4 flex flex-wrap gap-3 text-sm font-bold">
+            <div className="my-4 flex flex-wrap gap-3 text-sm font-bold">
               <a className="rounded-full bg-brand-gold-500 px-4 py-3 text-ink-950" href={'sharingwala://open/r/ride/' + encodeURIComponent(id)}>Open in app</a>
               <button type="button" className="rounded-full border border-current px-4 py-3" onClick={async () => {
                 const url = new URL('/r/ride/' + encodeURIComponent(id), window.location.origin).href;
@@ -179,9 +196,15 @@ export function RideDetailsView({ id }: { id: string }) {
 
             <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {[
+                ...(ride.scheduleOnly ? [
+                  { k: 'Departure', v: ride.departureTime },
+                  { k: 'Capacity', v: String(ride.totalSeats) },
+                  { k: 'Return', v: ride.returnTime || 'Ask the driver' },
+                ] : [
                 { k: 'Seats left', v: `${Math.max(0, ride.availableSeats)} of ${ride.totalSeats}` },
                 { k: 'Cost share', v: ride.isFree ? 'Free' : `${inr(ride.pricePerSeat)} / seat` },
                 { k: 'Meeting point', v: ride.meetingPoint },
+                ]),
               ].map((f) => (
                 <div key={f.k} className="rounded-2xl bg-white/[0.03] p-3">
                   <dt className="text-xs font-semibold text-slate-500">{f.k}</dt>
@@ -243,7 +266,7 @@ export function RideDetailsView({ id }: { id: string }) {
             <div className="flex items-baseline justify-between gap-3">
               <Price ride={ride} className="text-2xl" />
               <span className="inline-flex items-center gap-1.5 text-sm text-slate-400">
-                <Users className="h-4 w-4" aria-hidden="true" /> {Math.max(0, ride.availableSeats)} left
+                <Users className="h-4 w-4" aria-hidden="true" /> {ride.scheduleOnly ? 'Schedule' : Math.max(0, ride.availableSeats) + ' left'}
               </span>
             </div>
             <div className="mt-5">{action}</div>
@@ -253,7 +276,7 @@ export function RideDetailsView({ id }: { id: string }) {
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.08] bg-ink-900/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur lg:hidden">
         <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
-          <div className="min-w-0"><Price ride={ride} className="text-lg" /><p className="text-xs text-slate-400">{Math.max(0, ride.availableSeats)} seats left</p></div>
+          <div className="min-w-0"><Price ride={ride} className="text-lg" /><p className="text-xs text-slate-400">{ride.scheduleOnly ? ride.departureTime : Math.max(0, ride.availableSeats) + ' seats left'}</p></div>
           <a href="#ride-action" className="inline-flex h-11 shrink-0 items-center rounded-full bg-brand-gold-500 px-6 text-sm font-bold text-ink-950 on-dark">Continue</a>
         </div>
       </div>
